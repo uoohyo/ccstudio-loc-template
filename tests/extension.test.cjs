@@ -7,10 +7,10 @@ const { EventEmitter } = require('node:events');
 const source = fs.readFileSync(path.join(__dirname, '../extension.cjs'), 'utf8');
 const ui = require('../translations/extension-ui.json');
 
-async function fixture({ managed = false, automatic = false, apply = false, mismatch = false, pendingPrompt = false, omitConfigEnv = false, orphaned = false } = {}) {
-    const state = new Map(automatic ? [['automaticTranslation', true]] : []);
+async function fixture({ managed = false, automatic = false, disabled = false, deferred = false, mismatch = false, omitConfigEnv = false, orphaned = false } = {}) {
+    const state = new Map(deferred ? [['setupOffered', true]] : []);
     const calls = [], commands = new Map(), errors = [];
-    let config = { enabled: managed || automatic, node: 'C:\\ccs\\node.exe', configDir: 'C:\\profile\\config' };
+    let config = managed || automatic || disabled ? { enabled: managed || automatic, node: 'C:\\ccs\\node.exe', configDir: 'C:\\profile\\config' } : undefined;
     const context = { subscriptions: [], extensionPath: 'C:\\extensions\\pack', extension: { packageJSON: { name: 'test-pack', displayName: 'Test' } },
         globalStorageUri: { fsPath: 'C:\\profile\\config\\globalStorage\\test-pack' }, globalState: { get: k => state.get(k), update: async (k, v) => state.set(k, v) } };
     const vscode = {
@@ -18,7 +18,7 @@ async function fixture({ managed = false, automatic = false, apply = false, mism
         workspace: { workspaceFile: { fsPath: 'C:\\projects\\my project.code-workspace' } },
         window: {
             createOutputChannel: () => ({ appendLine: () => {}, dispose: () => {} }),
-            showInformationMessage: async (_message, ...actions) => { calls.push(['message', _message]); if (pendingPrompt) return new Promise(() => {}); return apply ? actions[0] : undefined; },
+            showInformationMessage: async message => { calls.push(['message', message]); },
             showErrorMessage: message => errors.push(message)
         },
         commands: {
@@ -28,7 +28,7 @@ async function fixture({ managed = false, automatic = false, apply = false, mism
     };
     const modules = {
         vscode, './translations/extension-ui.json': ui, 'node:path': path.win32, 'node:util': require('node:util'),
-        'node:fs/promises': { readFile: async filename => filename.endsWith('.launcher.lock') ? '456' : JSON.stringify(filename.endsWith('sources.lock.json') ? { appAsarSha256: 'expected' } : config),
+        'node:fs/promises': { readFile: async filename => { if (filename.endsWith('bootstrap.json') && !config) { const error = new Error('Not configured'); error.code = 'ENOENT'; throw error; } return filename.endsWith('.launcher.lock') ? '456' : JSON.stringify(filename.endsWith('sources.lock.json') ? { appAsarSha256: 'expected' } : config); },
             access: async () => {}, writeFile: async (file, value) => { if (file.endsWith('bootstrap.json')) config = JSON.parse(value); else calls.push(['restart-request', file]); } },
         'node:child_process': {
             spawn: (_exe, args) => { calls.push(['spawn', args]); const child = new EventEmitter(); child.unref = () => {}; queueMicrotask(() => child.emit('spawn')); return child; },
@@ -48,11 +48,13 @@ async function fixture({ managed = false, automatic = false, apply = false, mism
     return { state, calls, commands, errors, config: () => config };
 }
 
-test('one-time setup preserves the workspace and starts a waiting bootstrap before normal exit', async () => {
-    const f = await fixture({ apply: true });
+test('first activation prepares silently and waits for the IDE relaunch command', async () => {
+    const f = await fixture();
     assert.equal(f.config().enabled, true);
     assert.equal(f.config().workspace, 'C:\\projects\\my project.code-workspace');
     assert.equal(f.config().configDir, 'C:\\profile\\config');
+    assert(!f.calls.some(c => ['message', 'spawn', 'execute'].includes(c[0])));
+    await f.commands.get('ccs.relaunch')();
     const spawn = f.calls.findIndex(c => c[0] === 'spawn');
     assert.equal(f.calls[spawn][1].at(-1), '123');
     assert(spawn < f.calls.findIndex(c => c[0] === 'execute' && c[1] === 'ccs.exit'));
@@ -84,19 +86,23 @@ test('disable persists the setting without exiting the running IDE', async () =>
 });
 
 test('an unsupported installation cannot close CCS or create startup files', async () => {
-    const f = await fixture({ apply: true, mismatch: true });
+    const f = await fixture({ mismatch: true });
     assert.equal(f.errors.length, 1);
     assert(!f.calls.some(c => ['prepare', 'spawn', 'execute', 'shortcut'].includes(c[0])));
 });
 
-test('a pending setup notification does not block extension activation', async () => {
-    const f = await fixture({ pendingPrompt: true });
-    assert(f.commands.has('ccstudioLoc.enable'));
-    assert(!f.calls.some(c => c[0] === 'spawn'));
+test('disabled and previously deferred setups stay unchanged until manually enabled', async () => {
+    for (const options of [{ disabled: true }, { deferred: true }]) {
+        const f = await fixture(options);
+        assert(!f.calls.some(c => ['prepare', 'shortcut', 'message', 'spawn', 'execute'].includes(c[0])));
+        await f.commands.get('ccstudioLoc.enable')();
+        assert.equal(f.config().enabled, true);
+        assert(f.calls.some(c => c[0] === 'spawn'));
+    }
 });
 
 test('uses Theia global storage to recover the active configuration directory', async () => {
-    const f = await fixture({ apply: true, omitConfigEnv: true });
+    const f = await fixture({ omitConfigEnv: true });
     assert.equal(f.config().configDir, 'C:\\profile\\config');
 });
 

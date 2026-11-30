@@ -18,8 +18,12 @@ await bootstrap.verifyInstallation(exe, lock.appAsarSha256);
 await fs.mkdir(profile); // Refuse to reuse a profile or touch an existing workspace.
 await fs.mkdir(path.join(profile, 'plugins'));
 await fs.mkdir(path.join(profile, 'workspace'));
+const localApp = path.join(profile, 'localapp');
+const storage = path.join(localApp, 'CCStudioLanguagePack', JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8')).name);
+await fs.mkdir(storage, { recursive: true });
+await fs.writeFile(path.join(storage, '.launcher.lock'), String(process.pid));
 
-const env = { ...process.env, THEIA_CONFIG_DIR: path.join(profile, 'config'),
+const env = { ...process.env, LOCALAPPDATA: localApp, THEIA_CONFIG_DIR: path.join(profile, 'config'),
     THEIA_CACHE_ROOT_DIR: path.join(profile, 'cache'), CCSTUDIO_LOC_MANAGED: '1' };
 delete env.THEIA_PARENT_PID;
 delete env.ELECTRON_RUN_AS_NODE;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prepare translation silently on first installation and use the IDE restart action without a duplicate notification.
+
 - Reconnect automatic translation when a native CCS relaunch inherits a stale companion marker.
 
 - Retain generated VSIX packages and SHA-256 checksums as CI artifacts.
