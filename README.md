@@ -20,9 +20,9 @@ This repository has two translation layers:
 - A standard VSIX language pack for VS Code-derived and Theia UI strings.
 - An optional Windows companion for TI command/menu labels that have no language-pack keys. It uses a private Electron inspection pipe and does not modify the installed CCS application archive.
 
-On a supported Windows CCS installation, first activation offers an Apply and Restart notification. Accepting it prepares the companion and reopens the same workspace. A normal IDE restart does not replace this initial setup. Disabled or previously deferred setups remain unchanged until the enable command is run.
+On a supported Windows CCS installation, first activation offers an Apply and Restart notification. Accepting it prepares the companion and reopens the same workspace. Changing Display Language from another locale to this pack's locale and accepting the IDE restart also prepares the companion, without a second setup prompt. When the locale is already selected, use the explicit enable command and accept Apply and Restart.
 
-The companion uses internal CCS objects and is restricted to the installation hash in `sources.lock.json`. It does not translate source files, build output, register values, or every TI dialog.
+The companion uses internal CCS objects and is restricted to the installation hash in `sources.lock.json`. The complete companion is Windows-only; macOS and Linux CCS have not been validated. Standard localization contributions are platform-independent in format. Source files, build output, input values, addresses, and register values are preserved.
 
 ## Create a language pack
 
@@ -57,8 +57,11 @@ Generated projects include the 256×256 PNG icon at `imgs/icon.png`, referenced 
 | `catalogs/en/theia.json` | Native Theia source strings, including keys that cannot be represented by a standard VSIX contribution |
 | `catalogs/en/ccs-commands.json` | TI command IDs and English titles observed in the reference installation |
 | `catalogs/en/ccs-menus.json` | Explicit menu labels, addressed by menu path |
-| `catalogs/en/ccs-submenus.json` | TI top-level menu labels |
-| `catalogs/en/ccs-ui.json` | Scoped, fixed text on the start page; no editor or input contents |
+| `catalogs/en/ccs-submenus.json` | Top-level and nested menu labels; localized-source formats where required |
+| `catalogs/en/ccs-widgets.json` | View IDs and source titles used by activity-bar captions and view headings |
+| `catalogs/en/ccs-tooltips.json` | Explicit toolbar descriptions that differ from command titles |
+| `catalogs/en/ccs-progress.json` | Fixed project progress messages; cancellation and project names are preserved |
+| `catalogs/en/ccs-ui.json` | Fixed text and display attributes in explicitly scoped dialogs, views, and selected open shadow roots |
 | `catalogs/en/extension-ui.json` | Original messages for the language-pack extension itself |
 
 The VS Code keys and English messages were compared against the official 1.110.1 distribution and match exactly. `sources.lock.json` records source revisions, hashes, and the validated CCS installation hash.
@@ -71,11 +74,29 @@ python3 tools/catalog.py extract --asar /path/to/ccs/theia/resources/app.asar --
 
 Do not relabel a new CCS version as supported by only changing the hash. Repeat startup, menu, restoration, and packaging checks against that installation.
 
+Find missing source candidates with `python3 tools/audit_sources.py --ccs /path/to/ccs --output .local/source-audit.json`. The [UI source audit guide](docs/ui-source-audit.md) explains source coverage, hash checks, unresolved candidates, and the separate rendering checks.
+
 ## Contribution rules
 
 Translate values rather than keys. Preserve `{0}`, `{1}`, and other positional placeholders. Prefer established IDE terminology and preserve product names, command identifiers, paths, and code examples. Missing standard translations fall back to English. Native unnamespaced Theia keys cannot be contributed through the current VSIX loader; supported built-in locales can also use Theia's bundled translations.
 
 A menu translation is not a change to its command handler. The companion checks the expected source before changing a label, retains the same command IDs, and restores only labels that still match its own changes.
+
+## Locale switching and coexistence
+
+Commands use `<publisher>.<name>.enable`, `.disable`, and `.status`. Keep a unique extension identity and language ID in each locale project. Storage and shortcuts include the full identity and a profile hash; the companion also acquires shared configuration/cache ownership so two packs cannot control the same CCS session simultaneously.
+
+Selecting another Display Language disables this pack while preserving the selected language. The explicit disable command changes its own active locale to English; disabling an inactive pack leaves another locale unchanged. Explicit enable always offers Apply and Restart. Native language selection invokes the setup after the IDE's confirmation, whereas selecting the already active locale does not constitute a transition.
+
+Different locales can hand off ownership after a confirmed restart. Multiple providers for the same locale and translation domain block companion setup. The IDE still merges standard localization contributions, so users must disable duplicate providers or use separate profiles. Additional windows in the managed CCS process block a full companion restart. Close extra CCS windows normally before first setup or language changes; unmanaged multi-window combinations have not been validated.
+
+The companion registers no handlers and creates no startup files in other IDEs or non-Windows hosts. VSIX metadata cannot prevent all other VS Code-compatible hosts from installing or reading standard language contributions. Do not describe this as an installation block.
+
+## Translation safety
+
+Translate only catalog targets. Command and toolbar handlers are preserved. A known widget ID permits changing its fixed title/caption; arbitrary editor titles and file paths are not translated. Static scopes exclude editors, terminals, input values, and editable content. Display attributes are restricted to `title`, `placeholder`, `aria-label`, and `label`. GUI Composer display properties use the same allowlist when no corresponding attribute exists.
+
+`shadowRoots` is an optional ordered list of exact host selectors. It permits translation only inside those open shadow roots and their explicitly scoped descendants. Never enumerate or rewrite every shadow root or translate device IDs/options as free text. Dynamic diagnostic messages, backend-provided descriptions, closed shadow roots, and external webviews require separate source and rendering verification.
 
 ## Automated checks
 
@@ -87,6 +108,7 @@ The companion requires the generated VSIX to be installed in the selected CCS pr
 
 - [Changelog](CHANGELOG.md)
 - [Validation](docs/validation.md)
+- [UI source audit](docs/ui-source-audit.md)
 - [Korean Language Pack for CCStudio IDE](https://github.com/uoohyo/ccstudio-loc-ko): a translated extension built from this template
 
 ## Licenses and provenance

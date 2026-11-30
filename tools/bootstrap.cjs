@@ -4,6 +4,7 @@ const fs = nativeFs.promises;
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { createReadStream } = nativeFs;
+const { writeJson } = require('./session.cjs');
 
 async function findInstallation(appRoot, executable) {
     for (const seed of [appRoot, executable].filter(Boolean)) {
@@ -31,7 +32,7 @@ async function prepare(storage, config) {
     if (!config.configDir || !path.isAbsolute(config.configDir)) throw new Error('The active CCStudio configuration directory is unavailable.');
     await fs.mkdir(storage, { recursive: true });
     await fs.copyFile(path.join(config.extensionRoot, 'tools', 'start.ps1'), path.join(storage, 'start.ps1'));
-    await fs.writeFile(path.join(storage, 'bootstrap.json'), JSON.stringify(config, null, 2) + '\n');
+    await writeJson(path.join(storage, 'bootstrap.json'), config);
 }
 
 module.exports = { findInstallation, verifyInstallation, prepare };

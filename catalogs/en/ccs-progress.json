@@ -1,0 +1,8 @@
+{
+  "building": {
+    "label": "Building"
+  },
+  "cancel-build": {
+    "label": "Canceling build operation..."
+  }
+}

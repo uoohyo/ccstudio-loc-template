@@ -6,12 +6,1877 @@
   "vscodeLocCommit": "ffdb110f9daede6459e460ad3c3cd03b5b661dab",
   "appAsarSha256": "2b610ae58836b8cc04db73a163afa41ef84823d6b1c2a6317dd831a57270825e",
   "sources": {
-    "catalogs/en/ccs-commands.json": "f831edf121974a76d281d50b2914ca968702d776a26426fd650acfc5f51ccdbb",
-    "catalogs/en/ccs-menus.json": "454eae407021272b80ca923ddbd21ce14feb5ba3c4c9583d23af5097deb46bdd",
+    "catalogs/en/ccs-commands.json": "206be780c8cd4f286ac472b7329f6cd3682e1b3ccd545a6d500461e8f2022478",
+    "catalogs/en/ccs-menus.json": "2d73ec64b2bf3e0186c210da14a7ab1a929dd95bab745d2b3c7baa0ddf88d06e",
     "catalogs/en/theia.json": "702d5b49792e931139dab849df6addb14683bae388b034a059438ad830174d8e",
     "catalogs/en/vscode.json": "2baf43cb3ad58efe48ad9a3e3ec4d205a23d347c14deec5479b962b88615fa21",
-    "catalogs/en/ccs-submenus.json": "c32f7fc609e634271e2a32810c6619ed9114c6959bade01184c85af36856eb74",
-    "catalogs/en/extension-ui.json": "a4b7a923dd5df5afaf0011604ea34f8e73795048063afeea2e98daaa93d93bf0",
-    "catalogs/en/ccs-ui.json": "ddf0d239871a3f2f85572f0e5186470d552ba89a24386389ab018d737b809e03"
-  }
+    "catalogs/en/ccs-submenus.json": "04cc1085a45f78fc0e2d975e2f332ad2b7960c967c388400670ca3ace369e79b",
+    "catalogs/en/extension-ui.json": "ec720450fec56f9fc01f8879b9a795afca936635f194b588f83a2eb6d057a50f",
+    "catalogs/en/ccs-ui.json": "3a05cde4188f3ee73a89c699508607acf167e774704f88a1459cc73d94efaeb4",
+    "catalogs/en/ccs-widgets.json": "cf297a6666637cacb6a1247ab9c3b4b3da5b9b6c997d28e537cf161bac59c358",
+    "catalogs/en/ccs-tooltips.json": "44be30159e325cf9f136c2fb5e0b5c4496282faf40795568dd4b44f170310d98",
+    "catalogs/en/ccs-progress.json": "33381d832fee12b9374ac1d8df6792c1c371b97c4ec0c578f5c9651fa6ec02e8"
+  },
+  "metadataSources": [
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM13E2x_128KB_FlashProperties.xml",
+      "sha256": "f3b51a18a9cd78bc472d76938d013bb044c22d755e75515477f25fb757bdb988"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM13E2x_256KB_FlashProperties.xml",
+      "sha256": "f3b51a18a9cd78bc472d76938d013bb044c22d755e75515477f25fb757bdb988"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM13E2x_512KB_FlashProperties.xml",
+      "sha256": "7906d7cad7ac1a96f9ee86a44520af771cec83ee837171d8c92de96dd237f7f7"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM243x_FlashProperties.xml",
+      "sha256": "7d1198afbd77ca64eb7c8fd3aa499b208bf2b12323a09ef409a1600cee2016d2"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM243x_Serial_FlashProperties.xml",
+      "sha256": "36319989b44af4f4408277ee8405558dc7e601ffdecf3fc699028d76c0e8569e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM261x_FlashProperties.xml",
+      "sha256": "ac8f87ddcc9708c4bd65e1c2f8a32b0a22a4647d01390315f5497c86d05eaff3"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM261x_Serial_FlashProperties.xml",
+      "sha256": "12e9e070997cb0490295ba50a6e52bfd1315942a835a5eda3212925562b7ee34"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM263Px_FlashProperties.xml",
+      "sha256": "50abd8e9d54dd8b809307d1c3736c500a57348b2c745017b3740e015f39718f3"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM263Px_Serial_FlashProperties.xml",
+      "sha256": "1690997c9e45698e64b015c7237cadb246545e3d7fe807687f8f77d7b587e479"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM263x_FlashProperties.xml",
+      "sha256": "adc453aef1f3e4fb2a02e9d09a7762622a7eda98f6f69f896978badb436d8820"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM263x_Serial_FlashProperties.xml",
+      "sha256": "a52fcb1c127b319e99116c74aac272944e4236f7b383e0e9479a6922a128492c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM273x_FlashProperties.xml",
+      "sha256": "0d6ae633c9ad41f216b82d227dc0b6df10d56bb7d0c90d4e3e32002a8305306b"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM273x_Serial_FlashProperties.xml",
+      "sha256": "d3fc48e545d1efff48e7ef4d32b917476b87160a9229edd0c934719d235fc63c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/AM2xx_FlashProperties.xml",
+      "sha256": "2e494fa06099e812747e9527c9526a2731c7dd278318251835dd571f4c227464"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC13_FlashProperties.xml",
+      "sha256": "508b403b7aa8f5e0f53e9cc342eabdb214829fee36c4527bdee07da49f39e2ef"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC13x1_CC26x1_FlashProperties.xml",
+      "sha256": "a1af6b2e1da2e8dd2fad37553759d31b70dec6a56e2936c0ad18dd10547cb15e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC13x2_FlashProperties.xml",
+      "sha256": "7e3cbe7284fea262156d0dd159a02e746f76ff5b37bdfa3e65ec7aa2b72d2dae"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC13x2x7_CC26x2x7_FlashProperties.xml",
+      "sha256": "60dd416c0f36aed4b20d9ade90f17f2f0d9229394396a270105b6ad4f8872c39"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC13x4x10_CC26x4x10_FlashProperties.xml",
+      "sha256": "dfe250e72b999806337e82304404a343da929e0af929c00c35fc9acef55c75bd"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC23x1_FlashProperties.xml",
+      "sha256": "66b1541599fa1608ccf83f7c1e6abbb5271c105fe3ac35f0aacb3b94b87f5869"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC23xx_FlashProperties.xml",
+      "sha256": "cb07af1a17f325953b61cc1db2776a225206be21848c8cc7aa250d5b9e6b9d0f"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC26_FlashProperties.xml",
+      "sha256": "f052b507b6b6fd8bfdb712d5fd698ab6eb3ede0b482bcb1c810e5d5356c3247c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC26x2_FlashProperties.xml",
+      "sha256": "7e3cbe7284fea262156d0dd159a02e746f76ff5b37bdfa3e65ec7aa2b72d2dae"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC27xx_FlashProperties.xml",
+      "sha256": "e273f79399e60e9e38ac0592c1695dce564e24f389e571bbffe86861e0ffbe72"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC28xx_FlashProperties.xml",
+      "sha256": "abdcbf3d9ef11d8ae227acaee860e8ca112ab76995308f4fd1839094d2643cf5"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/CC35X1E_FlashProperties.xml",
+      "sha256": "793bde8004b5319ea29c382ec504d2d3d28120e25eccbd8fe61b3d45309a0501"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/DFUTIVALM_FlashProperties.xml",
+      "sha256": "dc64eb0209b3d5c966b02172564bf7171968628bc3955a2462ba2f0ed2696c3c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F28377D_FlashProperties.xml",
+      "sha256": "26191b968ac72ec35fd403624d3dbac7f2d506dcd99deeacafbe7c1060a9fb3d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F28E12x_128KB_FlashProperties.xml",
+      "sha256": "3f2f83c238ff4d1dc9a5e0f8d9c7b8c928f9c914a60a379b192d383d16e809dd"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F28M35_256KB_FlashProperties.xml",
+      "sha256": "93d3d1c757b01a9e270b9ac8cb83dce9ecd9b111c263e307ceded6b759b73fb9"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F28M35_512KB_FlashProperties.xml",
+      "sha256": "5f5632831badcea773f75473afe03706e955820e64f15de8fea7f48e23c3b405"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F28M36_C512KB_M1MB_FlashProperties.xml",
+      "sha256": "9a077fe0e7dc8d377cf317decc2669d03aa989889afcc926aa1fde88bf002a6c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F28M36_C512KB_M512KB_FlashProperties.xml",
+      "sha256": "5785ecd353e10c0cebd3cc8e1543b8feaef2950d91aa261ea998c702e0d94bfa"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F29H85x_2304KB_FlashProperties.xml",
+      "sha256": "90bb674072052aff43740d09eb2cd8972a5f20e883601abb732d6c645e488cab"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F29H85x_8448KB_FlashProperties.xml",
+      "sha256": "6955a2e53d3400415c3e426e3b833e19675982017d634c8542ae0cffe140804d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F29P32x_1152KB_FlashProperties.xml",
+      "sha256": "17ebe8c7b9e2c20f80a453ae76f02c513d25ca3e25b707a231c598bb2509ea00"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F29P32x_2304KB_FlashProperties.xml",
+      "sha256": "e36e1c4aac3d796f8e34672eda63f643eec2bf46af078409a236128b4d888cd2"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F29P58x_2304KB_FlashProperties.xml",
+      "sha256": "794044a4ddeba8d0bc3ebc173d93a9e856dbeaa24b9d3bcfa0809ad6ca700cea"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/F29P58x_8448KB_FlashProperties.xml",
+      "sha256": "ec9abc570b88199c72f09a688cff8ef8d3a608485ba85e857508a22a088f0137"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/FlashPropertiesTranslator.xml",
+      "sha256": "4f5b8941ef629f77f97f307f8b89c9dcc765474b0b53e71134e4d0b32d4d017b"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/G00883_FlashProperties.xml",
+      "sha256": "98df8d26758c662f3a920eea86a68de180b2089959b3d000570293bff717f569"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/LMx_FlashProperties.xml",
+      "sha256": "58dca0b0f33cfaba5418c85a3f402e96a7681c737d31e3d28eba1908e11d5bc3"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MCPC029_128KB_FlashProperties.xml",
+      "sha256": "3f2f83c238ff4d1dc9a5e0f8d9c7b8c928f9c914a60a379b192d383d16e809dd"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP430_FlashProperties.xml",
+      "sha256": "5fcd670d7a5f475c2ebf4f584633d0f9258479be497d1514430434a013fa6446"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432E401Y_FlashProperties.xml",
+      "sha256": "921c1e4d5e1d6cd480ac7ee024db2265913a87f54388c3e13bf62e3c01d3376d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432E411Y_FlashProperties.xml",
+      "sha256": "abb9dfeca5dd0e7e97abae97c6a2dae8d9b4adf1fe93e47dacc06393ceb7867d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P4011_FlashProperties.xml",
+      "sha256": "36e5a2798db49e569487d2624abb93364f1f34110f188a713c392d11dfc37528"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P401M_FlashProperties.xml",
+      "sha256": "9b4187833f19fa93b6f8338960dd38a0ccba9974e57fe72dde305dde399b7dcd"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P401R_FlashProperties.xml",
+      "sha256": "c0634d5f8abeaee8e1aef35446863a377d3bc265c79b46dd4bd45b8aa3649459"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P401V_FlashProperties.xml",
+      "sha256": "a6ccd5f7d892a2939a548ab9b5cbd845498e247b5b46fc8dcd15912b48bcb469"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P401Y_FlashProperties.xml",
+      "sha256": "c0634d5f8abeaee8e1aef35446863a377d3bc265c79b46dd4bd45b8aa3649459"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P4111_FlashProperties.xml",
+      "sha256": "c0634d5f8abeaee8e1aef35446863a377d3bc265c79b46dd4bd45b8aa3649459"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P411V_FlashProperties.xml",
+      "sha256": "c0634d5f8abeaee8e1aef35446863a377d3bc265c79b46dd4bd45b8aa3649459"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSP432P411Y_FlashProperties.xml",
+      "sha256": "c0634d5f8abeaee8e1aef35446863a377d3bc265c79b46dd4bd45b8aa3649459"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSPM0_FlashProperties.xml",
+      "sha256": "22cd07ad1ce2bab8bf3ba6081ac77846a6e75fd7f55bba0a42f7469eb613a4f1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/MSPM33_FlashProperties.xml",
+      "sha256": "823a90d795da158d1f9ccff97e4d1fe207cb5384d9acb6600b70a4a48f6a84ab"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/PropertiesDB.xml",
+      "sha256": "3c2870f30ffe9727d33c3adb6ed5c7907f737bf131397aa22065b1644715b365"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4C1290KCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4C1294NCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4CA294NCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4CB297NCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4CC231E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4CE290NCPZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4CE93XH6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/SC4E129BNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/Serial_FlashProperties.xml",
+      "sha256": "951cab57e424892f9475812623d5c19588d32c9f3c3e28b0a967f552b15b93e1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1230C3PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1230D5PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1230E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1230H6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231C3PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231D5PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231D5PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231E6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231H6PGE_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231H6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1231H6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1232C3PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1232D5PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1232E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1232H6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233C3PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233D5PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233D5PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233E6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233H6PGE_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233H6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1233H6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1236D5PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1236E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1236H6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237D5PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237D5PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237E6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237E6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237H6PGE_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237H6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1237H6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123AE6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123AH6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123BE6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123BE6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123BH6PGE_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123BH6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123BH6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123BH6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123FE6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123FH6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GE6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GE6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GH6PGE_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GH6PM_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GH6PZ_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GH6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C123GH6ZXR_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1290NCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1290NCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1292NCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1292NCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1294KCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1294NCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1294NCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1297NCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1299KCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C1299NCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129CNCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129CNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129DNCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129DNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129EKCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129ENCPDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129ENCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129LNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129XKCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4C129XNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4Cx_FlashProperties.xml",
+      "sha256": "29ea928f71d4e2326f24541e3ae23d396a48696bba60eb4323a45cee5bf00fee"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1111E6PDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1111E6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1115E6PDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1115E6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E111AE6PDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E111AE6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E111BE6PDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E111BE6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E111CE6PDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E111CE6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1231H6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1237H6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E123GH6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E129BNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E129SNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E129XNCZAD_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4E1G31H6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4EA231H6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4EA231H6ZXR_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4EH115E6PDT_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4EH115E6ZRB_FlashProperties.xml",
+      "sha256": "e7f20126e9cf0ec8bd50c0bd82c69761b3505449c4b3cb8a74cd6da9618eebf6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TM4Ex_FlashProperties.xml",
+      "sha256": "69f02aab5c02a2ab07c8d7d5355cbe3faff8ff295fd6b3cf243c11d0463b23e5"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28001x_FlashProperties.xml",
+      "sha256": "990614a8a089b0cc80ba04870d7a7f1b9d86fbbdbcd63c401f428171a62442a5"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28002x_128KB_FlashProperties.xml",
+      "sha256": "241d299575c3cf0c1720a9616d1c04950354535a5749fdd3516114bb31ca2158"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28002x_32KB_FlashProperties.xml",
+      "sha256": "9c62fdcf60941a83301c154d92d462ae8a31cb677052eb159a4198f02a53c223"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28002x_64KB_FlashProperties.xml",
+      "sha256": "4f385a14923e3db73a7aacaeba01cf60768c39e7bb8ed4b345bb75a37aa7efc8"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28003x_128KB_FlashProperties.xml",
+      "sha256": "6152de872bf26449657d955389727e2d8c02704c6592611ba0bdb97030613216"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28003x_256KB_FlashProperties.xml",
+      "sha256": "12fe83db31c910c8ee3eeab883ca7e51bc72701dc55932cd435e66e2c377121a"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28003x_384KB_FlashProperties.xml",
+      "sha256": "c4a0eed819b72db627900a809b2a31e9835b039286d7c82cc10492e405d0f91d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28004x_128KB_FlashProperties.xml",
+      "sha256": "5bf3f328c05cac96220ae4a862421776c7230c990cf9adb57330d2af46cc3e3e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28004x_256KB_FlashProperties.xml",
+      "sha256": "e9403158d1e57724d460bd857389fcc968f793f4549eb17782605d1551863915"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28015_FlashProperties.xml",
+      "sha256": "e93a294207f208d9f4e5332ddcbf8c2fafdbaf03152883574d493a286075b825"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28016_FlashProperties.xml",
+      "sha256": "f4ba775e9f24c85dca71ee799f8066ede336e767c07c8c042a20dfcd9292b70e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2801_FlashProperties.xml",
+      "sha256": "19c590becc01859a07c6d616bae70e4879bade8854264cb2c0fb181d0eff7833"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F280200_FlashProperties.xml",
+      "sha256": "f7f6eeb544c00a96bc1dc3743941232a163c6a584495f09011e1e55b195c4c74"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28020_FlashProperties.xml",
+      "sha256": "b03be291edb2f66227ae3c70e80fb850f40e7a72be4064d9e8ea21d41a05ac28"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28021_FlashProperties.xml",
+      "sha256": "902054042564c5f68ce1bdc7e99191aded026f42b1767385fedb4c4920be1b65"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F280220_FlashProperties.xml",
+      "sha256": "c44beda5bce77c24dfb9501d2d394a351807402aad91c22b87f0cbe7c534ee2d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28022_FlashProperties.xml",
+      "sha256": "fea9de18ed6fe631f4e3ffc7f273931319a649961861d1edf7ad809cc1b4f2de"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F280230_FlashProperties.xml",
+      "sha256": "89906b7e4ed2a8a57ea09baba7878dc7bab3b80ba476da26bf7065893f6f4cd6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28023_FlashProperties.xml",
+      "sha256": "563dfb663210348cbff88e081ab40298df6ea662d1ef8117d8cc48a842d056c1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F280260_FlashProperties.xml",
+      "sha256": "496ad3c937b975a5f9e1413835c7b9800093bd27360812e1982cf309fb192eae"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28026_FlashProperties.xml",
+      "sha256": "086ee9218529be2d4f14e3b129ce42347661cf6637eba188eca5b47516115516"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F280270_FlashProperties.xml",
+      "sha256": "981ec1bbdb24d5066be06289217d8b3ab8a97c04734a803c13ee08035b8d73ec"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28027_FlashProperties.xml",
+      "sha256": "468ea4c77dd3e1bdde692f92aeb1cad7167e6468e43af75a7bd7ea173bcf6143"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2802_FlashProperties.xml",
+      "sha256": "30cc6b07b6bcbde73ee530fd0ab2aeae681a5032cdf8068bbc07f11374fc6e60"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28030_FlashProperties.xml",
+      "sha256": "a5fddf7d133bbdd858fb05c9799f886523b8d95a1d814225c6bdeff0504d74c1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28031_FlashProperties.xml",
+      "sha256": "f59683f7aef5698c624e07e5ed64b003bd143a5f5a64b98f43becb3aeb87f225"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28032_FlashProperties.xml",
+      "sha256": "2e16e0695f2f8b0026d794e1b38a4c37916d67a83ddcb4c7e07f40390c53e988"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28033_FlashProperties.xml",
+      "sha256": "df36a66de680682297da6c32afe52a03ec8f808b5e2478777d9198ad979d2047"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28034_FlashProperties.xml",
+      "sha256": "251175ac8d4585687a2e0b2ed0281b331be55ff6489c2ee9805cccca2fc9db25"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28035_FlashProperties.xml",
+      "sha256": "fa531d977250df5ee71974e903dd66d6872358a343e6ceedd244a1c468da5b93"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28044_FlashProperties.xml",
+      "sha256": "b494a4eb2631d16509a0e7bf9e4d5197f8e356102ee6cb2fa2bf55b3b708caf1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28050_FlashProperties.xml",
+      "sha256": "30cd95551c6837117afcb0fbddff67ecba769b1eca046dbd7b964915a0cf1be3"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28051_FlashProperties.xml",
+      "sha256": "241d011e697b3ab75995a8c10434990df7e8aa4fe649b2c62e7b1a4edac56c91"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28052F_FlashProperties.xml",
+      "sha256": "ad818b7ac8abe5e7d9d8213db420953571dcf92a5927b8a028979537920b4650"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28052M_FlashProperties.xml",
+      "sha256": "78e420894fe74ff138a9efb7cc85ebf9a42da107b369cb44a3abe73ee221d473"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28052_FlashProperties.xml",
+      "sha256": "d332df34b7f63cff1cf1ba8cb801d01372c13fb578dcc82bcf5c1b12dc53f6f9"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28053_FlashProperties.xml",
+      "sha256": "b450affd21de1760eeb0623712a7546e3162431f57192e1041410955291e3bff"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28054F_FlashProperties.xml",
+      "sha256": "450eeebfff8415e03135cc5c179db533957c784db2bb71614e8a9e09ebfe901c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28054M_FlashProperties.xml",
+      "sha256": "ebd32430725dec39d28ca53307b54e4173fc4761fccffcf338649d753439a9b6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28054_FlashProperties.xml",
+      "sha256": "3bd033f11064c81350641a239d5cdd7d7759401f6985d5669614163bc4da9bd7"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28055_FlashProperties.xml",
+      "sha256": "a1307f3d5a2fdbbdfec4dd350b4c24a5b132f200a021f0833bc14b7227d93ad0"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28062_FlashProperties.xml",
+      "sha256": "b5d76dc9fa20f028ce093967fd0479f878c86fd19c6b128147e03ef4dd44de27"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28063_FlashProperties.xml",
+      "sha256": "a91ebb956eecae6b523754c880432fb0710ebc2bb3fd7f984aae646fe0128ec4"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28064_FlashProperties.xml",
+      "sha256": "543202cb603ce3fa218bb5847f8dec98da9aa1a7ba44ce94c87194e8f13a75cf"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28065_FlashProperties.xml",
+      "sha256": "e89f411f4fffe5818d13c2fce73cde7804555e20a433fe5c663b11c115bfffcb"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28066_FlashProperties.xml",
+      "sha256": "9aa91472180720da3a4b7a78dee010b23e00a204f7d9450baf4b39d86e00cf5d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28067_FlashProperties.xml",
+      "sha256": "088ab85dd8f4184eb432eefd7d6e436b02ae70cd2f99931066cff0881a640c0d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28068_FlashProperties.xml",
+      "sha256": "550701b1529ccc1fbfb702411de0c1ca8933330aa1b714a1de1307ca6a404fdd"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28069_FlashProperties.xml",
+      "sha256": "286172d1cefa79d5c8491030b554b3226bde36e45ee851f9a8cc68d52cb54a82"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2806_FlashProperties.xml",
+      "sha256": "84ec188c9385ef7ae9b140f6986fb1f863747baaa0dbce42f0e93f22fd020e0c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28074_FlashProperties.xml",
+      "sha256": "c0077bc9fa0294ff3ba28ffe865f6a052ed1fb2c17797d13811f35de47ca592e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28075_FlashProperties.xml",
+      "sha256": "c0077bc9fa0294ff3ba28ffe865f6a052ed1fb2c17797d13811f35de47ca592e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28076_FlashProperties.xml",
+      "sha256": "c0077bc9fa0294ff3ba28ffe865f6a052ed1fb2c17797d13811f35de47ca592e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28079_FlashProperties.xml",
+      "sha256": "c0077bc9fa0294ff3ba28ffe865f6a052ed1fb2c17797d13811f35de47ca592e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2807N_FlashProperties.xml",
+      "sha256": "b8adc821a47daccf92932c0fbc8fb0549da6025afa4e1657fa254552b35542a6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2808_FlashProperties.xml",
+      "sha256": "a0c0ef6cc14a3479b8f10846027124b17fb8181232bbfbdfc1c9a5d2c1f7c327"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2809_FlashProperties.xml",
+      "sha256": "46a3d8c027bd997fe7ed4619b7cfbbca676c38ba8354da29453f46247b29b1af"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2810_FlashProperties.xml",
+      "sha256": "43cc0d35f823a5156e253b599eadb1f4c7cc5ca9dd68b88ff35d8ca91d5bf6ff"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2811_FlashProperties.xml",
+      "sha256": "7aa2f561f2b6193acced7e10305b835d63f253724b073fbfef7d12ea308dadc0"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2812_FlashProperties.xml",
+      "sha256": "ff857747641dc99f75a2bd05aa7d98d4ad3dfa6db4e634a0a2d1b128782a6071"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28232_FlashProperties.xml",
+      "sha256": "79d052d8ff739abdef0294739a7c1690d7e112e2ba7ad13bffc71b8e12cd30c8"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28234_FlashProperties.xml",
+      "sha256": "0f034cb3c87c5720b10794db22c773ebda5823c5e98183ee2855799a75307002"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28235_FlashProperties.xml",
+      "sha256": "f92861cc419069c6ab8063a0faae640df08bc91c634657fcd4072e92f6580603"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28332_FlashProperties.xml",
+      "sha256": "96c3c1d0b023499601c99ed3c0b53cb65b21d517fd452456582c8cf53cd714e7"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28333_FlashProperties.xml",
+      "sha256": "fbafdcd2f54e77fe79bc8edf2d8f6072ba10c69049b3f93d9ef7e734667b3f53"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28334_FlashProperties.xml",
+      "sha256": "6ea3b779a9ee49bdf1abfded9d0c836e8928025052e6654c7cdfa3eb9f78ef9d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28335_FlashProperties.xml",
+      "sha256": "d9195e4e4af76d449c158a511e8e23824a71da5db39797ae12653ceb3d9e9687"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28374D_FlashProperties.xml",
+      "sha256": "41d239d81de407aa9ff4eff93eb50a45deb3495b5fce88d766a68127cf36ee35"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28374S_FlashProperties.xml",
+      "sha256": "b8adc821a47daccf92932c0fbc8fb0549da6025afa4e1657fa254552b35542a6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28375D_FlashProperties.xml",
+      "sha256": "c16815649028febdace3de3769ffc85de1878a7a4a2b0564c1e55e7ffe807359"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28375S_FlashProperties.xml",
+      "sha256": "1340a5f05f0ccad305ef8eaba55724fd3cabdc1fe87931c86c4362f44271f2a6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28376D_FlashProperties.xml",
+      "sha256": "4258b756aa9cb9636b4720c57d3596d911240dd50bf8127e460b8e0586bf7875"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28376S_FlashProperties.xml",
+      "sha256": "f0050ead99f420512b048af014e9a2cff6784f65a10889c496f67fd2012be381"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28377D_FlashProperties.xml",
+      "sha256": "c16815649028febdace3de3769ffc85de1878a7a4a2b0564c1e55e7ffe807359"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28377S_FlashProperties.xml",
+      "sha256": "1340a5f05f0ccad305ef8eaba55724fd3cabdc1fe87931c86c4362f44271f2a6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28378D_FlashProperties.xml",
+      "sha256": "c16815649028febdace3de3769ffc85de1878a7a4a2b0564c1e55e7ffe807359"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28378S_FlashProperties.xml",
+      "sha256": "f162d3ed0bf28f042a03e2770d6f69b4229384399ed65032bf4943b62936eebd"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28379D_FlashProperties.xml",
+      "sha256": "0c8b209751e2ee43d23149151a0251593ac4813f2db97144119a23d18958ba57"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28379S_FlashProperties.xml",
+      "sha256": "bfb35e418f99a634c21b531eb20d641ce659b2d262aa89ac313030e4121ae44e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2837HD_FlashProperties.xml",
+      "sha256": "19033f11f6dd404e598a671bbe4951a545805b4fd8734a1bb6872fce0d4be689"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F2838x_FlashProperties.xml",
+      "sha256": "0c71b9e51a03a1a0d8c9d6cdc2a52dbdb464c388640acc09b523fc81e6aa8d7f"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28475D_FlashProperties.xml",
+      "sha256": "0c8b209751e2ee43d23149151a0251593ac4813f2db97144119a23d18958ba57"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P551x_256KB_FlashProperties.xml",
+      "sha256": "c8b51e2fb56f075ea486abe148f0e950ff1f01a7d33a229bd0ffdde3112b2944"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P551x_320KB_FlashProperties.xml",
+      "sha256": "b7986beec23b1c8902440bd957fa200cdfcd6a2f22ddc24a3b88911ba0205325"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P551x_512KB_FlashProperties.xml",
+      "sha256": "3cfd996f4d41d04beb1f0ea3632ba87d8dea6799e57d3a156dd403ecf241f7a4"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P551x_576KB_FlashProperties.xml",
+      "sha256": "215eea1eaa63384c15c9d7b224ef2d8783771d072f910465fce1db521bfab02e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P551x_64KB_FlashProperties.xml",
+      "sha256": "d807b7c5c651137638a7f1b0c6e59fee18a5287c44ff23260b23a9d734f4f518"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P55x_1024KB_FlashProperties.xml",
+      "sha256": "eaa84ed55417fa55d65ffc8d6c9277a0ae93303389239a43bae19f0423976d64"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P55x_1088KB_FlashProperties.xml",
+      "sha256": "5fd12cc2567637fd212ffd2f166665aec44ee926d9ccf7e41baa183979a62266"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P55x_128KB_FlashProperties.xml",
+      "sha256": "2199dbfdd256b5354000db7fc9823069b8f4a267a14cd290ae88356edf731e0f"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P55x_256KB_FlashProperties.xml",
+      "sha256": "1e6fa62dff8442a61fa72c4df24300f44d4b95c3fa2f4a9315e76db9d42fd95d"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P55x_512KB_FlashProperties.xml",
+      "sha256": "2c040b7db46b8d09a563f4bf2804e0ff6de287ef2ed66f08dbaa824b7c4956e8"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P55x_576KB_FlashProperties.xml",
+      "sha256": "a4b835fe4429ffa6fece44067be98452ff4bd4d77798d06afbe1c3768ae7fbaf"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P650DHx_768KB_FlashProperties.xml",
+      "sha256": "181ea1b49cc0d484790ee7d4f9f3cd5e9f3483f2484cd202d658dbbb7fd6a694"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P650SHx_768KB_FlashProperties.xml",
+      "sha256": "90ab71bd5d633dfadd267930ea445b1949bbd98ff8f245aae01d6f8ad990fdb6"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28P65x_1280KB_FlashProperties.xml",
+      "sha256": "760eacbc33265b15cd6575ab7b10076695a3b422b506d23eb07e8c0fb3af1bd0"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28PLC83_FlashProperties.xml",
+      "sha256": "e0b5c7f7e9e0ec4df20bdadfa00f74085d3688b6084ed17119af1f8d2044d201"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28PLC84_FlashProperties.xml",
+      "sha256": "d0f7eda1b74d5bbda259c84ce3e7c1b95ac78167c75de7b3d4da369c80753008"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28PLC85_FlashProperties.xml",
+      "sha256": "8cb3e9af597fac5fe435321f8a59784cdf25fdd197981569fc2394cf6f252575"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS320F28PLC90D_FlashProperties.xml",
+      "sha256": "51a70063b514c86e7c9189e1f5ee164ed9d190581a0fbaadcc3193658dbe08b1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS470MF03x_FlashProperties.xml",
+      "sha256": "68f55bef705f64fddcdf018928d6979270b20695bac9b61a6e633bd016571a0c"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS470MF04207_FlashProperties.xml",
+      "sha256": "e50f5fe3542f1adb8b8828a56f7dcc740f4551446838631d8fc48e685bda329e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS470MF06x_FlashProperties.xml",
+      "sha256": "1bcd80b6993e5d5afa15e91dd965e7f472ff954566cb9f616b4e04c4d433535a"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS470MSF2x_FlashProperties.xml",
+      "sha256": "09e14a7a3454ba051ce16c4947729b40b7a98358bc545de4558e4276fa399b2e"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS470MSF348_FlashProperties.xml",
+      "sha256": "ef8e4b2c17b87b3b5d18b3c1bb3e83e8e06764f4dde446c380a077a305a91754"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS470MSF542_FlashProperties.xml",
+      "sha256": "92ddf243d00ffe9b16857fbf5ded5d0b84c4c920d65c7432ce50785a99b28036"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570LS033x_FlashProperties.xml",
+      "sha256": "c573ea37b63615fc195cfa63f54c1f120a233e6e5a63ed9e7cdd1cdf0bdc4584"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570LS10x_FlashProperties.xml",
+      "sha256": "81af29ee4b58bfd518513178a6fadbc212af5fafb24ee9ffcca9340b4312f63a"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570LS20x_FlashProperties.xml",
+      "sha256": "094f4c50aa7c6e6c9c58cb84dfe50349338bdf8e08920656126fa3baf2008591"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM41_128KB_FlashProperties.xml",
+      "sha256": "fbcad240f0be6c7729e2d84fd05afc65a74e40317484127fa542ed79b27ba776"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM42_384KB_FlashProperties.xml",
+      "sha256": "bd4cc4e4f5e54488be36588210593f7f4c3d788d536a5667561cea411ceb46d8"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM44_1MB_FlashProperties.xml",
+      "sha256": "013dbf109b72b7435b139be8b0d9aed6e615dca39a298d7649ca7601dfe5925a"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM44_768KB_FlashProperties.xml",
+      "sha256": "77862ad53077097f41d4549a8f40cb81be79e11b396101cc125887a8da8de0ee"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM46_125MB_FlashProperties.xml",
+      "sha256": "a0b7c15da4dfad18cdcd1b41d042b7894788415132ebac2c1c83bdb9725163f5"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM46_1MB_FlashProperties.xml",
+      "sha256": "9d21adc47d7aa75775364ff3cd68f33e1fcedf85b12928424a5b0eb3539dac17"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM46_768KB_FlashProperties.xml",
+      "sha256": "ab865fb35f748a333312132405895513ba728750b336d6ddea504621076f127a"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM48_2MB_FlashProperties.xml",
+      "sha256": "cd8c887dcb15f83cb017e9b00572eb085a5bdb41c32b4b031354cb6001190b5b"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570_RM48_3MB_FlashProperties.xml",
+      "sha256": "901ed9d113b95f8177bce5091426da98fa8e1520ba5ee47d338342fc1023b5b1"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/TMS570xC_RM57_4MB_FlashProperties.xml",
+      "sha256": "e57248c2139f5599c4fde0e7cfa9263aa7b2c1c7818527bfe8a6e7e807316416"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/UCD3138064_FlashProperties.xml",
+      "sha256": "4bac465c01e7701853140802c1d94792a734b42ab10d045d27445579458be287"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/UCD3138128_FlashProperties.xml",
+      "sha256": "8d5a901bea8db6076ff643c5bdec9411b4329c6669c61fd6285aabc24fb5eb88"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/UCD3138A64_FlashProperties.xml",
+      "sha256": "e9f88b98a9d67e137471a9ad64d5985190142a455f7453a3bcb3026cf94d23c0"
+    },
+    {
+      "path": "ccs_base/DebugServer/propertyDB/UCD3138_FlashProperties.xml",
+      "sha256": "5369b2efb66a7c293b08c8d7d78630a297a22766e573ee0ff4495ce48a4d262b"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/C2000_25.11.xml",
+      "sha256": "14e1f7e9034a725fc49f5f519393b9266e2d8f157835bece9beba2817a1e96c6"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_15.12.7.LTS.xml",
+      "sha256": "e54d0e69971cab12bca0aedbeea6115adb4f57d83c78530ce1dc8a4d7351937d"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_15.3.0.xml",
+      "sha256": "549da4b14fbd2c1e78f43bce56df91ea71456406d5dce2b332e0b4f5d724f5b8"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_15.9.0.STS.xml",
+      "sha256": "79e8506d83eb258a98287ac028a9f1df0996ada7bc20cafc3033a7eb780812ce"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_16.12.0.STS.xml",
+      "sha256": "8a8e31ceeac96c0ef7b4138543acc33611561f45c4f282767a1665a48f5c40d9"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_16.3.0.STS.xml",
+      "sha256": "f2b556154ba0bbc22374a6605ea3c70dc0d38f673ee59a21d0399207e0f2dfd8"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_16.6.0.STS.xml",
+      "sha256": "2e604eeacabb7388a3e47954ff0f42e865040622ee21c4bcabb637ab21997beb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_16.9.11.LTS.xml",
+      "sha256": "19b0e81ebb938284a8b0c397acd58ed9502bf3e92390a0f9b8b4a4d9a6edeb7b"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_17.3.0.STS.xml",
+      "sha256": "93bd7080323882350ddbd661914be0f6118da3e1ddfdf66ce63605c07fcc1acd"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_17.6.0.STS.xml",
+      "sha256": "dc555a4442b546e6ab565a808f2b0655b7246f9520b784897fc178d92cf9c28d"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_17.9.0.STS.xml",
+      "sha256": "77cd682388433bf2f16ff86802c96be6acd88da2dd968f476e4bf64b7b76ec2a"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_18.1.7.LTS.xml",
+      "sha256": "e0b83ba371ff5f7fd88bb81acf96f29ac894c6377a22488da96765e01ca820ec"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_18.12.5.LTS.xml",
+      "sha256": "c2bf400f5eb830ad8678694d0cb0faf8493dafa50719e8b2b748ae4aeedd6162"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_18.9.0.STS.xml",
+      "sha256": "2c07c41cd8040414d5fbf7d20f1a2a08c6b6da6cbde0ade9189d4d47b604b4db"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_19.6.0.STS.xml",
+      "sha256": "3528885f84af2225530d1110517bff4ae7acc45a68c9c851e3e214349a3983a7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_20.2.5.LTS.xml",
+      "sha256": "38beddfd802c59ddd25cfc4f331306393f4e169e8fba431fed6db72a62b55f93"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_21.6.0.LTS.xml",
+      "sha256": "afe5ac2b5fd1f3c3ec2c8aaca78f57730d11c21a054133f10f9e6ebf48968832"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_22.6.2.LTS.xml",
+      "sha256": "b2940e9ff38775c51c49caa717e5fbb0f3c9a1db83c2ce9aa47fa860f1b5caed"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_25.11.1.LTS.xml",
+      "sha256": "84e04b33125a642e4ca2da246c1131971c82ef1a3a1e5e836e9fa5aa177d1c30"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_4.1.4.xml",
+      "sha256": "87fafe7551684bd4139866d50f6038b5798a0fbf6d11591971e6d3aec0d96454"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_5.0.2.xml",
+      "sha256": "8e75ceff3d95628fe19a00d92df06ed0a3919372f702265181c91fa8871be708"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_5.1.6.xml",
+      "sha256": "088abfac439f496011f3e9512c6f0181a3080600a8ee1e8ecd76c8932573c2bf"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_5.2.15.xml",
+      "sha256": "9fde0632975fd22cdf7910bec03a222e74f4d840a5eba7fbfbb57d744584c690"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_6.0.6.xml",
+      "sha256": "de629ad8f3c35f6f0adc4cef8c4c6d8355bfa01f3c0cb8a97a2eb6d3d183dee7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_6.1.10.xml",
+      "sha256": "4382452641933e9dd9b858c173f1f0682bb9febb17bf384a2e9e5538098c0f8d"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_6.2.11.xml",
+      "sha256": "5d4ab3dee735ed9d89b44ab4f46b53a7a85e9913fd7548fe9460ed428c5cfbb0"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c2000_21.0.1.202611090034/resources/toolDefinitions/native/C2000_6.4.12.xml",
+      "sha256": "3f3e5f30c4aed7af0b3752e4cc9869b4c31efce4ab750f61667fc6702a2cda8d"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5400_1.0.0.202611090034/resources/toolDefinitions/native/C5400_4.1.1.xml",
+      "sha256": "f9b54323792d4c51b1464f60b86592b521cd888bde42af49ba5647c8dbb44052"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5400_1.0.0.202611090034/resources/toolDefinitions/native/C5400_4.2.0.xml",
+      "sha256": "e67ac91ff4daf257f16d84a46e5c4a68a5db14edff595d1f18a9ac4c8cb4e402"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5500_1.0.0.202611090034/resources/toolDefinitions/native/C5500_4.0.2.xml",
+      "sha256": "f8315573fb0212886de7b68772318f752307c05c3d07cb9656028b6629c317c7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5500_1.0.0.202611090034/resources/toolDefinitions/native/C5500_4.1.2.xml",
+      "sha256": "62429d7dae84bd1617cda7342867c92e8dd34edbfa1d88a7cf469af659724e69"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5500_1.0.0.202611090034/resources/toolDefinitions/native/C5500_4.2.3.xml",
+      "sha256": "5af55278a2aefc42c7564f21706801f39ed0323d615b25fd44185a21c5dadb3f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5500_1.0.0.202611090034/resources/toolDefinitions/native/C5500_4.3.9.xml",
+      "sha256": "182f61ea1865b859527fbde39860356a6fa60fc81b0883c5cfbd4eb49a97bf72"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c5500_1.0.0.202611090034/resources/toolDefinitions/native/C5500_4.4.1.xml",
+      "sha256": "8fe80362f4bc4d7d740a7d1d384c17367a235ac9084adade2f07a0689cd3e0d2"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/C6000_8.5.xml",
+      "sha256": "4dd06a8adc93688091ce5951396c20fa2df657048498cab2e9b5055adf55bab9"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_5.3.0.xml",
+      "sha256": "0efda60ead69f4e9ccb5273114a8ae8e7f65f1815108841fabfe4fc550c172c2"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_6.0.31.xml",
+      "sha256": "13ea2d0fbee75e95e51bd16dcff33c8635ad7389cff9dab71f4cc56dc1c5b826"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_6.1.23.xml",
+      "sha256": "cdcf29aa638b7da135277bd183aef28da0d790682a11c349d0f47bbd4bd2c581"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_7.0.5.xml",
+      "sha256": "38890d5ea3de2fad1968acc99b2742c0cb22b73817898b58c0af1b4e7cda1002"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_7.2.12.xml",
+      "sha256": "e2de393fc75e30331fd98c47a7946364a725f58f563f82c10881a9842914012d"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_7.3.23.xml",
+      "sha256": "eee786a167482ccba830b09a2d5aae38eda893a90d2f57c205f25c09c03d1692"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_7.4.24.xml",
+      "sha256": "2cc84d792ff6831781588a62b8b0307b69ea0c8f07a8b6f778d5ff6db359dc2b"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_7.6.0.xml",
+      "sha256": "755bbfa1858cc6827b02810abe8d70631e6a1d5172e54922ab2f532a85791ecb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_8.0.4.xml",
+      "sha256": "555cb895aaba0137ba96137a5a2dbfd609cfcf0777994fb85d67f691d6dd36b3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_8.1.8.xml",
+      "sha256": "4cb2a7ff34e8cd3f450b081558a956937078c75c4933a5ae926dd4eae9a9d2e2"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_8.2.8.xml",
+      "sha256": "55b5aea93de1703504c6a1c655a5cf08cee64a8ebb2f45a9056f447a699d3873"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_8.3.13.xml",
+      "sha256": "8e06b8591c26973812d16e9fa60c364bfa4381c8aef040ab8bff97e05994a848"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c6000_21.0.0.202611090034/resources/toolDefinitions/native/C6000_8.5.0.LTS.xml",
+      "sha256": "e3a60a6ede8c81e7618a836d0db208d62d6f10cc1818d5140243636b57fec453"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/C7000_5.0.xml",
+      "sha256": "731329b86b84024b43ca52cb2e8c01ad1ce2c607788c7caf2e9c6082e4ebc215"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_1.0.0A.xml",
+      "sha256": "51b17872bf71926ae77c33fb09f90f4d9b7018df941b1bccb2cdd4f6fa38e2dc"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_1.2.0.STS.xml",
+      "sha256": "db6d251dbd9051773c665fe07d675cda6dfae25d830b33324cd4777bbacef1ff"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_1.3.0.STS.xml",
+      "sha256": "938dfab37762e970a8c78e167c4935867a0c7a0723102a4c6277d1be22c10998"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_1.4.2.LTS.xml",
+      "sha256": "dfded60ea1659788cca8508815dd8d35170c20504dc6766e54f6b89dee5d3c50"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_2.1.2.LTS.xml",
+      "sha256": "18a87f799bc9efd55139ced6c2995319f09ebf571a7fcc0434117ffb8bf0a075"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_3.0.0.STS.xml",
+      "sha256": "92e1f34f11fb4481b9662ffb7e0071fb1f28a94f51f83ce58e9db7fba59d069e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_3.1.2.LTS.xml",
+      "sha256": "e55b87fd8e4c7f06d6206bae33a02eaddeecb39cc287934c1edebd3bf339425e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_4.1.1.LTS.xml",
+      "sha256": "bd5fa8edac348a79992db0751adeb146b1ace4918f574495f077d3407a88cb67"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.c7000_21.0.0.202611090034/resources/toolDefinitions/native/C7000_5.0.1.LTS.xml",
+      "sha256": "dae785f543c5676630584e07b8ef38bf436763506dc7ebc8cb8f609630fd3276"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.eve_1.0.0.202611090034/resources/toolDefinitions/native/EVE_1.0.9.xml",
+      "sha256": "d89b4148f826b6349040675729573830359c8546741c2569a092991387239060"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/c2000/template_tool__C2000_GNU_0.0.xml",
+      "sha256": "d36ee5117846df82085e092fdde2788018a5a7814ab75939e7710bb3396e2cd6"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/c2000/template_tool__C2000_GNU_11.0.xml",
+      "sha256": "285ff277b1c377cb4eaf7609d32527cfc7dc3dd7520398a42615978a80edee1c"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/msp430/template_tool__MSP430_GNU_0.0.xml",
+      "sha256": "cea01380fc7048cafe49fb493bd22526b3ca1f9d7dbbfc9effd2c806d09dc3cc"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/msp430/template_tool__MSP430_GNU_11.0.xml",
+      "sha256": "ba9b51ca414bda0cf29d3d68a86acf8674b71ee6dafdfddb3001de95654ca4cb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/msp430/template_tool__MSP430_GNU_8.2.xml",
+      "sha256": "82a323a6d00eea16a3affc849a603a871c855176eea6a5c673f590ffc3ca245f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_GNU_0.0.xml",
+      "sha256": "a95a2d943666ee3dbe86d634a2a3ed064eba948f7776c4d05ab51146ca0c9f51"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_GNU_11.0.xml",
+      "sha256": "f6fbeabf4e93e771d1be7b3e17af83301ad73d80bd2aaedf71861baebbdf3090"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_GNU_0.0.xml",
+      "sha256": "3b35b4cc44fbfe5959b0e2d0cab09dd4078613c9100f3ea84098baf9a8283077"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.gnu_20.4.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_GNU_11.0.xml",
+      "sha256": "e5ce107ba2c74b44e2cc07725e954477bf9e41ee037d1a09b9e01e0c7e3585d2"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/MSP430_21.6.xml",
+      "sha256": "11e129078070bac7dc990930d3912f2b875024b9c49a0e3c2f24d98bb69d1d15"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_15.12.7.LTS.xml",
+      "sha256": "edeefab54a15342df3abdfaa5617958e667d62a8fb4d350ba36034ed6af92858"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_15.3.0.xml",
+      "sha256": "f170f86166ba370052f09f57db95aee512cd73e9b43a2c85330f20526a01bc38"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_15.9.0.STS.xml",
+      "sha256": "2c59c430bb6f0e7f4dc641a575d4cddfa2bbce8f4961c3906875c4bb4a36bb16"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_16.12.0.STS.xml",
+      "sha256": "9f6c7372c4b559fecc527cead536dc10d6bbf46893f4b7f31643b372a638a0ef"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_16.3.0.STS.xml",
+      "sha256": "05c36f10806468848b8913467645b01ce326cf540e3cdfd7402f7514682f4712"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_16.6.0.STS.xml",
+      "sha256": "158ad0aaea060a14f38edbb6d7b407eb8d875e95ea91e33ef630f7dc65be7dfb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_16.9.11.LTS.xml",
+      "sha256": "8b83d62087b7b2bdf0f7c446cc5cfa9de494eb277ac496265a5abdcf4cf6dd59"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_17.3.0.STS.xml",
+      "sha256": "1a1f393623aca1611e7b01c20c223b444a11dbdd5814750b8cba509f5ad828f3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_17.6.0.STS.xml",
+      "sha256": "adde866a6bf33592ca3e7db92bbb9ff4eb09670b0fee63cbcb60255005736ee6"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_17.9.0.STS.xml",
+      "sha256": "da0c1b6261154e9b1dcf637412d7de908c699ca97063a010be81ae7d7f532545"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_18.1.7.LTS.xml",
+      "sha256": "3ea66e94e8590d357b93c05267763b362d49d91785ec5207b552ee63c3f01c66"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_18.12.5.LTS.xml",
+      "sha256": "29b2c1bc95f41a3eb3e9446d2ba90b085731d78486d89934434bdd724fca91b3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_18.9.0.STS.xml",
+      "sha256": "dfdb76ff480584b1967b73ad43d3f19462b2cb55fba8a295277c10950d099d46"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_19.6.0.STS.xml",
+      "sha256": "613ecece820951b62e61e10f22f742f5e4f9ae238e32ea9542a4c6eb4e7eae66"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_2.0.2.xml",
+      "sha256": "bbb828974ab84cd3acda511b1cc62a7e4ceb1087e5f8dabaed6dc6ac256b8dc2"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_20.2.5.LTS.xml",
+      "sha256": "d9fa93ea1a4a2057680e6b3b9f3fd4f8433f221f9865acad091e5ebbff47972b"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_21.6.2.LTS.xml",
+      "sha256": "d089b420e329a6c8bb53d4cd6e42788e92271e89a296ff0aa2d6ba133f477222"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_3.0.1.xml",
+      "sha256": "953495826a97e8c8178d2c9ed21be7820de0b1ce0619632939cd03058b245b3c"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_3.1.0.xml",
+      "sha256": "8ef0bfc9e13cf0a4580c534a80474a315f769aec5410d1f93aed9efa8d13660d"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_3.2.3.xml",
+      "sha256": "75f904d2bc64ed8f242e2d5599cb7102947b0a36d54b13b61684e16cb9b4ed83"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_3.3.3.xml",
+      "sha256": "0dcba60825b46c93701296748d1239ad6fe3a8333dc7c245391b832c521b9b77"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_4.0.2.xml",
+      "sha256": "aa78b22e6c138b96c8baa74e0fda7987527c93c2df01bbba07a899a547a39bb1"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_4.1.9.xml",
+      "sha256": "c758da3fb3ca310840066fb1170e790dbddb1cd1dee16d6a62522d9bb7179d5f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_4.2.7.xml",
+      "sha256": "3072ce380222c800ab10adac0edccf0e9e16dd06c6a5c24156d4e7394ea8ba46"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_4.3.8.xml",
+      "sha256": "430e57a847a41b4225893104d6f05d28f0bcce49867fa7dd4271ccd8de7f6055"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/MSP430_4.4.8.xml",
+      "sha256": "ff36badb7300e8a0fb845c9ac790c71d2a7059465022fe56b43c93bc1bbe096c"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp430_21.1.0.202611090034/resources/toolDefinitions/native/metadata/CHECK_MISRA__MSP430_3.3.xml",
+      "sha256": "6a0dd4c2cad24f80349ebab4697da6b5753cdec19b94f3b110d1ab80b1596f85"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_15.12.7.LTS.xml",
+      "sha256": "e52c67161d0171f87623eed30842cad461ad824fe52264bdf4949d02e1e13636"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_15.3.0.xml",
+      "sha256": "3bbb2ee9eccd70aefca5cb87bb4ce6ec1415c7a1d56bd3c9f9bbf32d7597062e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_15.9.0.STS.xml",
+      "sha256": "d6ce094da218f588665f6b8b3d524c196eacc42f5bbc2cedbab312513102f5ce"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_16.12.0.STS.xml",
+      "sha256": "abd4087793dccc251e624a5ed33d1a05df751104bbbf0a1646b487e693a159ca"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_16.3.0.STS.xml",
+      "sha256": "6cb54c5bcc4d4763e2d3e89238a85101b396b6e02b4a7b7935d2de1032051b94"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_16.6.0.STS.xml",
+      "sha256": "b43b1e08750d47cc008ca04fe4f216e663d5b28dc790e7899872e8f945641612"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_16.9.11.LTS.xml",
+      "sha256": "165b9794602c9aaecd969dd9406571a0ee983fef6da7e484271294b214b06d3f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_17.3.0.STS.xml",
+      "sha256": "062afa6f0072aebe77a348ff64ab40470902a121a2438847420a16a15eb3df80"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_17.6.0.STS.xml",
+      "sha256": "1fa8b4a94ec95d093b029f7c251451c997805f444aa16e9a2ecb3427f6a180c0"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_17.9.0.STS.xml",
+      "sha256": "dcee9b7c0f4bca0ec614c17eee1f4ae4351423ba534a903b16e5766f5dba78e3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_18.1.7.LTS.xml",
+      "sha256": "acb85c6b2a6c7ca02748c0d04b18ccbe707ba3641d49038ae50b53bd36577e2f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_18.12.5.LTS.xml",
+      "sha256": "fcdb5426e9769fc71f6737cdc69af079b4d2877487970b664db9adf355ebc394"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_18.9.0.STS.xml",
+      "sha256": "24756775d61e3ca78e993d49f046720a2c06d9437d076df3ec172074afe9a163"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_19.6.0.STS.xml",
+      "sha256": "998ff0535f5473becdb4c7331ee61a705d8a9651f7de706f8bfbd15f755ad103"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_20.2.7.LTS.xml",
+      "sha256": "3be3ae5eee4999c8415052e10bef7e4948671c8b1d78aeb28df9b75ba15463b3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_5.0.4.107.xml",
+      "sha256": "6e4410ff841df27fc7d91c52ce3df960c3660fff59bae97401ee0b98ec2a1c99"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_5.1.14.xml",
+      "sha256": "bf9009c673c9a2b649de32eeaf1e9d2bbdea9da7405d40b3d51e23f567725055"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.msp432_20.2.0.202611090034/resources/toolDefinitions/native/MSP432_5.2.9.xml",
+      "sha256": "51810452bd162ad96a972b169a22255c0a84de4023d31586d39ca6a47cd19b2e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.pru_1.0.0.202611090034/resources/toolDefinitions/native/PRU_2.1.5.xml",
+      "sha256": "b534ed925983cf7dfcf0916a797f00610f3c4f220f6931109c077ed256ca2dbb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.pru_1.0.0.202611090034/resources/toolDefinitions/native/PRU_2.2.1.xml",
+      "sha256": "596264c044013cbb2e5e6caa6ae35affe2c9986c0af1b1c1dafefdf9586db672"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.pru_1.0.0.202611090034/resources/toolDefinitions/native/PRU_2.3.3.xml",
+      "sha256": "372e907c74392c2f97318eca366bd589fa5eb4d3f9391b059a98713541527530"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/resources/toolDefinitions/c2000/C2000_TICLANG_2.1.xml",
+      "sha256": "121deedf7700c466e811085d06662685843151f654fb3edeedc9d8b60bf7def5"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/resources/toolDefinitions/msp432/MSP432_TICLANG_4.0.xml",
+      "sha256": "10a300b4d15be8a148a130a2cb69f87949c9c47a539dbd2415536cd4cb8bca9b"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/resources/toolDefinitions/tms470/TMS470_TICLANG_4.0.xml",
+      "sha256": "0915950bf65b2bc1f05de2ebe320681dbd580729f23a9a68728964613a68f79e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/c2000/native/C2000_TICLANG_0.0.xml",
+      "sha256": "b3db4e2f47781358c9051eff40c949c49bc5b31bbc151b207ab27fabcabb5e21"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/c2000/native/C2000_TICLANG_2.0.xml",
+      "sha256": "38371de74dda62bd570394e17d0b924413a440a05c58465b368369f53130e415"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/c2000/native/C2000_TICLANG_2.1.xml",
+      "sha256": "af4b39484dceca73faabb624801a45c2132a980f7a8779e8a32672726ab4ba3c"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/c2000/template_tool__C2000_TICLANG_0.0.xml",
+      "sha256": "a9dbffb39a10766a629ea4cdf5dbc76710a0a9f5b92de4069b6c71020ce36385"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/c2000/template_tool__C2000_TICLANG_2.0.xml",
+      "sha256": "a767a8cae89748359c6ab5f0fe65377ee36b3f1d52055393d524dc9683dd68b5"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/c2000/template_tool__C2000_TICLANG_2.1.xml",
+      "sha256": "6bbdaf7872a1759a459415f7ab9b998e7849af470df76ee9b855d3d09fe76d00"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_0.0.xml",
+      "sha256": "222d9fb9630c77a37694fe6ec79f2654513362e02c8752fcc32678ccaf01f134"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_1.0.xml",
+      "sha256": "01be1e12a37342129d66d2ce75dc4e86d33127f33501d3e746ee09c651d9fea7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_1.3.xml",
+      "sha256": "01be1e12a37342129d66d2ce75dc4e86d33127f33501d3e746ee09c651d9fea7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_2.1.xml",
+      "sha256": "87606c274b886adfe49071e0c7775900ade1be1523c172b4d6074a754d355470"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_3.2.xml",
+      "sha256": "bd09a991efe627123cdb8bb904d6888f360bf7cf2c95131ef8b69a86480bf0fb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_4.0.xml",
+      "sha256": "911267c27bebc2733ee71bbab8620857bc21d10730541b9832e18f7891776eb8"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_5.0.xml",
+      "sha256": "0eca3ba7a7e21fe20e8f737977946dfbd9eedb1dbab861c14d2572ea09ee0c45"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/native/MSP432_TICLANG_5.1.xml",
+      "sha256": "b04b7fdd9060e656f70b2b7cac0c30fc854fa0ef268b9d33c445421b1793b98a"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_0.0.xml",
+      "sha256": "ee1e8567ac5dcc77006855d3e40cc50483e5556cf8067ec0d48c5d3340f2a7e8"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_1.0.xml",
+      "sha256": "29468d9d2c959ab383900fa6293bbdc4402b5d1a9ffd91f9a27aa1de6e3e2632"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_1.3.xml",
+      "sha256": "384f41dc5613f0c472c3e1e5c8daa10b4cecdad8c9e513cca2eee6dfb827d944"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_2.1.xml",
+      "sha256": "556f1d02c391e9d2695abf02d1a2d871af15673ef01858f05f852bc9368e3a0b"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_3.2.xml",
+      "sha256": "5f0fb061f97596abeb83d69310d96fa5fbe395f1b1ac060e7141489e3a53b74e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_4.0.xml",
+      "sha256": "536335e2a5b1df8dc3f354bb0d530e3585124cd0d806178563d6758d2d759bf6"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_5.0.xml",
+      "sha256": "69affb6a7b0e1a668ebc7b48f491fa35979cdeb233d857ca6a790080f7b2270c"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/msp432/template_tool__MSP432_TICLANG_5.1.xml",
+      "sha256": "e20e8493a99419e3162a3ab1eeee97884a5cdc329d21bf6db7e5d184143ab0e9"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_0.0.xml",
+      "sha256": "222d9fb9630c77a37694fe6ec79f2654513362e02c8752fcc32678ccaf01f134"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_1.0.xml",
+      "sha256": "01be1e12a37342129d66d2ce75dc4e86d33127f33501d3e746ee09c651d9fea7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_1.3.xml",
+      "sha256": "01be1e12a37342129d66d2ce75dc4e86d33127f33501d3e746ee09c651d9fea7"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_2.1.xml",
+      "sha256": "87606c274b886adfe49071e0c7775900ade1be1523c172b4d6074a754d355470"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_3.2.xml",
+      "sha256": "bd09a991efe627123cdb8bb904d6888f360bf7cf2c95131ef8b69a86480bf0fb"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_4.0.xml",
+      "sha256": "911267c27bebc2733ee71bbab8620857bc21d10730541b9832e18f7891776eb8"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_5.0.xml",
+      "sha256": "0eca3ba7a7e21fe20e8f737977946dfbd9eedb1dbab861c14d2572ea09ee0c45"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/native/TMS470_TICLANG_5.1.xml",
+      "sha256": "b04b7fdd9060e656f70b2b7cac0c30fc854fa0ef268b9d33c445421b1793b98a"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_0.0.xml",
+      "sha256": "e4273206616afb4ae3d704d94100a3d3ebe09750514b4e7d36d91b3cc1ddd6d1"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_1.0.xml",
+      "sha256": "8365f22a82e39b6b4b1eba6b71ea51311e99e7849a33232bc913f368a9470761"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_1.3.xml",
+      "sha256": "7ad623bdd119377a1806fccc1f24ee15a0b040c27b751007a93053e5c7db72b9"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_2.1.xml",
+      "sha256": "317947c698ca83795915e967411bbff1d249fd0b6f4c69b3e56cff70608e0941"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_3.2.xml",
+      "sha256": "09ff555b8f996589dd6548c44c26d4117b4b045545da89ff230d9bc1d00baddf"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_4.0.xml",
+      "sha256": "bee3d0a31851afc04f27107822affa612be078ecc10fe50fc01b01c852eae14a"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_5.0.xml",
+      "sha256": "9f060ca85a48f43b7b9a2114ac527467c980476abf4644b80fbebf86db5ecebf"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.ticlang_21.0.0.202611090034/templates/toolDefinitions/tms470/template_tool__TMS470_TICLANG_5.1.xml",
+      "sha256": "6484c20b9fcbb44238cfc837866bb3a15c144138df653e0423956fc7a2e1223a"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_15.12.7.LTS.xml",
+      "sha256": "e52c67161d0171f87623eed30842cad461ad824fe52264bdf4949d02e1e13636"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_15.3.0.xml",
+      "sha256": "3bbb2ee9eccd70aefca5cb87bb4ce6ec1415c7a1d56bd3c9f9bbf32d7597062e"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_15.9.0.STS.xml",
+      "sha256": "d6ce094da218f588665f6b8b3d524c196eacc42f5bbc2cedbab312513102f5ce"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_16.12.0.STS.xml",
+      "sha256": "abd4087793dccc251e624a5ed33d1a05df751104bbbf0a1646b487e693a159ca"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_16.3.0.STS.xml",
+      "sha256": "6cb54c5bcc4d4763e2d3e89238a85101b396b6e02b4a7b7935d2de1032051b94"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_16.6.0.STS.xml",
+      "sha256": "b43b1e08750d47cc008ca04fe4f216e663d5b28dc790e7899872e8f945641612"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_16.9.11.LTS.xml",
+      "sha256": "165b9794602c9aaecd969dd9406571a0ee983fef6da7e484271294b214b06d3f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_17.3.0.STS.xml",
+      "sha256": "062afa6f0072aebe77a348ff64ab40470902a121a2438847420a16a15eb3df80"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_17.6.0.STS.xml",
+      "sha256": "1fa8b4a94ec95d093b029f7c251451c997805f444aa16e9a2ecb3427f6a180c0"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_17.9.0.STS.xml",
+      "sha256": "dcee9b7c0f4bca0ec614c17eee1f4ae4351423ba534a903b16e5766f5dba78e3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_18.1.7.LTS.xml",
+      "sha256": "acb85c6b2a6c7ca02748c0d04b18ccbe707ba3641d49038ae50b53bd36577e2f"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_18.12.5.LTS.xml",
+      "sha256": "fcdb5426e9769fc71f6737cdc69af079b4d2877487970b664db9adf355ebc394"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_18.9.0.STS.xml",
+      "sha256": "24756775d61e3ca78e993d49f046720a2c06d9437d076df3ec172074afe9a163"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_19.6.0.STS.xml",
+      "sha256": "998ff0535f5473becdb4c7331ee61a705d8a9651f7de706f8bfbd15f755ad103"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_20.2.7.LTS.xml",
+      "sha256": "3be3ae5eee4999c8415052e10bef7e4948671c8b1d78aeb28df9b75ba15463b3"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_4.1.7.xml",
+      "sha256": "6fb009ab992de49bdddba534fe8f01e8cdd2b92b5fddf34cbf48bf7b785b2c13"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_4.4.18.xml",
+      "sha256": "20ddae5521cf25dda9b9c5bf65d87277973d9041da71fdbd0576f2548689c1ed"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_4.5.2.xml",
+      "sha256": "372ee3c6c37b8e0fadaf55f2a4ac45d7142600539907f57a0993ab2929a54b6a"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_4.6.6.xml",
+      "sha256": "4fe4f904ff51a2259aad97383af0e5befb60d85ca33d6f4e61b3f71622e8beb6"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_4.7.1.xml",
+      "sha256": "3c5357a9874d547343eae8ca68d815431dc2b622b701ff4efeab7afa76c10309"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_4.9.9.xml",
+      "sha256": "701aa870031f86d7c93cc13fdd756ce22c4d917a58cd955a0308bda72decec98"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_5.0.4.107.xml",
+      "sha256": "6e4410ff841df27fc7d91c52ce3df960c3660fff59bae97401ee0b98ec2a1c99"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_5.1.14.xml",
+      "sha256": "bf9009c673c9a2b649de32eeaf1e9d2bbdea9da7405d40b3d51e23f567725055"
+    },
+    {
+      "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_5.2.9.xml",
+      "sha256": "51810452bd162ad96a972b169a22255c0a84de4023d31586d39ca6a47cd19b2e"
+    }
+  ]
 }

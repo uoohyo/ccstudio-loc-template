@@ -2,7 +2,119 @@
   "menubar/6_ccs_project": {
     "label": "Project"
   },
+  "menubar/6_ccs_project/2_ccs_build/9_ccs_advanced_build": {
+    "label": "Advanced Build"
+  },
+  "menubar/6_ccs_project/3_ccs_config/3_ccs_build_configurations": {
+    "label": "Build Configurations"
+  },
+  "menubar/6_ccs_project/3_ccs_config/4_ccs_system_configurations": {
+    "label": "System Configurations"
+  },
+  "menubar/6_ccs_project/3_ccs_config/5_ccs_executable_actions": {
+    "label": "Executable Actions"
+  },
+  "menubar/6_ccs_project/4_ccs_source/1_ccs_refactor": {
+    "label": "Refactor"
+  },
+  "menubar/6_debug/a_controls/ccs.reset": {
+    "label": "Reset"
+  },
+  "menubar/6_debug/a_controls/ccs.profile_clock": {
+    "label": "Clock"
+  },
+  "menubar/6_debug/a_controls/ccs.debugger_properties": {
+    "label": "Debugger Properties"
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load": {
+    "label": "Load"
+  },
+  "menubar/6_debug/b_configuration/ccs_debug_configuration_submenu": {
+    "label": "Configurations"
+  },
   "menubar/7_ccs.gel": {
     "label": "Scripts"
+  },
+  "navigator-context-menu/6a_ccs_build/9_ccs_advanced_build": {
+    "label": "Advanced Build"
+  },
+  "navigator-context-menu/6d_ccs_config/1_ccs_build_configurations": {
+    "label": "Build Configurations"
+  },
+  "navigator-context-menu/6d_ccs_config/2_ccs_system_configurations": {
+    "label": "System Configurations"
+  },
+  "navigator-context-menu/6d_ccs_config/3_ccs_executable_actions": {
+    "label": "Executable Actions"
+  },
+  "navigator-context-menu/6e_ccs_source/1_ccs_refactor": {
+    "label": "Refactor"
+  },
+  "debug-threads-context-menu/b_terminate/ccs.reset": {
+    "label": "Reset"
+  },
+  "debug-variables-context-menu/a_a_format/y_Cast_To_Type": {
+    "label": "Cast To Type"
+  },
+  "debug-variables-context-menu/a_a_format/z_Q-Values": {
+    "label": "Q-Value"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.graph.selected.value.var": {
+    "label": "Graph Selected Value"
+  },
+  "debug-variables-context-menu/a_b_memory/z_add_selected_value_to_graph": {
+    "label": "Add Selected Value to Graph"
+  },
+  "debug-watch-context-menu/a_a_format/y_Cast_To_Type": {
+    "label": "Cast To Type"
+  },
+  "debug-watch-context-menu/a_a_format/z_Q-Values": {
+    "label": "Q-Value"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.graph.selected.value.watch": {
+    "label": "Graph Selected Value"
+  },
+  "debug-watch-context-menu/a_b_memory/z_add_selected_value_to_graph": {
+    "label": "Add Selected Value to Graph"
+  },
+  "menubar/4_view/0_primary/z_ccs_plugins": {
+    "label": "Plugins"
+  },
+  "menubar/4_view/2_views/1_console": {
+    "label": "Console"
+  },
+  "menubar/4_view/2_views/ccs_debug": {
+    "label": "Debug"
+  },
+  "menubar/4_view/2_views/Graph": {
+    "label": "Graph"
+  },
+  "menubar/3_selection": {
+    "label": "Selection",
+    "format": {
+      "message": "Selection",
+      "args": []
+    }
+  },
+  "menubar/4_view": {
+    "label": "View",
+    "format": {
+      "message": "View",
+      "args": []
+    }
+  },
+  "menubar/5_go": {
+    "label": "Go",
+    "format": {
+      "message": "Go",
+      "args": []
+    }
+  },
+  "menubar/9_help": {
+    "label": "Help",
+    "format": {
+      "message": "Help",
+      "args": []
+    }
   }
 }

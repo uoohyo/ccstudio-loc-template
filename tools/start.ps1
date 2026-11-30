@@ -14,6 +14,8 @@ if (-not $config.enabled -or -not (Test-Path -LiteralPath $launcher)) {
     $normal.EnvironmentVariables['THEIA_CACHE_ROOT_DIR'] = $config.cacheRoot
     $normal.EnvironmentVariables.Remove('CCSTUDIO_LOC_MANAGED')
     $normal.EnvironmentVariables.Remove('CCSTUDIO_LOC_ROOT')
+    $normal.EnvironmentVariables.Remove('CCSTUDIO_LOC_OWNER')
+    $normal.EnvironmentVariables.Remove('CCSTUDIO_LOC_SESSION')
     $normal.EnvironmentVariables.Remove('THEIA_PARENT_PID')
     $normal.EnvironmentVariables.Remove('ELECTRON_RUN_AS_NODE')
     [System.Diagnostics.Process]::Start($normal) | Out-Null

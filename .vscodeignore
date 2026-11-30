@@ -12,3 +12,4 @@ tools/catalog.py
 *.vsix
 docs/**
 .gitignore
+tools/audit_sources.py

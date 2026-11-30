@@ -5,7 +5,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $config = Get-Content -LiteralPath (Join-Path $Storage 'bootstrap.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$shortcutPath = Join-Path $Destination 'CCStudio IDE (Localized).lnk'
+if (-not $config.shortcutName -or [IO.Path]::GetFileName($config.shortcutName) -ne $config.shortcutName) { throw 'Invalid language shortcut name.' }
+$shortcutPath = Join-Path $Destination $config.shortcutName
 $script = Join-Path $Storage 'start.ps1'
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($shortcutPath)

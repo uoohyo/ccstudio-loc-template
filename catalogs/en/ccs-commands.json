@@ -1099,7 +1099,10 @@
   },
   "ccs.update": {
     "label": "Check for Updates...",
-    "category": "CCS"
+    "category": "CCS",
+    "variants": [
+      "Checking for available updates..."
+    ]
   },
   "ccs.relaunch": {
     "label": "Relaunch CCS",
@@ -1264,5 +1267,603 @@
   "ccs-project.projectView.switchToUnmanaged": {
     "label": "Switch to Unmanaged Build Mode",
     "category": "CCStudio Project"
+  },
+  "goto-location-disassembly-view": {
+    "label": "Disassembly View - Go to Address",
+    "category": ""
+  },
+  "1_ccs.gel.no_script": {
+    "label": "No available scripts",
+    "category": ""
+  },
+  "1_ccs.gel.show_all": {
+    "label": "Show All...",
+    "category": ""
+  },
+  "gelFilesView.open": {
+    "label": "Open",
+    "category": ""
+  },
+  "gelFilesView.reload": {
+    "label": "Reload",
+    "category": ""
+  },
+  "gelFilesView.remove": {
+    "label": "Remove",
+    "category": ""
+  },
+  "gelFilesView.remove.all": {
+    "label": "Remove All",
+    "category": ""
+  },
+  "gelFilesView.load.toolbar": {
+    "label": "Load GEL...",
+    "category": ""
+  },
+  "gelFilesView.remove.toolbar": {
+    "label": "Remove Selected",
+    "category": ""
+  },
+  "gelFilesView.remove.all.toolbar": {
+    "label": "Remove All",
+    "category": ""
+  },
+  "trace.viewer.traceOverview": {
+    "label": "Show trace overview",
+    "category": ""
+  },
+  "trace.viewer.zoomin": {
+    "label": "Zoom In",
+    "category": ""
+  },
+  "trace.viewer.toolbar.zoomout": {
+    "label": "Zoom Out",
+    "category": ""
+  },
+  "trace.viewer.toolbar.undo": {
+    "label": "Undo",
+    "category": ""
+  },
+  "trace.viewer.toolbar.redo": {
+    "label": "Redo",
+    "category": ""
+  },
+  "trace.viewer.toolbar.reset": {
+    "label": "Reset",
+    "category": ""
+  },
+  "trace.viewer.toolbar.filter": {
+    "label": "Trace Viewer Toolbar Filter",
+    "category": ""
+  },
+  "trace.viewer.toolbar.markersets": {
+    "label": "Markers",
+    "category": ""
+  },
+  "trace.viewer.openTrace": {
+    "label": "Open Trace",
+    "category": ""
+  },
+  "trace.viewer.toolbar.cheatsheet": {
+    "label": "Keyboard Shortcuts (CTRL / command + F1)",
+    "category": ""
+  },
+  "trace.viewer.coreTrace": {
+    "label": "Core Trace",
+    "category": ""
+  },
+  "trace.viewer.energyTrace": {
+    "label": "EnergyTrace",
+    "category": ""
+  },
+  "trace.viewer.ETplus": {
+    "label": "EnergyTrace++",
+    "category": ""
+  },
+  "trace.viewer.serverCheck": {
+    "label": "Server health and latency are good. No known issues",
+    "category": ""
+  },
+  "open-trace": {
+    "label": "Open Trace",
+    "category": ""
+  },
+  "trace-viewer": {
+    "label": "Trace Viewer",
+    "category": ""
+  },
+  "update-experiment": {
+    "label": "Update Experiment",
+    "category": ""
+  },
+  "start-trace-server": {
+    "label": "Start Trace Server",
+    "category": ""
+  },
+  "stop-trace-server": {
+    "label": "Stop Trace Server",
+    "category": ""
+  },
+  "trace-viewer-keyboard-shortcuts": {
+    "label": "Trace Viewer Keyboard and Mouse Shortcuts",
+    "category": ""
+  },
+  "CoreTraceEnable.command": {
+    "label": "Core Trace",
+    "category": ""
+  },
+  "CustomCoreTraceEnable.command": {
+    "label": "Custom Core Trace",
+    "category": ""
+  },
+  "EnergyTraceEnable.command": {
+    "label": "EnergyTrace",
+    "category": ""
+  },
+  "ETplusEnable.command": {
+    "label": "EnergyTrace++",
+    "category": ""
+  },
+  "TDFEnable.command": {
+    "label": "Open TDF",
+    "category": ""
+  },
+  "Trace.command": {
+    "label": "Trace",
+    "category": ""
+  },
+  "ShowTraceViewerTab.command": {
+    "label": "Show Trace Viewer Tab",
+    "category": ""
+  },
+  "ViewTrace.command": {
+    "label": "Show Trace",
+    "category": ""
+  },
+  "FetchExperiments.command": {
+    "label": "Open All Trace Views",
+    "category": ""
+  },
+  "ViewRefresh.command": {
+    "label": "Refresh Views",
+    "category": ""
+  },
+  "ViewClear.command": {
+    "label": "Clear Views",
+    "category": ""
+  },
+  "editor.debug.action.enableCoreTrace": {
+    "label": "Enable Core Trace",
+    "category": "Trace"
+  },
+  "editor.debug.action.enableCustomCoreTrace": {
+    "label": "Enable Custom Core Trace",
+    "category": "Trace"
+  },
+  "editor.debug.action.enableEnergyTrace": {
+    "label": "Enable EnergyTrace",
+    "category": "Trace"
+  },
+  "editor.debug.action.enableETplus": {
+    "label": "Enable EnergyTrace++",
+    "category": "Trace"
+  },
+  "editor.debug.action.enableTDF": {
+    "label": "Open TDF",
+    "category": "Trace"
+  },
+  "debug.thread.context.coretrace.command": {
+    "label": "Core Trace",
+    "category": ""
+  },
+  "debug.thread.context.customcoretrace.command": {
+    "label": "Custom Core Trace",
+    "category": ""
+  },
+  "debug.thread.context.energytrace.command": {
+    "label": "EnergyTrace",
+    "category": ""
+  },
+  "debug.thread.context.etplus.command": {
+    "label": "EnergyTrace++",
+    "category": ""
+  },
+  "trace-explorer:close-trace": {
+    "label": "Close Trace",
+    "category": ""
+  },
+  "trace-explorer:remove-trace": {
+    "label": "Remove Trace",
+    "category": ""
+  },
+  "trace-explorer": {
+    "label": "Trace",
+    "category": ""
+  },
+  "c2000-idea.openWalkthrough": {
+    "label": "C2000: Help Walkthrough",
+    "category": ""
+  },
+  "c2000-idea.setupAiAgentSupport": {
+    "label": "C2000: Setup AI Agent Support",
+    "category": ""
+  },
+  "c2000-idea.openInterruptCoderWalkthrough": {
+    "label": "C2000: Help Interrupt Coder Walkthrough",
+    "category": ""
+  },
+  "c2000-idea.openRegisterCoderWalkthrough": {
+    "label": "C2000: Help Register Coder Walkthrough",
+    "category": ""
+  },
+  "c2000-idea.openRegisterVisionWalkthrough": {
+    "label": "C2000: Help Register Vision Walkthrough",
+    "category": ""
+  },
+  "c2000-idea.openViewContainer": {
+    "label": "C2000: Open C2000-IDEA Extension View",
+    "category": ""
+  },
+  "c2000-idea.openCollateral": {
+    "label": "C2000: Open Collateral",
+    "category": ""
+  },
+  "c2000-idea.setupProjectCurrentDevice": {
+    "label": "C2000: Manually Set Up Project's Current Device",
+    "category": ""
+  },
+  "c2000-idea.setupMigration": {
+    "label": "C2000: Set Up Migration Settings",
+    "category": ""
+  },
+  "c2000-idea.getProjects": {
+    "label": "C2000: Get Projects",
+    "category": ""
+  },
+  "c2000-idea.clearProjects": {
+    "label": "C2000: Clear All Projects and Reset",
+    "category": ""
+  },
+  "c2000-idea.updateProjectDevices": {
+    "label": "C2000: Update Project Devices",
+    "category": ""
+  },
+  "c2000-idea.debug": {
+    "label": "C2000: Debug Migration",
+    "category": ""
+  },
+  "c2000-idea.clearAllMigrationData": {
+    "label": "C2000: Clear All Migration Results",
+    "category": ""
+  },
+  "c2000-idea.openAnyToAnyMigrationGuide": {
+    "label": "C2000: Open Any-to-Any Migration Guide",
+    "category": ""
+  },
+  "c2000-idea.downloadAutoMigrationGuide": {
+    "label": "C2000: Download Any-to-Any Migration Guide",
+    "category": ""
+  },
+  "c2000-idea.exportMigrationReport": {
+    "label": "C2000: Export Migration Report",
+    "category": ""
+  },
+  "c2000-idea.exportMigrationAgentReport": {
+    "label": "C2000: Export Migration Report for AI Agent",
+    "category": ""
+  },
+  "c2000-idea.generateSyscfgMigrationReport": {
+    "label": "C2000: Generate SysConfig Migration Report for AI Agent",
+    "category": ""
+  },
+  "c2000-idea.runMigrationCheck": {
+    "label": "C2000: Run Migration Check on File",
+    "category": ""
+  },
+  "c2000-idea.enableContininuousMigrationCheck": {
+    "label": "C2000: Enable Continuous Migration Check on Current File",
+    "category": ""
+  },
+  "c2000-idea.disableContininuousMigrationCheck": {
+    "label": "C2000: Disable Continuous Migration Check on Current File",
+    "category": ""
+  },
+  "c2000-idea.runMigrationCheckOnProject": {
+    "label": "C2000: Run Migration Check on Project",
+    "category": ""
+  },
+  "c2000-idea.runRegisterVision": {
+    "label": "C2000: Run Driverlib Register Vision on Current File",
+    "category": ""
+  },
+  "c2000-idea.runBitfieldRegisterVision": {
+    "label": "C2000: Run Bitfield Register Vision on Current File",
+    "category": ""
+  },
+  "c2000-idea.runBitfieldRegisterToDriverlibMigration": {
+    "label": "C2000: Run Bitfield Register to Driverlib Migration on Current File",
+    "category": ""
+  },
+  "c2000-idea.exportRegisterBitfieldAgentReport": {
+    "label": "C2000: Export Bitfield Register to Driverlib Report for AI Agent",
+    "category": ""
+  },
+  "c2000-idea.clearAllRegisterInfo": {
+    "label": "C2000: Clear All Register Info",
+    "category": ""
+  },
+  "c2000-idea.enableRegisterCoder": {
+    "label": "C2000: Enable Register Code Write/Read",
+    "category": ""
+  },
+  "c2000-idea.disableRegisterCoder": {
+    "label": "C2000: Disable Register Code Write/Read",
+    "category": ""
+  },
+  "c2000-idea.enableInterruptCoder": {
+    "label": "C2000: Enable Interrupt Code Templates",
+    "category": ""
+  },
+  "c2000-idea.disableInterruptCoder": {
+    "label": "C2000: Disable Interrupt Code Templates",
+    "category": ""
+  },
+  "c2000-idea.projectTreeView.refreshEntry": {
+    "label": "C2000: Project Tree View Refresh",
+    "category": ""
+  },
+  "c2000-idea.collateralTreeView.refreshEntry": {
+    "label": "C2000: Collateral Tree View Refresh",
+    "category": ""
+  },
+  "c2000-idea.collateralAdditionalView.refreshEntry": {
+    "label": "C2000: Additional Resources Tree View Refresh",
+    "category": ""
+  },
+  "c2000-idea.runBitfieldMigrationCheck": {
+    "label": "C2000: Run Bitfield Migration Check on File",
+    "category": ""
+  },
+  "c2000-idea.enableTiAsmMcp": {
+    "label": "C2000-IDEA: Enable TI ASM MCP",
+    "category": ""
+  },
+  "c2000-idea.disableTiAsmMcp": {
+    "label": "C2000-IDEA: Disable TI ASM MCP",
+    "category": ""
+  },
+  "c2000-idea.checkTiAsmMcp": {
+    "label": "C2000-IDEA: Check TI ASM MCP",
+    "category": ""
+  },
+  "c2000-idea.registerTiAsmMcp": {
+    "label": "C2000-IDEA: Register TI ASM MCP",
+    "category": ""
+  },
+  "c2000-idea.tiAsmMcpInstructions": {
+    "label": "C2000-IDEA: TI ASM MCP Instructions",
+    "category": ""
+  },
+  "c2000-idea.enableIdeaMcp": {
+    "label": "C2000-IDEA: Enable IDEA MCP",
+    "category": ""
+  },
+  "c2000-idea.disableIdeaMcp": {
+    "label": "C2000-IDEA: Disable IDEA MCP",
+    "category": ""
+  },
+  "c2000-idea.checkIdeaMcp": {
+    "label": "C2000-IDEA: Check IDEA MCP",
+    "category": ""
+  },
+  "c2000-idea.registerIdeaMcp": {
+    "label": "C2000-IDEA: Register IDEA MCP",
+    "category": ""
+  },
+  "c2000-idea.ideaMcpInstructions": {
+    "label": "C2000-IDEA: IDEA MCP Instructions",
+    "category": ""
+  },
+  "c2000-idea.registerSkills": {
+    "label": "C2000-IDEA: Register Skills",
+    "category": ""
+  },
+  "c2000-idea.unregisterSkills": {
+    "label": "C2000-IDEA: Unregister Skills",
+    "category": ""
+  },
+  "ccstudio-ai.aiAgentConfigurationsView.add": {
+    "label": "Configure new agent for workspace",
+    "category": "CCStudio AI"
+  },
+  "clangd.switchheadersource": {
+    "label": "Switch Between Source/Header",
+    "category": "clangd"
+  },
+  "clangd.install": {
+    "label": "Download language server",
+    "category": "clangd"
+  },
+  "clangd.update": {
+    "label": "Check for language server update",
+    "category": "clangd"
+  },
+  "clangd.activate": {
+    "label": "Manually activate extension",
+    "category": "clangd"
+  },
+  "clangd.restart": {
+    "label": "Restart language server",
+    "category": "clangd"
+  },
+  "clangd.typeHierarchy": {
+    "label": "Open Type Hierarchy",
+    "category": "clangd"
+  },
+  "clangd.typeHierarchy.viewParents": {
+    "label": "Types: Show Base Classes",
+    "category": "clangd"
+  },
+  "clangd.typeHierarchy.viewChildren": {
+    "label": "Types: Show Derived Classes",
+    "category": "clangd"
+  },
+  "clangd.typeHierarchy.close": {
+    "label": "Close type hierarchy view",
+    "category": "clangd"
+  },
+  "clangd.memoryUsage": {
+    "label": "Show memory usage",
+    "category": "clangd"
+  },
+  "clangd.memoryUsage.close": {
+    "label": "Close memory usage view",
+    "category": "clangd"
+  },
+  "clangd.ast": {
+    "label": "Show AST",
+    "category": "clangd"
+  },
+  "clangd.ast.close": {
+    "label": "Close AST view",
+    "category": "clangd"
+  },
+  "clangd.projectConfig": {
+    "label": "Open project configuration file",
+    "category": "clangd"
+  },
+  "clangd.userConfig": {
+    "label": "Open user configuration file",
+    "category": "clangd"
+  },
+  "clangd.inlayHints.toggle": {
+    "label": "Toggle inlay hints",
+    "category": "clangd"
+  },
+  "git-base.api.getRemoteSources": {
+    "label": "Get Remote Sources",
+    "category": "Git Base API"
+  },
+  "json.clearCache": {
+    "label": "Clear Schema Cache",
+    "category": "JSON"
+  },
+  "json.sort": {
+    "label": "Sort Document",
+    "category": "JSON"
+  },
+  "_markdown.copyImage": {
+    "label": "Copy Image",
+    "category": "Markdown"
+  },
+  "markdown.showPreview": {
+    "label": "Open Preview",
+    "category": "Markdown"
+  },
+  "markdown.showPreviewToSide": {
+    "label": "Open Preview to the Side",
+    "category": "Markdown"
+  },
+  "markdown.showLockedPreviewToSide": {
+    "label": "Open Locked Preview to the Side",
+    "category": "Markdown"
+  },
+  "markdown.showSource": {
+    "label": "Show Source",
+    "category": "Markdown"
+  },
+  "markdown.showPreviewSecuritySelector": {
+    "label": "Change Preview Security Settings",
+    "category": "Markdown"
+  },
+  "markdown.preview.refresh": {
+    "label": "Refresh Preview",
+    "category": "Markdown"
+  },
+  "markdown.preview.toggleLock": {
+    "label": "Toggle Preview Locking",
+    "category": "Markdown"
+  },
+  "markdown.findAllFileReferences": {
+    "label": "Find File References",
+    "category": "Markdown"
+  },
+  "markdown.editor.insertLinkFromWorkspace": {
+    "label": "Insert Link to File in Workspace",
+    "category": "Markdown"
+  },
+  "markdown.editor.insertImageFromWorkspace": {
+    "label": "Insert Image from Workspace",
+    "category": "Markdown"
+  },
+  "merge-conflict.accept.all-current": {
+    "label": "Accept All Current",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.accept.all-incoming": {
+    "label": "Accept All Incoming",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.accept.all-both": {
+    "label": "Accept All Both",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.accept.current": {
+    "label": "Accept Current",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.accept.incoming": {
+    "label": "Accept Incoming",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.accept.selection": {
+    "label": "Accept Selection",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.accept.both": {
+    "label": "Accept Both",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.next": {
+    "label": "Next Conflict",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.previous": {
+    "label": "Previous Conflict",
+    "category": "Merge Conflict"
+  },
+  "merge-conflict.compare": {
+    "label": "Compare Current Conflict",
+    "category": "Merge Conflict"
+  },
+  "mini-browser.preview": {
+    "label": "Open Preview",
+    "category": ""
+  },
+  "preview:open": {
+    "label": "Open Preview",
+    "category": ""
+  },
+  "0_ccs.debugger_properties.no_properties": {
+    "label": "None available",
+    "category": "CCS [Debugger Properties]"
+  },
+  "problems.copy.as.text": {
+    "label": "Copy as Text",
+    "category": "문제"
+  },
+  "problems.export": {
+    "label": "Export",
+    "category": "문제"
+  },
+  "trace-explorer:toggle": {
+    "label": "Toggle Trace",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Trace"
+      ]
+    }
   }
 }

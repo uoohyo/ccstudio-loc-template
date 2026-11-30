@@ -1,0 +1,44 @@
+{
+  "mini-browser.preview": {
+    "label": "Open Preview to the Side"
+  },
+  "mini-browser.open.source": {
+    "label": "Open Source"
+  },
+  "preview:open": {
+    "label": "Open Preview to the Side"
+  },
+  "preview.open.source": {
+    "label": "Open Source"
+  },
+  "memoryAllocationView.pin.toggle": {
+    "label": "Pin to Project"
+  },
+  "memoryAllocationView.expand.all": {
+    "label": "Expand All"
+  },
+  "memoryAllocationView.collapse.all": {
+    "label": "Collapse All"
+  },
+  "memoryAllocationView.linkFile.open": {
+    "label": "Open TI link-info file..."
+  },
+  "memoryAllocationView.showRanges.all": {
+    "label": "View all ranges"
+  },
+  "memoryAllocationView.showRanges.default": {
+    "label": "View default ranges"
+  },
+  "memoryAllocationView.showRanges.filter": {
+    "label": "View filtered ranges..."
+  },
+  "memoryAllocationView.hideEmpty": {
+    "label": "Hide empty sections"
+  },
+  "memoryAllocationView.sort.address": {
+    "label": "Sort by address"
+  },
+  "memoryAllocationView.sort.size": {
+    "label": "Sort by size"
+  }
+}

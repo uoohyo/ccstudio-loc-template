@@ -6,6 +6,7 @@ export class CdpPipe {
         this.next = 0;
         this.pending = new Map();
         this.buffer = '';
+        this.onEvent = () => {};
         const decoder = new StringDecoder('utf8');
         input.on('data', chunk => {
             this.buffer += decoder.write(chunk);
@@ -15,6 +16,7 @@ export class CdpPipe {
                 this.buffer = this.buffer.slice(end + 1);
                 try {
                     const message = JSON.parse(raw);
+                    if (!Object.hasOwn(message, 'id')) { this.onEvent(message); continue; }
                     const request = this.pending.get(message.id);
                     if (!request) continue;
                     this.pending.delete(message.id);

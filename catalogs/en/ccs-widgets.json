@@ -1,0 +1,44 @@
+{
+  "search-view-container": {
+    "label": "Search"
+  },
+  "scm-view-container": {
+    "label": "Source Control"
+  },
+  "trace-explorer": {
+    "label": "Trace"
+  },
+  "ccs-debug:target-configuration:-1": {
+    "label": "Target Configurations"
+  },
+  "plugin-view:clangd.typeHierarchyView": {
+    "label": "Type Hierarchy"
+  },
+  "plugin-view:clangd.memoryUsage": {
+    "label": "clangd Memory Usage"
+  },
+  "plugin-view-container:workbench.view.extension.c2000-idea-activitybarViewContainer": {
+    "label": "C2000 IDE Assist"
+  },
+  "plugin-view:c2000-idea.collateralTreeView": {
+    "label": "C2000 Collaterals"
+  },
+  "plugin-view:c2000-idea.collateralAdditionalView": {
+    "label": "C2000 Additional Resources"
+  },
+  "plugin-view:c2000-idea.featureTreeView": {
+    "label": "C2000 IDEA - Features"
+  },
+  "plugin-view:c2000-idea.projectTreeView": {
+    "label": "C2000 IDEA - Projects"
+  },
+  "trace-explorer-opened-traces-widget": {
+    "label": "Opened Traces"
+  },
+  "trace-explorer-views-widget": {
+    "label": "Available Views"
+  },
+  "trace-explorer-tooltip-widget": {
+    "label": "Item Properties"
+  }
+}

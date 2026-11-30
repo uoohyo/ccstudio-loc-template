@@ -598,5 +598,177 @@
   "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.string.override": {
     "command": "ccs.debug.format.string.override",
     "label": "String"
+  },
+  "menubar/6_debug/d1_trace/editor.debug.action.enableCoreTrace": {
+    "command": "editor.debug.action.enableCoreTrace",
+    "label": "Enable Core Trace"
+  },
+  "menubar/6_debug/d1_trace/editor.debug.action.enableCustomCoreTrace": {
+    "command": "editor.debug.action.enableCustomCoreTrace",
+    "label": "Enable Custom Core Trace"
+  },
+  "menubar/6_debug/d1_trace/editor.debug.action.enableEnergyTrace": {
+    "command": "editor.debug.action.enableEnergyTrace",
+    "label": "Enable EnergyTrace"
+  },
+  "menubar/6_debug/d1_trace/editor.debug.action.enableETplus": {
+    "command": "editor.debug.action.enableETplus",
+    "label": "Enable EnergyTrace++"
+  },
+  "menubar/6_debug/d1_trace/editor.debug.action.enableTDF": {
+    "command": "editor.debug.action.enableTDF",
+    "label": "Open TDF"
+  },
+  "debug-breakpoints-context-menu/b_remove/ccs.debug.breakpoint.removeGroup": {
+    "label": "Remove Breakpoints Group",
+    "commandId": "ccs.debug.breakpoint.removeGroup"
+  },
+  "debug-breakpoints-context-menu/d_properties/ccs.debug.breakpoint.simple.properties": {
+    "label": "Edit Breakpoint",
+    "commandId": "ccs.debug.breakpoint.simple.properties"
+  },
+  "debug-breakpoints-context-menu/d_properties/ccs.debug.breakpoint.properties": {
+    "label": "Properties...",
+    "commandId": "ccs.debug.breakpoint.properties"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.graph.selected.value.var/ccs.time.graph.selected.value.variables": {
+    "label": "Time",
+    "commandId": "ccs.time.graph.selected.value.variables"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.graph.selected.value.var/ccs.fft.graph.var/ccs.fft.mag.graph.selected.value.variables": {
+    "label": "FFT Magnitude",
+    "commandId": "ccs.fft.mag.graph.selected.value.variables"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.graph.selected.value.var/ccs.fft.graph.var/ccs.fft.phase.graph.selected.value.variables": {
+    "label": "FFT Phase",
+    "commandId": "ccs.fft.phase.graph.selected.value.variables"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.graph.selected.value.var/ccs.fft.graph.var/ccs.fft.waterfall.graph.selected.value.variables": {
+    "label": "FFT Waterfall",
+    "commandId": "ccs.fft.waterfall.graph.selected.value.variables"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.graph.selected.value.watch/ccs.time.graph.selected.value.watch": {
+    "label": "Time",
+    "commandId": "ccs.time.graph.selected.value.watch"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.graph.selected.value.watch/ccs.fft.graph.watch/ccs.fft.mag.graph.selected.value.watch": {
+    "label": "FFT Magnitude",
+    "commandId": "ccs.fft.mag.graph.selected.value.watch"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.graph.selected.value.watch/ccs.fft.graph.watch/ccs.fft.phase.graph.selected.value.watch": {
+    "label": "FFT Phase",
+    "commandId": "ccs.fft.phase.graph.selected.value.watch"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.graph.selected.value.watch/ccs.fft.graph.watch/ccs.fft.waterfall.graph.selected.value.watch": {
+    "label": "FFT Waterfall",
+    "commandId": "ccs.fft.waterfall.graph.selected.value.watch"
+  },
+  "memory_allocation/1_remove_from_view/memoryAllocationView.showRanges.removeSelected": {
+    "label": "Remove from view",
+    "commandId": "memoryAllocationView.showRanges.removeSelected"
+  },
+  "menubar/4_view/2_views/ccs.disassembly": {
+    "label": "Disassembly",
+    "commandId": "ccs.disassembly"
+  },
+  "menubar/4_view/2_views/Graph/ccs.time.graph": {
+    "label": "Time",
+    "commandId": "ccs.time.graph"
+  },
+  "menubar/4_view/2_views/Graph/FFT/ccs.fft.mag.graph": {
+    "label": "FFT Magnitude",
+    "commandId": "ccs.fft.mag.graph"
+  },
+  "menubar/4_view/2_views/Graph/FFT/ccs.fft.phase.graph": {
+    "label": "FFT Phase",
+    "commandId": "ccs.fft.phase.graph"
+  },
+  "menubar/4_view/2_views/Graph/FFT/ccs.fft.waterfall.graph": {
+    "label": "FFT Waterfall",
+    "commandId": "ccs.fft.waterfall.graph"
+  },
+  "menubar/4_view/2_views/ccs.memory": {
+    "label": "Memory",
+    "commandId": "ccs.memory"
+  },
+  "menubar/4_view/2_views/ccs.register": {
+    "label": "Registers",
+    "commandId": "ccs.register"
+  },
+  "menubar/4_view/2_views/ccs.rov": {
+    "label": "Runtime (RTOS) Objects",
+    "commandId": "ccs.rov"
+  },
+  "menubar/4_view/2_views/trace-explorer:toggle": {
+    "label": "Trace",
+    "commandId": "trace-explorer:toggle"
+  },
+  "debug-breakpoints-context-menu/a_edit/debug.breakpoint.editCondition": {
+    "label": "Edit Condition...",
+    "commandId": "debug.breakpoint.editCondition"
+  },
+  "debug-breakpoints-context-menu/b_remove/debug.breakpoint.removeSelected": {
+    "label": "Remove Selected Breakpoints",
+    "commandId": "debug.breakpoint.removeSelected"
+  },
+  "debug-editor-context-menu/1_breakpoint/debug.editor.context.addDuplicateBreakpoint": {
+    "label": "Add New Breakpoint",
+    "commandId": "debug.editor.context.addDuplicateBreakpoint"
+  },
+  "debug-editor-context-menu/1_breakpoint/debug.editor.context.enableBreakpoints": {
+    "label": "Enable Breakpoints",
+    "commandId": "debug.editor.context.enableBreakpoints"
+  },
+  "debug-editor-context-menu/1_breakpoint/debug.editor.context.disableBreakpoints": {
+    "label": "Disable Breakpoints",
+    "commandId": "debug.editor.context.disableBreakpoints"
+  },
+  "debug-watch-context-menu/a_edit/debug.watch.pinExpression": {
+    "label": "Pin Expression",
+    "commandId": "debug.watch.pinExpression"
+  },
+  "debug-watch-context-menu/a_edit/debug.watch.unpinExpression": {
+    "label": "Unpin Expression",
+    "commandId": "debug.watch.unpinExpression"
+  },
+  "editor_linenumber_context_menu/debug-editor-context-menu/1_breakpoint/debug.editor.context.addDuplicateBreakpoint": {
+    "label": "Add New Breakpoint",
+    "commandId": "debug.editor.context.addDuplicateBreakpoint"
+  },
+  "editor_linenumber_context_menu/debug-editor-context-menu/1_breakpoint/debug.editor.context.enableBreakpoints": {
+    "label": "Enable Breakpoints",
+    "commandId": "debug.editor.context.enableBreakpoints"
+  },
+  "editor_linenumber_context_menu/debug-editor-context-menu/1_breakpoint/debug.editor.context.disableBreakpoints": {
+    "label": "Disable Breakpoints",
+    "commandId": "debug.editor.context.disableBreakpoints"
+  },
+  "manage_menu/2_manage_settings/preferences:open": {
+    "label": "General Settings...",
+    "commandId": "preferences:open"
+  },
+  "menubar/1_file/5_settings/1_settings_submenu/1_settings_submenu_open/preferences:open": {
+    "label": "General Settings...",
+    "commandId": "preferences:open"
+  },
+  "menubar/1_file/5_settings/1_settings_submenu/1b_settings_submenu_ai/ccstudio-get-started-with-ai.open.cmd": {
+    "label": "AI Assistant Settings",
+    "commandId": "ccstudio-get-started-with-ai.open.cmd"
+  },
+  "menubar/4_view/2_views/plugin.view-container.workbench.view.extension.ccstudio-ai-agent-config.toggle": {
+    "label": "AI Agent Configurations",
+    "commandId": "plugin.view-container.workbench.view.extension.ccstudio-ai-agent-config.toggle"
+  },
+  "menubar/9_help/ccstudio.getting.started.user_guide.cmd": {
+    "label": "User Guide",
+    "commandId": "ccstudio.getting.started.user_guide.cmd"
+  },
+  "menubar/9_help/ccstudio.getting.started.training.cmd": {
+    "label": "Training",
+    "commandId": "ccstudio.getting.started.training.cmd"
+  },
+  "menubar/9_help/ccs_get_started_with_ai/ccstudio-get-started-with-ai.open.cmd": {
+    "label": "Get Started with AI",
+    "commandId": "ccstudio-get-started-with-ai.open.cmd"
   }
 }
