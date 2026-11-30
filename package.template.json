@@ -1,0 +1,74 @@
+{
+  "name": "ccstudio-loc-template",
+  "displayName": "Language Pack for CCStudio IDE",
+  "description": "Community language pack for CCStudio IDE with an optional Windows companion launcher.",
+  "publisher": "uoohyo",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uoohyo/ccstudio-loc-template"
+  },
+  "engines": {
+    "vscode": "^1.110.1"
+  },
+  "categories": [
+    "Language Packs"
+  ],
+  "contributes": {
+    "localizations": [
+      {
+        "languageId": "qps-ploc",
+        "languageName": "Development Template",
+        "localizedLanguageName": "Development Template",
+        "translations": [
+          {
+            "id": "vscode",
+            "path": "./translations/main.i18n.json"
+          },
+          {
+            "id": "theia",
+            "path": "./translations/theia.i18n.json"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "ccstudioLoc.enable",
+        "title": "%enableCommand%",
+        "category": "CCStudio Language Pack"
+      },
+      {
+        "command": "ccstudioLoc.disable",
+        "title": "%disableCommand%",
+        "category": "CCStudio Language Pack"
+      },
+      {
+        "command": "ccstudioLoc.status",
+        "title": "%statusCommand%",
+        "category": "CCStudio Language Pack"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies",
+    "test:overlay": "node --test tests/overlay.test.mjs",
+    "test": "node tests/overlay.test.mjs && node tests/pipe.test.mjs && node tests/bootstrap.test.cjs && node tests/extension.test.cjs"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  },
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  }
+}

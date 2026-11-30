@@ -1,0 +1,14 @@
+.git/**
+.github/**
+.local/**
+dist/**
+node_modules/**
+tests/**
+catalogs/**
+package-lock.json
+package.template.json
+tools/catalog.py
+**/__pycache__/**
+*.vsix
+docs/**
+.gitignore
