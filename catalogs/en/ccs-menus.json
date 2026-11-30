@@ -1,0 +1,602 @@
+{
+  "1_number_format/1_default/ccs.debug.format.reset": {
+    "command": "ccs.debug.format.reset",
+    "label": "Default"
+  },
+  "1_number_format/2_override/ccs.debug.format.binary": {
+    "command": "ccs.debug.format.binary",
+    "label": "Binary"
+  },
+  "1_number_format/2_override/ccs.debug.format.decimal": {
+    "command": "ccs.debug.format.decimal",
+    "label": "Decimal"
+  },
+  "1_number_format/2_override/ccs.debug.format.hex": {
+    "command": "ccs.debug.format.hex",
+    "label": "Hex"
+  },
+  "1_number_format/2_override/ccs.debug.format.octal": {
+    "command": "ccs.debug.format.octal",
+    "label": "Octal"
+  },
+  "1_number_format/2_override/ccs.debug.format.real": {
+    "command": "ccs.debug.format.real",
+    "label": "Real"
+  },
+  "1_number_format/2_override/ccs.debug.format.real.float": {
+    "command": "ccs.debug.format.real.float",
+    "label": "Real Float"
+  },
+  "1_number_format/2_override/ccs.debug.format.scientific": {
+    "command": "ccs.debug.format.scientific",
+    "label": "Scientific"
+  },
+  "1_number_format/2_override/ccs.debug.format.scientific.float": {
+    "command": "ccs.debug.format.scientific.float",
+    "label": "Scientific Float"
+  },
+  "1_number_format/2_override/ccs.debug.format.signedInt": {
+    "command": "ccs.debug.format.signedInt",
+    "label": "Signed Int"
+  },
+  "1_number_format/2_override/ccs.debug.format.string": {
+    "command": "ccs.debug.format.string",
+    "label": "String"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/1_default/ccs.debug.format.reset": {
+    "command": "ccs.debug.format.reset",
+    "label": "Default"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.binary": {
+    "command": "ccs.debug.format.binary",
+    "label": "Binary"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.decimal": {
+    "command": "ccs.debug.format.decimal",
+    "label": "Decimal"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.hex": {
+    "command": "ccs.debug.format.hex",
+    "label": "Hex"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.octal": {
+    "command": "ccs.debug.format.octal",
+    "label": "Octal"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real": {
+    "command": "ccs.debug.format.real",
+    "label": "Real"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real.float": {
+    "command": "ccs.debug.format.real.float",
+    "label": "Real Float"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific": {
+    "command": "ccs.debug.format.scientific",
+    "label": "Scientific"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific.float": {
+    "command": "ccs.debug.format.scientific.float",
+    "label": "Scientific Float"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.signedInt": {
+    "command": "ccs.debug.format.signedInt",
+    "label": "Signed Int"
+  },
+  "1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.string": {
+    "command": "ccs.debug.format.string",
+    "label": "String"
+  },
+  "ccs_scripts/ccsScriptsView.view": {
+    "command": "ccsScriptsView.view",
+    "label": "View"
+  },
+  "ccs_scripts/ccsScriptsView.run": {
+    "command": "ccsScriptsView.run",
+    "label": "Run"
+  },
+  "ccs-console-context-menu/0_edit/ccs.copy.console": {
+    "command": "ccs.copy.console",
+    "label": "Copy"
+  },
+  "ccs-console-context-menu/0_edit/ccs.copyAll.console": {
+    "command": "ccs.copyAll.console",
+    "label": "Copy All"
+  },
+  "ccs-console-context-menu/0_edit/ccs.selectAll.console": {
+    "command": "ccs.selectAll.console",
+    "label": "Select All"
+  },
+  "ccs-console-context-menu/1_clear/ccs.clear.output": {
+    "command": "ccs.clear.output",
+    "label": "Clear Output"
+  },
+  "ccs-debug-target-config-context-menu/b_open/ccs.debug.targetConfigWidget.showHandlers": {
+    "command": "ccs.debug.targetConfigWidget.showHandlers",
+    "label": "Open With..."
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/1_default/ccs.debug.format.reset": {
+    "command": "ccs.debug.format.reset",
+    "label": "Default"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.binary": {
+    "command": "ccs.debug.format.binary",
+    "label": "Binary"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.decimal": {
+    "command": "ccs.debug.format.decimal",
+    "label": "Decimal"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.hex": {
+    "command": "ccs.debug.format.hex",
+    "label": "Hex"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.octal": {
+    "command": "ccs.debug.format.octal",
+    "label": "Octal"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real": {
+    "command": "ccs.debug.format.real",
+    "label": "Real"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.real.float": {
+    "command": "ccs.debug.format.real.float",
+    "label": "Real Float"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific": {
+    "command": "ccs.debug.format.scientific",
+    "label": "Scientific"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.scientific.float": {
+    "command": "ccs.debug.format.scientific.float",
+    "label": "Scientific Float"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.signedInt": {
+    "command": "ccs.debug.format.signedInt",
+    "label": "Signed Int"
+  },
+  "ccs-watch-variable-view-toolbar-menu-delegate/1_watch-variable-toolbar-menu/1_number_format/2_override/ccs.debug.format.string": {
+    "command": "ccs.debug.format.string",
+    "label": "String"
+  },
+  "debug-breakpoints-context-menu/d_properties/ccs.debug.breakpoint.rename": {
+    "command": "ccs.debug.breakpoint.rename",
+    "label": "Rename Breakpoint"
+  },
+  "debug-threads-context-menu/bb_others/ccs.group_cores.toggle": {
+    "command": "ccs.group_cores.toggle",
+    "label": "Toggle Group Operations"
+  },
+  "debug-threads-context-menu/bb_others/ccs.group_cores.create_group": {
+    "command": "ccs.group_cores.create_group",
+    "label": "Create Core Group..."
+  },
+  "debug-threads-context-menu/bb_others/ccs.group_cores.edit_groups": {
+    "command": "ccs.group_cores.edit_groups",
+    "label": "Edit Core Groups..."
+  },
+  "debug-toolbar-menu/ccs.group_cores.toggle/ccs.group_cores.toggle": {
+    "command": "ccs.group_cores.toggle",
+    "label": "Toggle Group Operations"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/1_default/ccs.debug.format.reset.override": {
+    "command": "ccs.debug.format.reset.override",
+    "label": "Default"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.binary.override": {
+    "command": "ccs.debug.format.binary.override",
+    "label": "Binary"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.decimal.override": {
+    "command": "ccs.debug.format.decimal.override",
+    "label": "Decimal"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.hex.override": {
+    "command": "ccs.debug.format.hex.override",
+    "label": "Hex"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.octal.override": {
+    "command": "ccs.debug.format.octal.override",
+    "label": "Octal"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.real.override": {
+    "command": "ccs.debug.format.real.override",
+    "label": "Real"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.scientific.override": {
+    "command": "ccs.debug.format.scientific.override",
+    "label": "Scientific"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.signedInt.override": {
+    "command": "ccs.debug.format.signedInt.override",
+    "label": "Signed Int"
+  },
+  "debug-variables-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.string.override": {
+    "command": "ccs.debug.format.string.override",
+    "label": "String"
+  },
+  "debug-variables-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.update": {
+    "command": "ccs.cast.type.update",
+    "label": "Cast To Type..."
+  },
+  "debug-variables-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.restoreType": {
+    "command": "ccs.cast.type.restoreType",
+    "label": "Restore Original Value"
+  },
+  "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.31": {
+    "command": "ccs.qvalue.31",
+    "label": "Q-Value(31)"
+  },
+  "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.24": {
+    "command": "ccs.qvalue.24",
+    "label": "Q-Value(24)"
+  },
+  "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.15": {
+    "command": "ccs.qvalue.15",
+    "label": "Q-Value(15)"
+  },
+  "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.custom": {
+    "command": "ccs.qvalue.custom",
+    "label": "Select Q-Value..."
+  },
+  "debug-variables-context-menu/a_a_format/z_Q-Values/ccs.qvalue.clear": {
+    "command": "ccs.qvalue.clear",
+    "label": "Clear Q-Value"
+  },
+  "debug-variables-context-menu/a_a_format/ccs.debug.format.displayAsArray": {
+    "command": "ccs.debug.format.displayAsArray",
+    "label": "Display as Array"
+  },
+  "debug-variables-context-menu/a_a_format/ccs.debug.format.restoreType": {
+    "command": "ccs.debug.format.restoreType",
+    "label": "Restore Original Type"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.address": {
+    "command": "ccs.debug.watch.variable.openMemory.address",
+    "label": "Open Memory at Address"
+  },
+  "debug-variables-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.value": {
+    "command": "ccs.debug.watch.variable.openMemory.value",
+    "label": "Open Memory at Value"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/1_default/ccs.debug.format.reset.override": {
+    "command": "ccs.debug.format.reset.override",
+    "label": "Default"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.binary.override": {
+    "command": "ccs.debug.format.binary.override",
+    "label": "Binary"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.decimal.override": {
+    "command": "ccs.debug.format.decimal.override",
+    "label": "Decimal"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.hex.override": {
+    "command": "ccs.debug.format.hex.override",
+    "label": "Hex"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.octal.override": {
+    "command": "ccs.debug.format.octal.override",
+    "label": "Octal"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.real.override": {
+    "command": "ccs.debug.format.real.override",
+    "label": "Real"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.scientific.override": {
+    "command": "ccs.debug.format.scientific.override",
+    "label": "Scientific"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.signedInt.override": {
+    "command": "ccs.debug.format.signedInt.override",
+    "label": "Signed Int"
+  },
+  "debug-watch-context-menu/a_a_format/z_Number_Format/2_override/ccs.debug.format.string.override": {
+    "command": "ccs.debug.format.string.override",
+    "label": "String"
+  },
+  "debug-watch-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.update": {
+    "command": "ccs.cast.type.update",
+    "label": "Cast To Type..."
+  },
+  "debug-watch-context-menu/a_a_format/y_Cast_To_Type/ccs.cast.type.restoreType": {
+    "command": "ccs.cast.type.restoreType",
+    "label": "Restore Original Value"
+  },
+  "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.31": {
+    "command": "ccs.qvalue.31",
+    "label": "Q-Value(31)"
+  },
+  "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.24": {
+    "command": "ccs.qvalue.24",
+    "label": "Q-Value(24)"
+  },
+  "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.15": {
+    "command": "ccs.qvalue.15",
+    "label": "Q-Value(15)"
+  },
+  "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.custom": {
+    "command": "ccs.qvalue.custom",
+    "label": "Select Q-Value..."
+  },
+  "debug-watch-context-menu/a_a_format/z_Q-Values/ccs.qvalue.clear": {
+    "command": "ccs.qvalue.clear",
+    "label": "Clear Q-Value"
+  },
+  "debug-watch-context-menu/a_a_format/ccs.debug.format.displayAsArray": {
+    "command": "ccs.debug.format.displayAsArray",
+    "label": "Display as Array"
+  },
+  "debug-watch-context-menu/a_a_format/ccs.debug.format.restoreType": {
+    "command": "ccs.debug.format.restoreType",
+    "label": "Restore Original Type"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.address": {
+    "command": "ccs.debug.watch.variable.openMemory.address",
+    "label": "Open Memory at Address"
+  },
+  "debug-watch-context-menu/a_b_memory/ccs.debug.watch.variable.openMemory.value": {
+    "command": "ccs.debug.watch.variable.openMemory.value",
+    "label": "Open Memory at Value"
+  },
+  "debug-watch-context-menu/a_edit/ccs.debug.watch.updateExpressionValue": {
+    "command": "ccs.debug.watch.updateExpressionValue",
+    "label": "Update Expression Value"
+  },
+  "debug-watch-context-menu/ccs.debug.watch.export": {
+    "command": "ccs.debug.watch.export",
+    "label": "Export..."
+  },
+  "debug-watch-context-menu/ccs.debug.watch.import": {
+    "command": "ccs.debug.watch.import",
+    "label": "Import..."
+  },
+  "disassembly-view-data-context-menu/a_group/ccs.disassembly.copySelection": {
+    "command": "ccs.disassembly.copySelection",
+    "label": "Copy"
+  },
+  "disassembly-view-data-context-menu/b_group/ccs.disassembly.resumeAtLine": {
+    "command": "ccs.disassembly.resumeAtLine",
+    "label": "Resume at line"
+  },
+  "disassembly-view-data-context-menu/b_group/ccs.disassembly.runToLine": {
+    "command": "ccs.disassembly.runToLine",
+    "label": "Run to line"
+  },
+  "disassembly-view-data-context-menu/b_group/ccs.disassembly.moveToLine": {
+    "command": "ccs.disassembly.moveToLine",
+    "label": "Move to line"
+  },
+  "disassembly-view-data-context-menu/c_group/ccs.disassembly.showSource": {
+    "command": "ccs.disassembly.showSource",
+    "label": "Show source"
+  },
+  "disassembly-view-data-context-menu/c_group/ccs.disassembly.showSymbols": {
+    "command": "ccs.disassembly.showSymbols",
+    "label": "Show symbols"
+  },
+  "menubar/4_view/2_views/1_console/ccs.cio.console": {
+    "command": "ccs.cio.console",
+    "label": "CIO"
+  },
+  "menubar/4_view/2_views/1_console/ccs.debug.output": {
+    "command": "ccs.debug.output",
+    "label": "Debug Output"
+  },
+  "menubar/4_view/2_views/1_console/ccs.gel.output": {
+    "command": "ccs.gel.output",
+    "label": "GEL Output"
+  },
+  "menubar/4_view/2_views/1_console/ccs.scripting.console": {
+    "command": "ccs.scripting.console",
+    "label": "Scripting Console"
+  },
+  "menubar/4_view/2_views/1_console/ccs.serial.console": {
+    "command": "ccs.serial.console",
+    "label": "Serial Console"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openBreakpointsView": {
+    "command": "ccs.debug.openBreakpointsView",
+    "label": "Breakpoints"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openCallStackView": {
+    "command": "ccs.debug.openCallStackView",
+    "label": "Call Stack"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openDebugView": {
+    "command": "ccs.debug.openDebugView",
+    "label": "Launch/Target Execution"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openTargetConfigView": {
+    "command": "ccs.debug.openTargetConfigView",
+    "label": "Target Configurations"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openThreadsView": {
+    "command": "ccs.debug.openThreadsView",
+    "label": "Threads"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openVariablesView": {
+    "command": "ccs.debug.openVariablesView",
+    "label": "Variables"
+  },
+  "menubar/4_view/2_views/ccs_debug/ccs.debug.openWatchView": {
+    "command": "ccs.debug.openWatchView",
+    "label": "Watch"
+  },
+  "menubar/4_view/2_views/ccs.connectedTargets.view": {
+    "command": "ccs.connectedTargets.view",
+    "label": "Connected Targets"
+  },
+  "menubar/4_view/2_views/ccs.gel.files.view.toggle": {
+    "command": "ccs.gel.files.view.toggle",
+    "label": "GEL Files"
+  },
+  "menubar/4_view/2_views/ccs.memory.allocation.view.toggle": {
+    "command": "ccs.memory.allocation.view.toggle",
+    "label": "Memory Allocation"
+  },
+  "menubar/4_view/2_views/ccs.memory.map.view.toggle": {
+    "command": "ccs.memory.map.view.toggle",
+    "label": "Memory Map"
+  },
+  "menubar/4_view/2_views/ccs.modules": {
+    "command": "ccs.modules",
+    "label": "Modules"
+  },
+  "menubar/4_view/2_views/ccs.stack.usage.view.toggle": {
+    "command": "ccs.stack.usage.view.toggle",
+    "label": "Stack Usage"
+  },
+  "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_toggle": {
+    "command": "ccs.profile_clock_toggle",
+    "label": "Enable"
+  },
+  "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_show": {
+    "command": "ccs.profile_clock_show",
+    "label": "Show"
+  },
+  "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_hide": {
+    "command": "ccs.profile_clock_hide",
+    "label": "Hide"
+  },
+  "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_reset": {
+    "command": "ccs.profile_clock_reset",
+    "label": "Reset"
+  },
+  "menubar/6_debug/a_controls/ccs.profile_clock/ccs.profile_clock_sub/ccs.profile_clock_setup": {
+    "command": "ccs.profile_clock_setup",
+    "label": "Setup..."
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load1/ccs.program_load.load_program": {
+    "command": "ccs.program_load.load_program",
+    "label": "Load Program..."
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load1/ccs.program_load.reload_program": {
+    "command": "ccs.program_load.reload_program",
+    "label": "Reload Program"
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load1/ccs.program_load.verify_program": {
+    "command": "ccs.program_load.verify_program",
+    "label": "Verify Program..."
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.load_symbols": {
+    "command": "ccs.program_load.load_symbols",
+    "label": "Load Symbols..."
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.reload_symbols": {
+    "command": "ccs.program_load.reload_symbols",
+    "label": "Reload Symbols"
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.add_symbols": {
+    "command": "ccs.program_load.add_symbols",
+    "label": "Add Symbols..."
+  },
+  "menubar/6_debug/b_configuration/ccs.program_load/load2/ccs.program_load.remove_symbols": {
+    "command": "ccs.program_load.remove_symbols",
+    "label": "Remove All Symbols"
+  },
+  "menubar/6_debug/b_configuration/ccs.source_lookup.modify": {
+    "command": "ccs.source_lookup.modify",
+    "label": "Edit Source Paths..."
+  },
+  "menubar/6_debug/c_threads/ccs.debug.disassembly.stepOver": {
+    "command": "ccs.debug.disassembly.stepOver",
+    "label": "Assembly Step Over"
+  },
+  "menubar/6_debug/c_threads/ccs.debug.disassembly.stepInto": {
+    "command": "ccs.debug.disassembly.stepInto",
+    "label": "Assembly Step Into"
+  },
+  "modules/1_load/ccs.modules.load.symbols.for.selected.module": {
+    "command": "ccs.modules.load.symbols.for.selected.module",
+    "label": "Load Symbols"
+  },
+  "modules/1_load/ccs.modules.reload.program": {
+    "command": "ccs.modules.reload.program",
+    "label": "Reload Program"
+  },
+  "modules/1_load/ccs.modules.remove.symbols": {
+    "command": "ccs.modules.remove.symbols",
+    "label": "Remove Symbols"
+  },
+  "modules/1_load/ccs.modules.verify.program": {
+    "command": "ccs.modules.verify.program",
+    "label": "Verify Program"
+  },
+  "modules/2_open_source_and_memory/ccs.modules.open.memory": {
+    "command": "ccs.modules.open.memory",
+    "label": "Open Memory"
+  },
+  "modules/2_open_source_and_memory/ccs.modules.open.source": {
+    "command": "ccs.modules.open.source",
+    "label": "Open Source"
+  },
+  "modules/3_properties/ccs.modules.open.properties": {
+    "command": "ccs.modules.open.properties",
+    "label": "Properties..."
+  },
+  "navigator-context-menu/6c_ccs_debug/ccs.debug.selected.project": {
+    "command": "ccs.debug.selected.project",
+    "label": "Debug Project"
+  },
+  "navigator-context-menu/6c_ccs_debug/ccs.flash.selected.project": {
+    "command": "ccs.flash.selected.project",
+    "label": "Flash Project"
+  },
+  "navigator-context-menu/6c_ccs_debug/ccs.console.scripting.runFile": {
+    "command": "ccs.console.scripting.runFile",
+    "label": "Run Script"
+  },
+  "navigator-context-menu/6c_ccs_debug/ccs.debug.targetConfigMenu.launch": {
+    "command": "ccs.debug.targetConfigMenu.launch",
+    "label": "Start Project-less Debug"
+  },
+  "navigator-context-menu/6c_ccs_debug/ccs.debug.targetConfigMenu.resetDebugProbeConnection": {
+    "command": "ccs.debug.targetConfigMenu.resetDebugProbeConnection",
+    "label": "Reset Debug Probe Connection S/N"
+  },
+  "register-view-context-menu/a/ccs.register.view.copy": {
+    "command": "ccs.register.view.copy",
+    "label": "Copy"
+  },
+  "register-view-context-menu/a/ccs.register.view.watch": {
+    "command": "ccs.register.view.watch",
+    "label": "Watch"
+  },
+  "register-view-context-menu/z_Number_Format/1_default/ccs.debug.format.reset.override": {
+    "command": "ccs.debug.format.reset.override",
+    "label": "Default"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.binary.override": {
+    "command": "ccs.debug.format.binary.override",
+    "label": "Binary"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.decimal.override": {
+    "command": "ccs.debug.format.decimal.override",
+    "label": "Decimal"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.hex.override": {
+    "command": "ccs.debug.format.hex.override",
+    "label": "Hex"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.octal.override": {
+    "command": "ccs.debug.format.octal.override",
+    "label": "Octal"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.real.float.override": {
+    "command": "ccs.debug.format.real.float.override",
+    "label": "Real Float"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.scientific.float.override": {
+    "command": "ccs.debug.format.scientific.float.override",
+    "label": "Scientific Float"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.signedInt.override": {
+    "command": "ccs.debug.format.signedInt.override",
+    "label": "Signed Int"
+  },
+  "register-view-context-menu/z_Number_Format/2_override/ccs.debug.format.string.override": {
+    "command": "ccs.debug.format.string.override",
+    "label": "String"
+  }
+}

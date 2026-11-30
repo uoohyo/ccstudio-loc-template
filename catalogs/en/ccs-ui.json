@@ -1,0 +1,24 @@
+{
+  "getting-started": {
+    "selector": "#ccs-gs-common-actions, #ccs-gs-secondary-container, #ccs-gs-show-on-startup",
+    "messages": {
+      "Common actions": "Common actions",
+      "Create a new project": "Create a new project",
+      "with the": "with the",
+      "with": "with",
+      "Browse software and examples": "Browse software and examples",
+      "Resource Explorer": "Resource Explorer",
+      "Get started with AI": "Get started with AI",
+      "Set up an AI assistant": "Set up an AI assistant",
+      "Select an agent, configure a model, and enable MCP servers to enhance your development experience. Learn more": "Select an agent, configure a model, and enable MCP servers to enhance your development experience. Learn more",
+      "here": "here",
+      "User guide": "User guide",
+      "Overview": "Overview",
+      "Getting started": "Getting started",
+      "Projects and build": "Projects and build",
+      "Debug": "Debug",
+      "Themes": "Themes",
+      "Show on startup": "Show on startup"
+    }
+  }
+}

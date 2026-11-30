@@ -1,0 +1,1268 @@
+{
+  "ccs.setDefaultImportDestination": {
+    "label": "Set as Default Import Destination",
+    "category": "CCS"
+  },
+  "ccs.openPreferences": {
+    "label": "CCStudio IDE Settings...",
+    "category": "CCS"
+  },
+  "ccs.explorerView.selectAll": {
+    "label": "Select All",
+    "category": "CCS"
+  },
+  "ccs.exit": {
+    "label": "Exit",
+    "category": "CCS"
+  },
+  "ccs.callIDEService": {
+    "label": "Make an IDE Service Call",
+    "category": "CCS"
+  },
+  "ccs.openTIRex": {
+    "label": "Resource Explorer",
+    "category": "CCS"
+  },
+  "ccs.openTIRexWizard": {
+    "label": "Create New SDK Example Project...",
+    "category": "CCS"
+  },
+  "ccs.createNewProject": {
+    "label": "Create New Empty Project...",
+    "category": "CCS"
+  },
+  "ccs.importProjects": {
+    "label": "Import Projects...",
+    "category": "CCS"
+  },
+  "ccs.exportProjects": {
+    "label": "Export Projects...",
+    "category": "CCS"
+  },
+  "ccs.uploadFolder": {
+    "label": "Upload Folder...",
+    "category": "CCS"
+  },
+  "ccs.addFiles": {
+    "label": "Add Files/Folders...",
+    "category": "CCS"
+  },
+  "ccs.convertVirtualResources": {
+    "label": "Convert Linked/Virtual Resources to Copies",
+    "category": "CCS"
+  },
+  "ccs.revertToVirtualResources": {
+    "label": "Revert Copied Resources Back to Linked/Virtual",
+    "category": "CCS"
+  },
+  "ccs.adjustVirtualResource": {
+    "label": "Adjust Linked/Virtual Resource...",
+    "category": "CCS"
+  },
+  "ccs.buildProjects": {
+    "label": "Build Projects",
+    "category": "CCS"
+  },
+  "ccs.cleanProjects": {
+    "label": "Clean Projects",
+    "category": "CCS"
+  },
+  "ccs.rebuildProjects": {
+    "label": "Re-build Projects",
+    "category": "CCS"
+  },
+  "ccs.buildAllConfigurationsOfSelectedProjects": {
+    "label": "Build All Configurations of Selected Projects",
+    "category": "CCS"
+  },
+  "ccs.cleanAllConfigurationsOfSelectedProjects": {
+    "label": "Clean All Configurations of Selected Projects",
+    "category": "CCS"
+  },
+  "ccs.rebuildAllConfigurationsOfSelectedProjects": {
+    "label": "Re-build All Configurations of Selected Projects",
+    "category": "CCS"
+  },
+  "ccs.buildActiveConfigurationsOfAllProjects": {
+    "label": "Build Active Configurations of All Projects",
+    "category": "CCS"
+  },
+  "ccs.cleanActiveConfigurationsOfAllProjects": {
+    "label": "Clean Active Configurations of All Projects",
+    "category": "CCS"
+  },
+  "ccs.rebuildActiveConfigurationsOfAllProjects": {
+    "label": "Re-build Active Configurations of All Projects",
+    "category": "CCS"
+  },
+  "ccs.buildAllConfigurationsOfAllProjects": {
+    "label": "Build All Configurations of All Projects",
+    "category": "CCS"
+  },
+  "ccs.cleanAllConfigurationsOfAllProjects": {
+    "label": "Clean All Configurations of All Projects",
+    "category": "CCS"
+  },
+  "ccs.rebuildAllConfigurationsOfAllProjects": {
+    "label": "Re-build All Configurations of All Projects",
+    "category": "CCS"
+  },
+  "ccs.customAdvancedBuild": {
+    "label": "Custom...",
+    "category": "CCS"
+  },
+  "ccs.buildFiles": {
+    "label": "Build Files",
+    "category": "CCS"
+  },
+  "ccs.cleanFiles": {
+    "label": "Clean Files",
+    "category": "CCS"
+  },
+  "ccs.toggleExcludedFromBuild": {
+    "label": "Exclude from Build",
+    "category": "CCS"
+  },
+  "ccs.revertOverriddenBuildSettings": {
+    "label": "Revert Overridden Build-Settings",
+    "category": "CCS"
+  },
+  "ccs.manageBuildConfigurations": {
+    "label": "Manage...",
+    "category": "CCS"
+  },
+  "ccs.createSystemConfiguration": {
+    "label": "Create New...",
+    "category": "CCS"
+  },
+  "ccs.manageExecutableActions": {
+    "label": "Manage...",
+    "category": "CCS"
+  },
+  "ccs.setActiveTargetConfiguration": {
+    "label": "Set as Active Target Configuration",
+    "category": "CCS"
+  },
+  "ccs.openProperties": {
+    "label": "Properties...",
+    "category": "CCS"
+  },
+  "ccs.callProjectService": {
+    "label": "Make a Project Service Call",
+    "category": "CCS"
+  },
+  "ccs.ai.sysconfig.selectVersion": {
+    "label": "Select SysConfig MCP Version...",
+    "category": "CCS"
+  },
+  "ccs.sysconfig.updateExtensionState": {
+    "label": "Update Extension State",
+    "category": "CCS"
+  },
+  "ccs.sysconfig.receiveMessage": {
+    "label": "Receive Message",
+    "category": "CCS"
+  },
+  "ccs.callSysconfigService": {
+    "label": "Make a SysConfig Service Call",
+    "category": "CCS"
+  },
+  "ccs.dropbox.import": {
+    "label": "Import from Dropbox...",
+    "category": "CCS"
+  },
+  "ccs.dropbox.export": {
+    "label": "Export to Dropbox",
+    "category": "CCS"
+  },
+  "ccs.dropbox.exportAll": {
+    "label": "Export All to Dropbox",
+    "category": "CCS"
+  },
+  "ccs-ai-debug.sendCioData": {
+    "label": "Send data to the CIO Console",
+    "category": "CCS"
+  },
+  "ccs.callSerialCommProvider": {
+    "label": "Make a Serial Comm Provider Call",
+    "category": "CCS"
+  },
+  "ccs.debug.selected.project": {
+    "label": "Debug Project",
+    "category": "CCS"
+  },
+  "ccs.flash.selected.project": {
+    "label": "Flash Project",
+    "category": "CCS"
+  },
+  "ccs.debug.project": {
+    "label": "Debug Project",
+    "category": "CCS"
+  },
+  "ccs.debug.restoreDebugState": {
+    "label": "Restore Debug State",
+    "category": "CCS"
+  },
+  "ccs.debug.openThreadsView": {
+    "label": "Threads",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.openCallStackView": {
+    "label": "Call Stack",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.openVariablesView": {
+    "label": "Variables",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.openWatchView": {
+    "label": "Watch",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.openBreakpointsView": {
+    "label": "Breakpoints",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.openTargetConfigView": {
+    "label": "Target Configurations",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.openDebugView": {
+    "label": "Launch/Target Execution",
+    "category": "[L10N] View"
+  },
+  "ccs.debug.go.main": {
+    "label": "Go Main",
+    "category": "CCS"
+  },
+  "ccs.debug.free.run": {
+    "label": "Free Run",
+    "category": "CCS"
+  },
+  "ccs.debug.show.all.cores": {
+    "label": "Show All Cores",
+    "category": "CCS"
+  },
+  "ccs.debug.hide.core": {
+    "label": "Hide Selected Core",
+    "category": "CCS"
+  },
+  "ccs.debug.connect.target": {
+    "label": "Connect Target",
+    "category": "CCS"
+  },
+  "ccs.debug.disconnect.target": {
+    "label": "Disconnect Target",
+    "category": "CCS"
+  },
+  "ccs.getConnectedDevices": {
+    "label": "Get Connected Devices",
+    "category": "CCS"
+  },
+  "ccs.enable.global.breakpoints": {
+    "label": "Enable Global Breakpoints",
+    "category": "CCS"
+  },
+  "ccs.console.scripting.loadFile": {
+    "label": "Load a file...",
+    "category": "CCS"
+  },
+  "ccs.console.scripting.runFile": {
+    "label": "Run Script",
+    "category": "CCS"
+  },
+  "ccs.debug.open.properties": {
+    "label": "Properties...",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.continuousRefresh": {
+    "label": "Continuous Refresh",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.show.pinned.cores": {
+    "label": "Show Pinned Cores",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.export": {
+    "label": "Export...",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.import": {
+    "label": "Import...",
+    "category": "CCS"
+  },
+  "ccs.debug.breakpoint.showCore": {
+    "label": "Show Core Name",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.showAddress": {
+    "label": "Show Address",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.showType": {
+    "label": "Show Type",
+    "category": "CCS"
+  },
+  "ccs.debug.variable.showAddress": {
+    "label": "Show Address",
+    "category": "CCS"
+  },
+  "ccs.debug.variable.showType": {
+    "label": "Show Type",
+    "category": "CCS"
+  },
+  "ccs.debug.format.reset": {
+    "label": "Default",
+    "category": "CCS"
+  },
+  "ccs.debug.format.displayAsArray": {
+    "label": "Display as Array",
+    "category": "CCS"
+  },
+  "ccs.debug.format.restoreType": {
+    "label": "Restore Original Type",
+    "category": "CCS"
+  },
+  "ccs.debug.format.hex": {
+    "label": "Hex",
+    "category": "CCS"
+  },
+  "ccs.debug.format.binary": {
+    "label": "Binary",
+    "category": "CCS"
+  },
+  "ccs.debug.format.octal": {
+    "label": "Octal",
+    "category": "CCS"
+  },
+  "ccs.debug.format.decimal": {
+    "label": "Decimal",
+    "category": "CCS"
+  },
+  "ccs.debug.format.scientific": {
+    "label": "Scientific",
+    "category": "CCS"
+  },
+  "ccs.debug.format.real": {
+    "label": "Real",
+    "category": "CCS"
+  },
+  "ccs.debug.format.scientific.float": {
+    "label": "Scientific Float",
+    "category": "CCS"
+  },
+  "ccs.debug.format.real.float": {
+    "label": "Real Float",
+    "category": "CCS"
+  },
+  "ccs.debug.format.string": {
+    "label": "String",
+    "category": "CCS"
+  },
+  "ccs.debug.format.signedInt": {
+    "label": "Signed Int",
+    "category": "CCS"
+  },
+  "ccs.debug.format.reset.override": {
+    "label": "Default",
+    "category": "CCS"
+  },
+  "ccs.debug.format.hex.override": {
+    "label": "Hex",
+    "category": "CCS"
+  },
+  "ccs.debug.format.binary.override": {
+    "label": "Binary",
+    "category": "CCS"
+  },
+  "ccs.debug.format.octal.override": {
+    "label": "Octal",
+    "category": "CCS"
+  },
+  "ccs.debug.format.decimal.override": {
+    "label": "Decimal",
+    "category": "CCS"
+  },
+  "ccs.debug.format.scientific.override": {
+    "label": "Scientific",
+    "category": "CCS"
+  },
+  "ccs.debug.format.real.override": {
+    "label": "Real",
+    "category": "CCS"
+  },
+  "ccs.debug.format.scientific.float.override": {
+    "label": "Scientific Float",
+    "category": "CCS"
+  },
+  "ccs.debug.format.real.float.override": {
+    "label": "Real Float",
+    "category": "CCS"
+  },
+  "ccs.debug.format.string.override": {
+    "label": "String",
+    "category": "CCS"
+  },
+  "ccs.debug.format.signedInt.override": {
+    "label": "Signed Int",
+    "category": "CCS"
+  },
+  "ccs.qvalue.numberFormat": {
+    "label": "Q-Value",
+    "category": "CCS"
+  },
+  "ccs.qvalue.15": {
+    "label": "Q-Value(15)",
+    "category": "CCS"
+  },
+  "ccs.qvalue.24": {
+    "label": "Q-Value(24)",
+    "category": "CCS"
+  },
+  "ccs.qvalue.31": {
+    "label": "Q-Value(31)",
+    "category": "CCS"
+  },
+  "ccs.qvalue.clear": {
+    "label": "Clear Q-Value",
+    "category": "CCS"
+  },
+  "ccs.qvalue.custom": {
+    "label": "Select Q-Value...",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.variable.openMemory.address": {
+    "label": "Open Memory at Address",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.variable.openMemory.value": {
+    "label": "Open Memory at Value",
+    "category": "CCS"
+  },
+  "ccs.debug.watch.updateExpressionValue": {
+    "label": "Update Expression Value",
+    "category": "CCS"
+  },
+  "ccs.cast.type.update": {
+    "label": "Cast To Type...",
+    "category": "CCS"
+  },
+  "ccs.cast.type.restoreType": {
+    "label": "Restore Original Value",
+    "category": "CCS"
+  },
+  "ccs.debug.targetConfigWidget.create": {
+    "label": "New Target Configuration",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.import": {
+    "label": "Import Target Configuration",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.refresh": {
+    "label": "Refresh",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.delete": {
+    "label": "Delete",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.showHandlers": {
+    "label": "Open With...",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.openDefaultEditor": {
+    "label": "Open",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.launch": {
+    "label": "Start Project-less Debug",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigMenu.launch": {
+    "label": "Start Project-less Debug",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfig.launchByName": {
+    "label": "Start Project-less Debug",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.listTargetConfigs": {
+    "label": "List Target Configurations",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigMenu.resetDebugProbeConnection": {
+    "label": "Reset Debug Probe Connection S/N",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.targetConfigWidget.resetDebugProbeConnection": {
+    "label": "Reset Debug Probe Connection S/N",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.debug.resetDebugProbeConnection": {
+    "label": "Reset Debug Probe Connection S/N",
+    "category": "CCS [Target Configuration]"
+  },
+  "ccs.run.to.line": {
+    "label": "Run to Line",
+    "category": "CCS"
+  },
+  "ccs.move.to.line": {
+    "label": "Move to Line",
+    "category": "CCS"
+  },
+  "ccs.debug.setSourceBreakpoint": {
+    "label": "Set source breakpoint",
+    "category": "CCS"
+  },
+  "ccs.debug.setSymbolicBreakpoint": {
+    "label": "Set symbolic breakpoint",
+    "category": "CCS"
+  },
+  "ccs.debug.setAddressBreakpoint": {
+    "label": "Set address breakpoint",
+    "category": "CCS"
+  },
+  "ccs.debug.removeBreakpoint": {
+    "label": "Remove breakpoint with ID",
+    "category": "CCS"
+  },
+  "ccs.debug.clearBreakpoints": {
+    "label": "Clear all breakpoints",
+    "category": "CCS"
+  },
+  "ccs.breakpoint.unavailable": {
+    "label": "Connect device to see available breakpoint",
+    "category": "CCS [Breakpoints]"
+  },
+  "ccs.debug.breakpoint.remove": {
+    "label": "Remove Breakpoint",
+    "category": "CCS"
+  },
+  "ccs.debug.breakpoint.rename": {
+    "label": "Rename Breakpoint",
+    "category": "CCS [BREAKPOINTS]"
+  },
+  "ccs.memory.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.memory.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.memory.view.refresh": {
+    "label": "Refresh",
+    "category": "CCS [Memory]"
+  },
+  "ccs.memory.view.continuous.refresh": {
+    "label": "Continuous Refresh",
+    "category": "CCS [Memory]"
+  },
+  "ccs.memory.view.properties": {
+    "label": "Properties...",
+    "category": "CCS [Memory]"
+  },
+  "ccs.rov.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.rov.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.rov.view.refresh": {
+    "label": "Refresh",
+    "category": "CCS"
+  },
+  "ccs.rov.view.continuous.refresh": {
+    "label": "Continuous Refresh",
+    "category": "CCS"
+  },
+  "ccs.disassembly.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.disassembly.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.disassembly.enableBreakpoints": {
+    "label": "Enable Breakpoint(s)",
+    "category": ""
+  },
+  "ccs.disassembly.disableBreakpoints": {
+    "label": "Disable Breakpoint(s)",
+    "category": ""
+  },
+  "ccs.debug.disassembly.addDuplicateBreakpoint": {
+    "label": "Add New Breakpoint",
+    "category": ""
+  },
+  "ccs.debug.disassembly.breakpointProperties": {
+    "label": "Modify properties",
+    "category": ""
+  },
+  "ccs.disassembly.copySelection": {
+    "label": "Copy",
+    "category": ""
+  },
+  "ccs.disassembly.runToLine": {
+    "label": "Run to line",
+    "category": ""
+  },
+  "ccs.disassembly.moveToLine": {
+    "label": "Move to line",
+    "category": ""
+  },
+  "ccs.disassembly.resumeAtLine": {
+    "label": "Resume at line",
+    "category": ""
+  },
+  "ccs.disassembly.showSource": {
+    "label": "Show source",
+    "category": ""
+  },
+  "ccs.disassembly.showSymbols": {
+    "label": "Show symbols",
+    "category": ""
+  },
+  "ccs.debug.disassembly.stepInto": {
+    "label": "Assembly Step Into",
+    "category": "CCS [Disassembly]"
+  },
+  "ccs.debug.disassembly.stepOver": {
+    "label": "Assembly Step Over",
+    "category": "CCS [Disassembly]"
+  },
+  "ccs.register.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.register.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.register.view.refresh": {
+    "label": "Refresh",
+    "category": "CCS"
+  },
+  "ccs.register.view.continuous.refresh": {
+    "label": "Continuous Refresh",
+    "category": "CCS"
+  },
+  "ccs.register.view.show.search.bar": {
+    "label": "Search",
+    "category": "CCS"
+  },
+  "ccs.register.view.copy": {
+    "label": "Copy",
+    "category": "CCS"
+  },
+  "ccs.register.view.watch": {
+    "label": "Watch",
+    "category": "CCS"
+  },
+  "ccs.register.view.sort": {
+    "label": "Sort By Name",
+    "category": "CCS"
+  },
+  "ccs.register.view.export": {
+    "label": "Export data to file",
+    "category": "CCS"
+  },
+  "ccs.register.view.import": {
+    "label": "Import data from file",
+    "category": "CCS"
+  },
+  "ccs.time.graph.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.time.graph.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.time.graph.properties.toolbar": {
+    "label": "Properties",
+    "category": "CCS [Graph]"
+  },
+  "ccs.time.graph.refresh.toolbar": {
+    "label": "Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.time.graph.continuous.refresh.toolbar": {
+    "label": "Continuous Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.time.graph.clear.toolbar": {
+    "label": "Clear Data",
+    "category": "CCS [Graph]"
+  },
+  "ccs.time.graph.export.data.toolbar": {
+    "label": "Export Data...",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.mag.graph.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.fft.mag.graph.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.fft.mag.graph.properties.toolbar": {
+    "label": "Properties",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.mag.graph.refresh.toolbar": {
+    "label": "Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.mag.graph.continuous.refresh.toolbar": {
+    "label": "Continuous Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.mag.graph.clear.toolbar": {
+    "label": "Clear Data",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.mag.graph.export.data.toolbar": {
+    "label": "Export Data...",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.phase.graph.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.fft.phase.graph.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.fft.phase.graph.properties.toolbar": {
+    "label": "Properties",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.phase.graph.refresh.toolbar": {
+    "label": "Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.phase.graph.continuous.refresh.toolbar": {
+    "label": "Continuous Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.phase.graph.clear.toolbar": {
+    "label": "Clear Data",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.phase.graph.export.data.toolbar": {
+    "label": "Export Data...",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.waterfall.graph.add.new.view.toolbar": {
+    "label": "Add New View",
+    "category": ""
+  },
+  "ccs.fft.waterfall.graph.pin.toolbar": {
+    "label": "Pin to Debug Context",
+    "category": ""
+  },
+  "ccs.fft.waterfall.graph.properties.toolbar": {
+    "label": "Properties",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.waterfall.graph.refresh.toolbar": {
+    "label": "Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.waterfall.graph.continuous.refresh.toolbar": {
+    "label": "Continuous Refresh",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.waterfall.graph.clear.toolbar": {
+    "label": "Clear Data",
+    "category": "CCS [Graph]"
+  },
+  "ccs.fft.waterfall.graph.export.data.toolbar": {
+    "label": "Export Data...",
+    "category": "CCS [Graph]"
+  },
+  "ccs.new.console": {
+    "label": "New Console",
+    "category": "CCS"
+  },
+  "ccs.debug.output": {
+    "label": "Debug Output",
+    "category": "CCS"
+  },
+  "ccs.gel.output": {
+    "label": "GEL Output",
+    "category": "CCS"
+  },
+  "ccs.serial.console": {
+    "label": "Serial Console",
+    "category": "CCS"
+  },
+  "ccs.cio.console": {
+    "label": "CIO",
+    "category": "CCS"
+  },
+  "ccs.scripting.console": {
+    "label": "Scripting Console",
+    "category": "CCS"
+  },
+  "ccs.clear.output": {
+    "label": "Clear Output",
+    "category": "CCS"
+  },
+  "ccs.copy.console": {
+    "label": "Copy",
+    "category": "CCS"
+  },
+  "ccs.copyAll.console": {
+    "label": "Copy All",
+    "category": "CCS"
+  },
+  "ccs.selectAll.console": {
+    "label": "Select All",
+    "category": "CCS"
+  },
+  "ccs.target.connect.com.port": {
+    "label": "Connect/Disconnect COM Port",
+    "category": "CCS"
+  },
+  "ccs.console.local.echo": {
+    "label": "Local Echo",
+    "category": "CCS"
+  },
+  "ccs.console.send.chars.on.enter": {
+    "label": "Send Characters on Enter",
+    "category": "CCS"
+  },
+  "ccs.serial.console.new": {
+    "label": "Add New Console",
+    "category": "CCS"
+  },
+  "ccs.memory.allocation.view.toggle": {
+    "label": "Toggle Memory Allocation",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Memory Allocation"
+      ]
+    }
+  },
+  "ccs.stack.usage.view.toggle": {
+    "label": "Toggle Stack Usage",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Stack Usage"
+      ]
+    }
+  },
+  "ccs.memory.map.view.toggle": {
+    "label": "Toggle Memory Map",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Memory Map"
+      ]
+    }
+  },
+  "ccs.connectedTargets.view": {
+    "label": "Toggle Connected Targets",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Connected Targets"
+      ]
+    }
+  },
+  "ccs.connectedTargets.refresh": {
+    "label": "Refresh",
+    "category": ""
+  },
+  "ccs.connectedTargets.identify": {
+    "label": "Identify Selected Probe",
+    "category": ""
+  },
+  "ccs.connectedTargets.debug": {
+    "label": "Debug Connected Targets",
+    "category": ""
+  },
+  "ccs.modules": {
+    "label": "Toggle Modules",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Modules"
+      ]
+    }
+  },
+  "ccs.modules.load.program.toolbar": {
+    "label": "Load Program...",
+    "category": ""
+  },
+  "ccs.modules.load.symbols.toolbar": {
+    "label": "Load Symbols...",
+    "category": ""
+  },
+  "ccs.modules.add.symbols.toolbar": {
+    "label": "Add Symbols...",
+    "category": ""
+  },
+  "ccs.modules.remove.all.symbols.toolbar": {
+    "label": "Remove All Symbols",
+    "category": ""
+  },
+  "ccs.modules.collapse.all.nodes": {
+    "label": "Collapse All",
+    "category": ""
+  },
+  "ccs.modules.remove.symbols": {
+    "label": "Remove Symbols",
+    "category": ""
+  },
+  "ccs.modules.verify.program": {
+    "label": "Verify Program",
+    "category": ""
+  },
+  "ccs.modules.reload.program": {
+    "label": "Reload Program",
+    "category": ""
+  },
+  "ccs.modules.load.symbols.for.selected.module": {
+    "label": "Load Symbols",
+    "category": ""
+  },
+  "ccs.modules.open.source": {
+    "label": "Open Source",
+    "category": ""
+  },
+  "ccs.modules.open.memory": {
+    "label": "Open Memory",
+    "category": ""
+  },
+  "ccs.modules.open.properties": {
+    "label": "Properties...",
+    "category": ""
+  },
+  "ccs.reset.defaultReset": {
+    "label": "Reset",
+    "category": "CCS [RESET]"
+  },
+  "ccs.reset.no_reset": {
+    "label": "None available",
+    "category": ""
+  },
+  "ccs.program_load.load_program": {
+    "label": "Load Program...",
+    "category": "CCS"
+  },
+  "ccs.program_load.load_symbols": {
+    "label": "Load Symbols...",
+    "category": "CCS"
+  },
+  "ccs.program_load.add_symbols": {
+    "label": "Add Symbols...",
+    "category": "CCS"
+  },
+  "ccs.program_load.remove_symbols": {
+    "label": "Remove All Symbols",
+    "category": "CCS"
+  },
+  "ccs.program_load.reload_program": {
+    "label": "Reload Program",
+    "category": "CCS"
+  },
+  "ccs.program_load.reload_symbols": {
+    "label": "Reload Symbols",
+    "category": "CCS"
+  },
+  "ccs.program_load.verify_program": {
+    "label": "Verify Program...",
+    "category": "CCS"
+  },
+  "ccs.program_load.no_program_cache": {
+    "label": "No available programs or symbols to load",
+    "category": "CCS"
+  },
+  "ccs.source_lookup.modify": {
+    "label": "Edit Source Paths...",
+    "category": "CCS"
+  },
+  "ccs.debug.realtime.mode.toggle": {
+    "label": "Realtime Mode",
+    "category": "CCS"
+  },
+  "ccs.debug.realtime.polite.toggle": {
+    "label": "Polite Mode",
+    "category": "CCS"
+  },
+  "ccs.group_cores.edit_groups": {
+    "label": "Edit Core Groups...",
+    "category": "CCS"
+  },
+  "ccs.group_cores.create_group": {
+    "label": "Create Core Group...",
+    "category": "CCS"
+  },
+  "ccs.group_cores.toggle": {
+    "label": "Toggle Group Operations",
+    "category": "CCS"
+  },
+  "ccs.profile_clock_set_enabled": {
+    "label": "Set Enabled",
+    "category": "CCS [Profile Clock]"
+  },
+  "ccs.profile_clock_toggle": {
+    "label": "Enable",
+    "category": "CCS [Profile Clock]"
+  },
+  "ccs.profile_clock_show": {
+    "label": "Show",
+    "category": "CCS [Profile Clock]"
+  },
+  "ccs.profile_clock_hide": {
+    "label": "Hide",
+    "category": "CCS [Profile Clock]"
+  },
+  "ccs.profile_clock_reset": {
+    "label": "Reset",
+    "category": "CCS [Profile Clock]"
+  },
+  "ccs.profile_clock_setup": {
+    "label": "Setup...",
+    "category": "CCS [Profile Clock]"
+  },
+  "ccs.source.mapping.prompt.open.cmd": {
+    "label": "File not found",
+    "category": ""
+  },
+  "ccs.gel.files.view.toggle": {
+    "label": "Toggle GEL Files",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "GEL Files"
+      ]
+    }
+  },
+  "ccs.scripts.view.toggle": {
+    "label": "Toggle Script Commands",
+    "category": "[L10N] View",
+    "format": {
+      "message": "Toggle {0}",
+      "args": [
+        "Script Commands"
+      ]
+    }
+  },
+  "ccsScriptsView.run": {
+    "label": "Run",
+    "category": ""
+  },
+  "ccsScriptsView.view": {
+    "label": "View",
+    "category": ""
+  },
+  "ccs.invokeAPI": {
+    "label": "Invoke CCS API",
+    "category": "CCS"
+  },
+  "ccs.open.browser": {
+    "label": "Open Browser",
+    "category": "CCS"
+  },
+  "ccs.go.back.toolbar": {
+    "label": "Back",
+    "category": ""
+  },
+  "ccs.go.forward.toolbar": {
+    "label": "Forward",
+    "category": ""
+  },
+  "ccs.plugin.refresh": {
+    "label": "Refresh Plugins",
+    "category": "CCS [Plugin]"
+  },
+  "ccs.support": {
+    "label": "Support",
+    "category": "CCS"
+  },
+  "ccs.update": {
+    "label": "Check for Updates...",
+    "category": "CCS"
+  },
+  "ccs.relaunch": {
+    "label": "Relaunch CCS",
+    "category": "CCS"
+  },
+  "ccs.install.device.support": {
+    "label": "Install device support",
+    "category": "CCS"
+  },
+  "ccs.update.enableAITelemetry": {
+    "label": "Enable AI Extension Telemetry",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_header_1": {
+    "label": "Run manually:",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_runAll_1": {
+    "label": "Run All",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_header_2": {
+    "label": "Run before every build:",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_runAll_2": {
+    "label": "Run All",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_header_3": {
+    "label": "Run after every build:",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_runAll_3": {
+    "label": "Run All",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_header_4": {
+    "label": "Run at every debug-session launch:",
+    "category": "CCS"
+  },
+  "ccs.executableActionGroup_runAll_4": {
+    "label": "Run All",
+    "category": "CCS"
+  },
+  "ccs-project.buildProject": {
+    "label": "Build Project",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.build": {
+    "label": "Build",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.build.disabled": {
+    "label": "Build",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.cleanProject": {
+    "label": "Clean Project",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.clean": {
+    "label": "Clean",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.clean.disabled": {
+    "label": "Clean",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.rebuildProject": {
+    "label": "Re-build Project",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.rebuild": {
+    "label": "Re-build",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.rebuild.disabled": {
+    "label": "Re-build",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.buildAndDebugProject": {
+    "label": "Debug Project",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.debug": {
+    "label": "Debug",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.debug.disabled": {
+    "label": "Debug",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.refresh": {
+    "label": "Refresh Project Tree",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.importProject": {
+    "label": "Import Project",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.openCliTerminal": {
+    "label": "Open CLI Terminal",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.setActiveBuildConfig": {
+    "label": "Set as Active Build Configuration",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.openToSide": {
+    "label": "Open to the Side",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.newFile": {
+    "label": "New File",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.newFolder": {
+    "label": "New Folder",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.rename": {
+    "label": "Rename",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.delete": {
+    "label": "Delete",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.revealInOS": {
+    "label": "Reveal in File Explorer",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.copyPath": {
+    "label": "Copy Path",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.copyRelativePath": {
+    "label": "Copy Relative Path",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.cut": {
+    "label": "Cut",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.copy": {
+    "label": "Copy",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.paste": {
+    "label": "Paste",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.cancelCut": {
+    "label": "Cancel Cut",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.switchToManaged": {
+    "label": "Switch to Managed Build Mode",
+    "category": "CCStudio Project"
+  },
+  "ccs-project.projectView.switchToUnmanaged": {
+    "label": "Switch to Unmanaged Build Mode",
+    "category": "CCStudio Project"
+  }
+}

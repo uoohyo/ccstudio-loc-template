@@ -1,0 +1,17 @@
+{
+  "ccstudio": "21.1.0.12__1.12.1",
+  "theia": "1.70.2",
+  "vscodeApi": "1.110.1",
+  "vscodeCommit": "61b3d0ab13be7dda2389f1d3e60a119c7f660cc3",
+  "vscodeLocCommit": "ffdb110f9daede6459e460ad3c3cd03b5b661dab",
+  "appAsarSha256": "2b610ae58836b8cc04db73a163afa41ef84823d6b1c2a6317dd831a57270825e",
+  "sources": {
+    "catalogs/en/ccs-commands.json": "f831edf121974a76d281d50b2914ca968702d776a26426fd650acfc5f51ccdbb",
+    "catalogs/en/ccs-menus.json": "454eae407021272b80ca923ddbd21ce14feb5ba3c4c9583d23af5097deb46bdd",
+    "catalogs/en/theia.json": "702d5b49792e931139dab849df6addb14683bae388b034a059438ad830174d8e",
+    "catalogs/en/vscode.json": "2baf43cb3ad58efe48ad9a3e3ec4d205a23d347c14deec5479b962b88615fa21",
+    "catalogs/en/ccs-submenus.json": "c32f7fc609e634271e2a32810c6619ed9114c6959bade01184c85af36856eb74",
+    "catalogs/en/extension-ui.json": "a4b7a923dd5df5afaf0011604ea34f8e73795048063afeea2e98daaa93d93bf0",
+    "catalogs/en/ccs-ui.json": "ddf0d239871a3f2f85572f0e5186470d552ba89a24386389ab018d737b809e03"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "disabled": "Automatic TI translation is disabled. Close CCStudio normally to finish the session.",
+  "errorPrefix": "CCStudio language pack: ",
+  "statusManaged": "The language pack and automatic TI translation session are running.",
+  "statusStandard": "The standard language pack is active. Automatic TI translation can be enabled.",
+  "setup": "Apply TI-specific translations and restart CCStudio once? Future launches will apply them automatically. A localized desktop shortcut will also be created.",
+  "apply": "Apply and Restart",
+  "later": "Later",
+  "enableCommand": "Enable Automatic TI Translation",
+  "disableCommand": "Disable Automatic TI Translation",
+  "statusCommand": "Show Language Pack Status"
+}
