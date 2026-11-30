@@ -267,3 +267,62 @@ test('numbered debugger views translate late titles and preserve instance number
     assert.equal(widgets[0].title.label,'Memory (2)');
     assert.equal(widgets[3].title.label,'Memory (1)');
 });
+
+test('translates TI dynamic command fields without replacing their getter or handlers', () => {
+    const f = fixture();
+    const source = {id:f.command.id,label_default:'Debug Project',get label(){return this.label_override ?? this.label_default;}};
+    f.host.theia['@ccs/ccstudio-project/lib/browser/project-frontend-contribution'] = {CCSProjectCommands:{DYNAMIC:source}};
+    const getter=Object.getOwnPropertyDescriptor(source,'label').get;
+    f.catalog.commands[source.id].variants={'Debug File':'파일 디버그'};
+    applyOverlay(f.host,f.catalog);
+    assert.equal(source.label,'프로젝트 디버그');
+    source.label_override='Debug File';
+    f.host.__ccstudioLocOverlay.update();
+    assert.equal(source.label,'파일 디버그');
+    assert.equal(Object.getOwnPropertyDescriptor(source,'label').get,getter);
+    f.host.__ccstudioLocOverlay.restore();
+    assert.equal(source.label_default,'Debug Project');
+    assert.equal(source.label_override,'Debug File');
+    assert.equal(f.command.handler,f.handler);
+});
+
+test('keeps a restored view container caption localized and preserves moved parts', () => {
+    const f=fixture(), original={label:'C2000 IDE Assist'}, moved={label:'User panel'};
+    const widget={id:'c2000',titleOptions:{...original},title:{...original,caption:original.label},
+        getParts:()=>[{originalContainerId:'c2000',originalContainerTitle:original},{originalContainerId:'custom',originalContainerTitle:moved}],
+        updateTitle(){this.titleOptions={...original};this.title.label=original.label;this.title.caption=original.label;}};
+    const get=f.host.theia.container.get;
+    f.host.theia['@theia/core/lib/browser/shell/application-shell']={ApplicationShell:'shell'};
+    f.host.theia.container.get=key=>key==='shell'?{widgets:[widget]}:get(key);
+    f.catalog.widgets={c2000:{source:original.label,target:'C2000 IDE 도우미'}};
+    applyOverlay(f.host,f.catalog);
+    widget.updateTitle();
+    assert.equal(widget.title.caption,'C2000 IDE 도우미');
+    assert.equal(moved.label,'User panel');
+    f.host.__ccstudioLocOverlay.restore();
+    assert.equal(original.label,'C2000 IDE Assist');
+    assert.equal(widget.title.caption,'C2000 IDE Assist');
+});
+
+test('translates an explicit runtime widget title variant', () => {
+    const f=fixture(),widget={id:'collateral',title:{label:'C2000 COLLATERAL',caption:''}};
+    const get=f.host.theia.container.get;
+    f.host.theia['@theia/core/lib/browser/shell/application-shell']={ApplicationShell:'shell'};
+    f.host.theia.container.get=key=>key==='shell'?{widgets:[widget]}:get(key);
+    f.catalog.widgets={collateral:{source:'C2000 Collaterals',target:'C2000 자료',variants:{'C2000 COLLATERAL':'C2000 자료'}}};
+    applyOverlay(f.host,f.catalog);
+    assert.equal(widget.title.label,'C2000 자료');
+    f.host.__ccstudioLocOverlay.restore();
+    assert.equal(widget.title.label,'C2000 COLLATERAL');
+});
+
+test('preserves the selected project suffix in debug and flash command labels', () => {
+    const f=fixture();f.command.id='ccs.debug.selected.project';f.command.label='Debug Project (motor_test...)';
+    f.catalog.commands={[f.command.id]:{source:'Debug Project',target:'프로젝트 디버그'}};
+    applyOverlay(f.host,f.catalog);
+    assert.equal(f.command.label,'프로젝트 디버그 (motor_test...)');
+    assert.deepEqual(applyOverlay(f.host,f.catalog).mismatches,[]);
+    f.host.__ccstudioLocOverlay.restore();
+    assert.equal(f.command.label,'Debug Project (motor_test...)');
+    assert.equal(f.command.handler,f.handler);
+});

@@ -96,6 +96,12 @@ export function translateStaticUi(host, scopes, scopeRoot = host.document.body) 
             if (record.type === 'attributes') translateAttributes(record.target);
             for (const node of record.addedNodes) walk(node);
         }
+        // A dialog title can precede the body that makes its :has() scope match.
+        if (records.some(record => record.type === 'childList' && record.addedNodes.length)) {
+            for (const scope of localScopes) if (scope.selector.includes(':has(')) {
+                for (const root of scopeRoot.querySelectorAll(scope.selector)) walk(root);
+            }
+        }
         // React replaces nodes; release detached translations after restoring their source.
         for (const [node, value] of changed) if (!node.isConnected) {
             if (node.data === value.target) node.data = value.source;

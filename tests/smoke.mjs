@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { CdpPipe } from '../tools/pipe.mjs';
 import { prepareLocale, applyOverlay } from '../tools/overlay.mjs';
 import { translateStaticUi } from '../tools/static-ui.mjs';
+import { checkLateDialogScope } from './static-ui.browser.mjs';
 import bootstrap from '../tools/bootstrap.cjs';
 import sessionState from '../tools/session.cjs';
 import { isolatedMcpSettings } from './profile-settings.mjs';
@@ -184,6 +185,7 @@ try {
         return {protectedContent,restored:doc.body.innerHTML===original};
     })()`);
     assert.deepEqual(attributeCheck,{protectedContent:true,restored:true});
+    assert.deepEqual(await evaluate(`(${checkLateDialogScope.toString()})(${translateStaticUi.toString()},window)`), {translated:true,restored:true});
     const dynamicCheck = await evaluate(`(async () => {
         const doc=new DOMParser().parseFromString('<body><section id="safe"><label>Ready</label><gc-widget-button label="Connect"></gc-widget-button></section></body>','text/html');
         const controller=(${translateStaticUi.toString()})({document:doc,MutationObserver}, {

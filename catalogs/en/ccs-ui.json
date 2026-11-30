@@ -4015,7 +4015,7 @@
     }
   },
   "memory-properties-dialog-title": {
-    "selector": "#ccs-mem-props-dlg .dialogTitle",
+    "selector": "#ccs-memory-view-properties-dialog .dialogTitle",
     "messages": {
       "Memory View Properties": "Memory View Properties"
     }
@@ -5244,5 +5244,59 @@
     "shadowRoots": [
       "gc-widget-port-selection-dialog"
     ]
+  },
+  "common-settings-headlines": {
+    "selector": "#settings_widget .preference-leaf-headline-prefix, #settings_widget .preference-leaf-headline-name",
+    "messages": {
+      "Files:": "Files:",
+      "Editor:": "Editor:",
+      "Auto Save": "Auto Save",
+      "Font Size": "Font Size",
+      "Font Family": "Font Family",
+      "Tab Size": "Tab Size"
+    }
+  },
+  "common-settings-links": {
+    "selector": "#settings_widget a",
+    "messages": {
+      "Editor: Detect Indentation": "Editor: Detect Indentation"
+    }
+  },
+  "debug-session-empty-status": {
+    "selector": ".ccs-mem-error",
+    "messages": {
+      "No active debug session": "No active debug session"
+    }
+  },
+  "memory-map-heading": {
+    "selector": "#ccs-memory-map-view .memory-map-view-title",
+    "messages": {
+      "Memory Map": "Memory Map"
+    }
+  },
+  "rov-empty-module-choice": {
+    "selector": ".ccs-rov-bar .theia-select-component-label",
+    "messages": {
+      "Not available": "Not available"
+    }
+  },
+  "graph-scale-choice": {
+    "selector": "#ccs-graph-dialog .theia-select-component-label",
+    "messages": {
+      "Linear": "Linear",
+      "Logarithmic": "Logarithmic"
+    }
+  },
+  "project-wizard-link": {
+    "selector": "#ccs-create-new-project-dialog a, #ccs-import-projects-dialog a",
+    "messages": {
+      "Resource Explorer Wizard": "Resource Explorer Wizard"
+    }
+  },
+  "project-empty-template": {
+    "selector": "#ccs-create-new-project-dialog .theia-TreeNodeSegment",
+    "messages": {
+      "Empty Project (with main.c)": "Empty Project (with main.c)"
+    }
   }
 }

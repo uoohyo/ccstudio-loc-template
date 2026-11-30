@@ -18,16 +18,27 @@ export const surveyCommands = [
  'plugin.view-container.workbench.view.extension.ccstudio-ai-agent-config.toggle'
 ];
 
-function snapshot(host) {
- const visible = element => !!element.getClientRects().length && host.getComputedStyle(element).visibility !== 'hidden';
+export function snapshot(host) {
+ const visible = element => {
+  const rect=element.getBoundingClientRect(),style=host.getComputedStyle(element);
+  let left=Math.max(0,rect.left),top=Math.max(0,rect.top),right=Math.min(host.innerWidth,rect.right),bottom=Math.min(host.innerHeight,rect.bottom);
+  if(style.visibility==='hidden'||style.display==='none'||!rect.width||!rect.height)return false;
+  for(let parent=element.parentElement||element.getRootNode().host;parent;parent=parent.parentElement||parent.getRootNode().host){
+   const css=host.getComputedStyle(parent),box=parent.getBoundingClientRect();
+   if(css.visibility==='hidden'||css.display==='none')return false;
+   if(/hidden|clip|auto|scroll/.test(css.overflowX)){left=Math.max(left,box.left);right=Math.min(right,box.right);}
+   if(/hidden|clip|auto|scroll/.test(css.overflowY)){top=Math.max(top,box.top);bottom=Math.min(bottom,box.bottom);}
+  }
+  return right>left&&bottom>top;
+ };
  const roots=[host.document];
  const texts=[], attributes=[];
  for(let i=0;i<roots.length;i++) {
   const root=roots[i];
   for(const el of root.querySelectorAll('*')) {
    if(el.shadowRoot) roots.push(el.shadowRoot);
-   if(!visible(el)||el.closest('script,style,textarea,input,.monaco-editor,.xterm,pre,code,[contenteditable]'))continue;
-   for(const node of el.childNodes) if(node.nodeType===3&&node.data.trim())texts.push({text:node.data.trim(),tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:''});
+   if(!visible(el)||el.closest('script,style,.monaco-editor,.xterm,pre,code,[contenteditable]'))continue;
+   if(!el.matches('input,textarea'))for(const node of el.childNodes) if(node.nodeType===3&&node.data.trim())texts.push({text:node.data.trim(),tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:''});
    for(const name of ['title','placeholder','aria-label','label','caption','heading','tooltip']) {
     const value=el.getAttribute(name)||(el.tagName.startsWith('GC-')&&typeof el[name]==='string'?el[name]:'');
     if(value)attributes.push({name,value,tag:el.tagName,id:el.id});
@@ -35,7 +46,7 @@ function snapshot(host) {
   }
  }
  const t=host.theia,shell=t.container.get(t['@theia/core/lib/browser/shell/application-shell'].ApplicationShell);
- return {texts,attributes,dialogs:[...host.document.querySelectorAll('.dialogBlock')].filter(visible).map(e=>({id:e.id,text:e.innerText})),widgets:shell.widgets.map(w=>({id:w.id,title:w.title.label,visible:w.isVisible})),error:host.__surveyError};
+ return {texts,attributes,viewport:{width:host.innerWidth,height:host.innerHeight},dialogs:[...host.document.querySelectorAll('.dialogBlock')].filter(visible).map(e=>({id:e.id,text:e.innerText})),widgets:shell.widgets.map(w=>({id:w.id,title:w.title.label,visible:w.isVisible})),error:host.__surveyError};
 }
 
 export async function surveyUi(evaluate, input, directory) {
@@ -60,7 +71,8 @@ export async function surveyUi(evaluate, input, directory) {
     const clicked=await evaluate(`(() => {const e=document.getElementById(${JSON.stringify(labels[i].id)});if(!e)return false;e.click();return true;})()`);
     if(!clicked)throw new Error('Settings navigation node is missing: '+labels[i].id);
     await pause(400);
-    await capture('ccs-settings-'+i,{node:labels[i],selected:await evaluate(`document.getElementById(${JSON.stringify(labels[i].id)})?.closest('.theia-TreeNode')?.className`)});
+    const selected=await evaluate(`document.getElementById(${JSON.stringify(labels[i].id)})?.closest('.theia-TreeNode')?.className`);
+    await capture('ccs-settings-'+i,{node:labels[i],selected,selectionVerified:!!selected?.includes('theia-mod-selected')});
    }
   }
   for(let i=0;i<2;i++) {

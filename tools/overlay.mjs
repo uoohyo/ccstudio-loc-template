@@ -69,8 +69,27 @@ export function applyOverlay(host, catalog, translateStaticUi) {
                 projectProgress = { project, original, wrapped };
                 project.messageService = wrapped;
             }
-            for (const [id, entry] of Object.entries(catalog.commands)) {
+            const projectCommands = t['@ccs/ccstudio-project/lib/browser/project-frontend-contribution']?.CCSProjectCommands;
+            for (const command of Object.values(projectCommands || {})) {
+                const entry = catalog.commands[command.id];
+                if (!entry || typeof command.label_default !== 'string') continue;
+                for (const field of ['label_default', 'label_override']) {
+                    if (typeof command[field] === 'string' && replace(command, field, entry, command.id + '/' + field)) {
+                        changedCommands.add(command.id);
+                        changed = true;
+                    }
+                }
+            }
+            for (const [id, originalEntry] of Object.entries(catalog.commands)) {
                 const command = commands.getCommand(id);
+                let entry = originalEntry;
+                if (['ccs.debug.selected.project', 'ccs.flash.selected.project'].includes(id)) {
+                    const prefix = [entry.source, entry.target].find(label => command?.label?.startsWith(label + ' ('));
+                    if (prefix && command.label.endsWith(')')) {
+                        const suffix = command.label.slice(prefix.length);
+                        entry = { ...entry, source: entry.source + suffix, target: entry.target + suffix };
+                    }
+                }
                 const expected = entry.format ? nls.localizeByDefault(entry.format.message, ...entry.format.args) : entry.source;
                 if (command && replace(command, 'label', entry, id, expected)) {
                     changedCommands.add(id);
@@ -111,13 +130,16 @@ export function applyOverlay(host, catalog, translateStaticUi) {
                     if (!Object.hasOwn(catalog.widgets, key)) continue;
                     const entry = catalog.widgets[key];
                     let titleChanged = false;
-                    for (const object of [widget.titleOptions, widget.title]) {
+                    const originalTitles = widget.getParts?.().filter(part => part.originalContainerId === widget.id).map(part => part.originalContainerTitle) || [];
+                    for (const object of [...originalTitles, widget.titleOptions, widget.title]) {
                         for (const field of ['label', 'caption']) {
                             const value = object?.[field];
-                            if (typeof value !== 'string' || !value.startsWith(entry.source)) continue;
-                            const suffix = value.slice(entry.source.length);
+                            if (typeof value !== 'string') continue;
+                            const source = [entry.source, ...Object.keys(entry.variants || {})].find(source => value === source || value.startsWith(source + ' ('));
+                            if (!source) continue;
+                            const suffix = value.slice(source.length);
                             if (suffix && !/^ \(\d+\)$/.test(suffix)) continue;
-                            if (replace(object, field, {source: value, target: entry.target + suffix}, widget.id)) {
+                            if (replace(object, field, {source: value, target: (entry.variants?.[source] || entry.target) + suffix}, widget.id)) {
                                 titleChanged = true;
                             }
                         }

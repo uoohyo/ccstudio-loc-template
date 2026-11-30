@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Translate delayed dialog titles, restored view captions, and contextual project commands while preserving user values and command handlers.
+- Validate real CCS menus, hovers, project properties, builds, language handoff, and restart cancellation in the existing workspace.
+
 - Use the existing CCS configuration, cache, and workspace on normal startup without creating profiles or desktop shortcuts.
 - Preserve ownership when CCS survives its companion, recover interrupted acquisitions, and handle Unicode Windows paths.
 - Audit conditional and joined UI strings, JSX, extension JavaScript and HTML, generated setting labels, and value-bound inputs without launching CCS.

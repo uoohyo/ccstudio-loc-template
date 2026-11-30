@@ -42,3 +42,9 @@ Keep input defaults, enum values, register identifiers, addresses, paths and use
 Imported constants, arbitrary function returns, backend responses and remote content are not fully resolved. The scan excludes extension node_modules, source maps and script/style/pre/code bodies in HTML. It does not inspect every CCS backend or device database. JSX/HTML candidates and `.html` assignments can include data, examples and documentation.
 
 The detailed Korean findings and validation boundary are maintained in the [reference audit](https://github.com/uoohyo/ccstudio-loc-ko/blob/main/docs/ui-source-audit.md). File evidence and unit tests are separate from installed-VSIX UI/lifecycle tests; neither catalog counts nor a zero syntax-error count establish complete translation or runtime safety.
+
+## 실제 화면 적용 경로
+
+늦게 생성되는 대화상자 본문은 제목 선택자의 `:has()` 일치 시점을 바꾼다. 메모리 속성 제목은 본문 내부가 아니라 대화상자 루트 아래에 있다. 컨테이너 제목은 표시 객체뿐 아니라 각 보기의 `originalContainerTitle`에도 저장된다. 프로젝트 명령 중 일부는 `label_default`·`label_override` getter를 사용하고, 선택 프로젝트 명령에는 프로젝트명이 붙는다. 카탈로그에 원문이 있어도 이 경로를 검사해야 실제 제목과 호버 적용을 확인할 수 있다.
+
+이 경로의 번역·복원·실행 함수 보존은 `tests/overlay.test.mjs`와 `tests/static-ui.browser.mjs`가 검사한다. 실제 화면 검사 범위는 [검증 보고서](validation.md)를 따른다.

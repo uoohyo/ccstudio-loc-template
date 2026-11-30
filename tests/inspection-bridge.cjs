@@ -14,7 +14,7 @@ cp.spawn = function (exe, args, options) {
     import(pathToFileURL(path.join(__dirname, '../tools/pipe.mjs')).href).then(({ CdpPipe }) => {
         const pipe = new CdpPipe(child.stdio[4], child.stdio[3]);
         pipe.next = 1000000000;
-        let last, busy = false;
+        let last, busy = false, attachedTarget, sessionId;
         const timer = setInterval(async () => {
             if (busy) return;
             busy = true;
@@ -22,14 +22,16 @@ cp.spawn = function (exe, args, options) {
                 const request = JSON.parse(await fs.readFile(path.join(profile, 'inspect-request.json'), 'utf8'));
                 if (request.id === last || request.pid !== child.pid) return;
                 last = request.id;
-                if (!['Runtime.evaluate', 'Page.captureScreenshot', 'Page.bringToFront', 'Input.dispatchKeyEvent', 'Input.insertText'].includes(request.method)) throw new Error('Unsupported inspection method');
+                if (!['Runtime.evaluate', 'Page.captureScreenshot', 'Page.bringToFront', 'Input.dispatchKeyEvent', 'Input.dispatchMouseEvent', 'Input.insertText'].includes(request.method)) throw new Error('Unsupported inspection method');
                 const target = (await pipe.call('Target.getTargets')).targetInfos.find(t => t.type === 'page' && t.url.includes('/app.asar/lib/frontend/index.html'));
                 if (!target) throw new Error('No CCS renderer');
-                const { sessionId } = await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true });
-                try {
-                    const result = await pipe.call(request.method, request.params, sessionId);
-                    await fs.writeFile(path.join(profile, 'inspect-response.json'), JSON.stringify({ id: last, result }));
-                } finally { await pipe.call('Target.detachFromTarget', { sessionId }).catch(() => {}); }
+                if (attachedTarget !== target.targetId) {
+                    if (sessionId) await pipe.call('Target.detachFromTarget', { sessionId }).catch(() => {});
+                    ({ sessionId } = await pipe.call('Target.attachToTarget', { targetId: target.targetId, flatten: true }));
+                    attachedTarget = target.targetId;
+                }
+                const result = await pipe.call(request.method, request.params, sessionId);
+                await fs.writeFile(path.join(profile, 'inspect-response.json'), JSON.stringify({ id: last, result }));
             } catch (error) {
                 if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) await fs.writeFile(path.join(profile, 'inspect-response.json'), JSON.stringify({ id: last, error: error.message })).catch(() => {});
             } finally { busy = false; }

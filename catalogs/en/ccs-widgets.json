@@ -21,7 +21,10 @@
     "label": "C2000 IDE Assist"
   },
   "plugin-view:c2000-idea.collateralTreeView": {
-    "label": "C2000 Collaterals"
+    "label": "C2000 Collaterals",
+    "variants": [
+      "C2000 COLLATERAL"
+    ]
   },
   "plugin-view:c2000-idea.collateralAdditionalView": {
     "label": "C2000 Additional Resources"
@@ -82,5 +85,8 @@
   },
   "ccs-graph-fft-waterfall-view": {
     "label": "Graph - FFT Waterfall"
+  },
+  "plugin-view-container:workbench.view.extension.ccstudio-ai-agent-config": {
+    "label": "AI Agent Configurations"
   }
 }

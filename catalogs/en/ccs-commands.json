@@ -49,15 +49,31 @@
   },
   "ccs.convertVirtualResources": {
     "label": "Convert Linked/Virtual Resources to Copies",
-    "category": "CCS"
+    "category": "CCS",
+    "variants": [
+      "Convert Linked File to Copy",
+      "Convert Linked Folder to Copy",
+      "Convert Virtual Folder to Real"
+    ]
   },
   "ccs.revertToVirtualResources": {
     "label": "Revert Copied Resources Back to Linked/Virtual",
-    "category": "CCS"
+    "category": "CCS",
+    "variants": [
+      "Revert Copied File Back to Linked",
+      "Revert Copied Folder Back to Linked",
+      "Revert Real Folder Back to Virtual",
+      "Revert Copied Folder Back to Linked/Virtual"
+    ]
   },
   "ccs.adjustVirtualResource": {
     "label": "Adjust Linked/Virtual Resource...",
-    "category": "CCS"
+    "category": "CCS",
+    "variants": [
+      "Adjust Linked File...",
+      "Adjust Linked Folder...",
+      "Adjust Virtual Folder..."
+    ]
   },
   "ccs.buildProjects": {
     "label": "Build Projects",
@@ -1868,5 +1884,8 @@
   },
   "EditorConfig.generate": {
     "label": "Generate .editorconfig"
+  },
+  "ccs.rov.view.propertiesview.open": {
+    "label": "Properties..."
   }
 }
