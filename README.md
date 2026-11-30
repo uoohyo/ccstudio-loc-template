@@ -1,0 +1,71 @@
+# Language Pack for CCStudio IDE
+
+Translation source and extension template for CCStudio IDE **21.1.0.12__1.12.1**, Theia **1.70.2**, and VS Code API **1.110.1**.
+
+This repository has two translation layers:
+
+- A standard VSIX language pack for VS Code-derived and Theia UI strings.
+- An optional Windows companion for TI command/menu labels that have no language-pack keys. It uses a private Electron inspection pipe and does not modify the installed CCS application archive.
+
+The companion uses internal CCS objects and is restricted to the installation hash in `sources.lock.json`. It does not translate source files, build output, register values, or every TI dialog.
+
+## Create a language pack
+
+Use Python 3.10 or later and Node.js 22 or later. On Windows, `py -3` can replace `python3`.
+
+```sh
+python3 tools/catalog.py init --language fr --name French --localized-name Français --publisher YOUR_NAMESPACE --output ../ccstudio-loc-fr
+```
+
+The output must be empty; an existing `.git` directory is allowed. Edit the English values in `translations/`, `package.nls.fr.json`, and package metadata. Keep translation IDs, keys, placeholders, and the `source` fields unchanged. An untranslated template is not a release language pack.
+
+```sh
+cd ../ccstudio-loc-fr
+python3 tools/catalog.py validate
+python3 -m unittest discover -s tests
+npm install
+npm test
+npm run package
+```
+
+`package.template.json` is a development template, not a published extension. Each locale repository contains its own runtime files and catalogs; the installed extension does not depend on this repository.
+
+## Source catalogs
+
+| File | Purpose |
+| --- | --- |
+| `catalogs/en/vscode.json` | 17,354 unique source keys from 17,392 metadata entries; duplicate entries have identical English values |
+| `catalogs/en/theia.json` | Native Theia source strings, including keys that cannot be represented by a standard VSIX contribution |
+| `catalogs/en/ccs-commands.json` | TI command IDs and English titles observed in the reference installation |
+| `catalogs/en/ccs-menus.json` | Explicit menu labels, addressed by menu path |
+| `catalogs/en/ccs-submenus.json` | TI top-level menu labels |
+| `catalogs/en/ccs-ui.json` | Scoped, fixed text on the start page; no editor or input contents |
+| `catalogs/en/extension-ui.json` | Original messages for the language-pack extension itself |
+
+The VS Code keys and English messages were compared against the official 1.110.1 distribution and match exactly. `sources.lock.json` records source revisions, hashes, and the validated CCS installation hash.
+
+To reproduce the bundled English catalogs without modifying CCS:
+
+```sh
+python3 tools/catalog.py extract --asar /path/to/ccs/theia/resources/app.asar --output /new/output/directory
+```
+
+Do not relabel a new CCS version as supported by only changing the hash. Repeat startup, menu, restoration, and packaging checks against that installation.
+
+## Contribution rules
+
+Translate values rather than keys. Preserve `{0}`, `{1}`, and other positional placeholders. Prefer established IDE terminology and preserve product names, command identifiers, paths, and code examples. Missing standard translations fall back to English. Native unnamespaced Theia keys cannot be contributed through the current VSIX loader; supported built-in locales can also use Theia's bundled translations.
+
+A menu translation is not a change to its command handler. The companion checks the expected source before changing a label, retains the same command IDs, and restores only labels that still match its own changes.
+
+## Licenses and provenance
+
+Original tools and documentation are MIT licensed. Microsoft source strings and translations retain the MIT notices in `licenses/`. Theia strings retain EPL-2.0 terms. TI-derived command/menu labels retain the TI Text File License and its TI-device use restriction. Do not redistribute the CCS application archive, compiler, or TI implementation source with a language pack.
+
+Primary references: [VS Code 1.110.1](https://github.com/microsoft/vscode/tree/1.110.1), [vscode-loc](https://github.com/microsoft/vscode-loc), [Theia internationalization](https://theia-ide.org/docs/i18n/), [Theia extension mechanisms](https://theia-ide.org/docs/extensions/).
+
+## Automated checks
+
+The GitHub Actions workflow generates an English-valued French template, validates its keys and placeholders, runs the tests, and builds a VSIX. Windows CCS installation and restart tests require the exact licensed baseline locally; CI does not emulate CCS or hardware.
+
+The companion requires the generated VSIX to be installed in the selected CCS profile. `Relaunch CCS` is routed through the companion in managed sessions because the native relaunch discards the private pipe handles. Do not force-terminate the companion while CCS is open.
