@@ -143,9 +143,16 @@ def initialize(args):
     package.update(name=f'ccstudio-loc-{args.language}', publisher=args.publisher,
                    displayName=f'{args.name} Language Pack for CCStudio IDE')
     package['repository']['url'] = f'https://github.com/{args.publisher}/ccstudio-loc-{args.language}'
+    package['homepage'] = package['repository']['url']
+    package['bugs'] = {'url': package['homepage'] + '/issues'}
+    package['keywords'] = list(dict.fromkeys(package['keywords'] +
+                                             [args.language, args.name, args.localized_name]))
     locale = package['contributes']['localizations'][0]
     locale.update(languageId=args.language, languageName=args.name, localizedLanguageName=args.localized_name)
     write(output / 'package.json', package)
+    (output / 'CHANGELOG.md').write_text(
+        '# Changelog\n\n## Unreleased\n\n- Initialize the language pack with English source values.\n',
+        encoding='utf-8')
     write(output / 'translations/main.i18n.json', read(ROOT / 'catalogs/en/vscode.json'))
     write(output / 'translations/theia.i18n.json', theia_pack(read(ROOT / 'catalogs/en/theia.json')))
     ui = read(ROOT / 'catalogs/en/extension-ui.json')

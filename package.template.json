@@ -9,6 +9,18 @@
     "type": "git",
     "url": "https://github.com/uoohyo/ccstudio-loc-template"
   },
+  "homepage": "https://github.com/uoohyo/ccstudio-loc-template",
+  "bugs": {
+    "url": "https://github.com/uoohyo/ccstudio-loc-template/issues"
+  },
+  "keywords": [
+    "CCStudio",
+    "CCS",
+    "Code Composer Studio",
+    "language pack",
+    "localization",
+    "Theia"
+  ],
   "engines": {
     "vscode": "^1.110.1"
   },

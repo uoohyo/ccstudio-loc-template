@@ -28,6 +28,10 @@ npm test
 npm run package
 ```
 
+Generated search keywords include the language ID, English name, and localized name. Repository, homepage, and issue links default to `https://github.com/<publisher>/ccstudio-loc-<language>`; update all three in `package.json` if your GitHub owner differs from your publishing namespace. Each generated project starts with its own `CHANGELOG.md`; record release changes there.
+
+Use a 256×256 PNG for the extension icon (minimum 128×128), and set `"icon": "images/icon.png"` after adding the file. SVG extension icons are not accepted by `vsce` publishing. See the [manifest reference](https://code.visualstudio.com/api/references/extension-manifest) and [publishing requirements](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
+
 `package.template.json` is a development template, not a published extension. Each locale repository contains its own runtime files and catalogs; the installed extension does not depend on this repository.
 
 ## Source catalogs
