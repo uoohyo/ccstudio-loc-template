@@ -1,4 +1,17 @@
-# Language Pack for CCStudio IDE
+<!-- markdownlint-disable MD033 MD041 -->
+<p align="center">
+  <img src="./imgs/ccstudio-loc-template_banner.png" alt="Language Pack for CCStudio IDE" width="800" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/uoohyo/ccstudio-loc-template/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/uoohyo/ccstudio-loc-template/validate.yml?branch=main&amp;label=validate&amp;logo=github-actions&amp;style=flat-square" alt="Validate language pack" /></a>
+  <a href="https://github.com/uoohyo/ccstudio-loc-template/blob/main/sources.lock.json"><img src="https://img.shields.io/badge/CCS-21.1-red?style=flat-square" alt="CCStudio IDE 21.1 baseline" /></a>
+  <a href="https://github.com/uoohyo/ccstudio-loc-template/blob/main/package.template.json"><img src="https://img.shields.io/badge/VS_Code_API-1.110.1-blue?style=flat-square" alt="VS Code API 1.110.1 baseline" /></a>
+  <a href="https://github.com/uoohyo/ccstudio-loc-template/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-see_notices-yellow?style=flat-square" alt="License notices" /></a>
+</p>
+<!-- markdownlint-enable MD033 MD041 -->
+
+## Overview
 
 Translation source and extension template for CCStudio IDE **21.1.0.12__1.12.1**, Theia **1.70.2**, and VS Code API **1.110.1**.
 
@@ -30,7 +43,7 @@ npm run package
 
 Generated search keywords include the language ID, English name, and localized name. Repository, homepage, and issue links default to `https://github.com/<publisher>/ccstudio-loc-<language>`; update all three in `package.json` if your GitHub owner differs from your publishing namespace. Each generated project starts with its own `CHANGELOG.md`; record release changes there.
 
-Use a 256×256 PNG for the extension icon (minimum 128×128), and set `"icon": "images/icon.png"` after adding the file. SVG extension icons are not accepted by `vsce` publishing. See the [manifest reference](https://code.visualstudio.com/api/references/extension-manifest) and [publishing requirements](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
+Generated projects include the 256×256 PNG icon at `imgs/icon.png`, referenced by `package.json`. Replace it with your own locale icon when needed; keep a minimum size of 128×128. SVG extension icons are not accepted by `vsce` publishing. See the [manifest reference](https://code.visualstudio.com/api/references/extension-manifest) and [publishing requirements](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
 
 `package.template.json` is a development template, not a published extension. Each locale repository contains its own runtime files and catalogs; the installed extension does not depend on this repository.
 
@@ -62,14 +75,20 @@ Translate values rather than keys. Preserve `{0}`, `{1}`, and other positional p
 
 A menu translation is not a change to its command handler. The companion checks the expected source before changing a label, retains the same command IDs, and restores only labels that still match its own changes.
 
-## Licenses and provenance
-
-Original tools and documentation are MIT licensed. Microsoft source strings and translations retain the MIT notices in `licenses/`. Theia strings retain EPL-2.0 terms. TI-derived command/menu labels retain the TI Text File License and its TI-device use restriction. Do not redistribute the CCS application archive, compiler, or TI implementation source with a language pack.
-
-Primary references: [VS Code 1.110.1](https://github.com/microsoft/vscode/tree/1.110.1), [vscode-loc](https://github.com/microsoft/vscode-loc), [Theia internationalization](https://theia-ide.org/docs/i18n/), [Theia extension mechanisms](https://theia-ide.org/docs/extensions/).
-
 ## Automated checks
 
 The GitHub Actions workflow generates an English-valued French template, validates its keys and placeholders, runs the tests, and builds a VSIX. Windows CCS installation and restart tests require the exact licensed baseline locally; CI does not emulate CCS or hardware.
 
 The companion requires the generated VSIX to be installed in the selected CCS profile. `Relaunch CCS` is routed through the companion in managed sessions because the native relaunch discards the private pipe handles. Do not force-terminate the companion while CCS is open.
+
+## Documentation and related projects
+
+- [Changelog](CHANGELOG.md)
+- [Validation](docs/validation.md)
+- [Korean Language Pack for CCStudio IDE](https://github.com/uoohyo/ccstudio-loc-ko): a translated extension built from this template
+
+## Licenses and provenance
+
+Original tools and documentation are MIT licensed. Microsoft source strings and translations retain the MIT notices in `licenses/`. Theia strings retain EPL-2.0 terms. TI-derived command/menu labels retain the TI Text File License and its TI-device use restriction. Do not redistribute the CCS application archive, compiler, or TI implementation source with a language pack.
+
+Primary references: [VS Code 1.110.1](https://github.com/microsoft/vscode/tree/1.110.1), [vscode-loc](https://github.com/microsoft/vscode-loc), [Theia internationalization](https://theia-ide.org/docs/i18n/), [Theia extension mechanisms](https://theia-ide.org/docs/extensions/).

@@ -139,6 +139,8 @@ def initialize(args):
                         ignore=shutil.ignore_patterns('__pycache__'))
     for name in ['sources.lock.json', 'LICENSE', '.gitignore', '.vscodeignore', 'extension.cjs']:
         shutil.copy2(ROOT / name, output / name)
+    (output / 'imgs').mkdir()
+    shutil.copy2(ROOT / 'imgs/icon.png', output / 'imgs/icon.png')
     package = read(ROOT / 'package.template.json')
     package.update(name=f'ccstudio-loc-{args.language}', publisher=args.publisher,
                    displayName=f'{args.name} Language Pack for CCStudio IDE')
