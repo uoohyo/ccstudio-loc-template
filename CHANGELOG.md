@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Retain generated VSIX packages and SHA-256 checksums as CI artifacts.
+
 - Add the extension icon and a centered README banner with status badges and documentation links.
 
 - Add English source catalogs pinned to CCStudio IDE 21.1.0.12__1.12.1, Theia 1.70.2, and VS Code API 1.110.1.
