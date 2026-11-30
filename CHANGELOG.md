@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reconnect automatic translation when a native CCS relaunch inherits a stale companion marker.
+
 - Retain generated VSIX packages and SHA-256 checksums as CI artifacts.
 
 - Add the extension icon and a centered README banner with status badges and documentation links.

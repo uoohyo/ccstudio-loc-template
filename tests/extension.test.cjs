@@ -7,7 +7,7 @@ const { EventEmitter } = require('node:events');
 const source = fs.readFileSync(path.join(__dirname, '../extension.cjs'), 'utf8');
 const ui = require('../translations/extension-ui.json');
 
-async function fixture({ managed = false, automatic = false, apply = false, mismatch = false, pendingPrompt = false, omitConfigEnv = false } = {}) {
+async function fixture({ managed = false, automatic = false, apply = false, mismatch = false, pendingPrompt = false, omitConfigEnv = false, orphaned = false } = {}) {
     const state = new Map(automatic ? [['automaticTranslation', true]] : []);
     const calls = [], commands = new Map(), errors = [];
     let config = { enabled: managed || automatic, node: 'C:\\ccs\\node.exe', configDir: 'C:\\profile\\config' };
@@ -28,7 +28,7 @@ async function fixture({ managed = false, automatic = false, apply = false, mism
     };
     const modules = {
         vscode, './translations/extension-ui.json': ui, 'node:path': path.win32, 'node:util': require('node:util'),
-        'node:fs/promises': { readFile: async filename => JSON.stringify(filename.endsWith('sources.lock.json') ? { appAsarSha256: 'expected' } : config),
+        'node:fs/promises': { readFile: async filename => filename.endsWith('.launcher.lock') ? '456' : JSON.stringify(filename.endsWith('sources.lock.json') ? { appAsarSha256: 'expected' } : config),
             access: async () => {}, writeFile: async (file, value) => { if (file.endsWith('bootstrap.json')) config = JSON.parse(value); else calls.push(['restart-request', file]); } },
         'node:child_process': {
             spawn: (_exe, args) => { calls.push(['spawn', args]); const child = new EventEmitter(); child.unref = () => {}; queueMicrotask(() => child.emit('spawn')); return child; },
@@ -42,7 +42,7 @@ async function fixture({ managed = false, automatic = false, apply = false, mism
     };
     const exports = {};
     vm.runInNewContext(source, { exports, require: name => { assert(name in modules, name); return modules[name]; },
-        process: { platform: 'win32', execPath: 'C:\\ccs\\node.exe', env: { LOCALAPPDATA: 'C:\\local', ...(omitConfigEnv ? {} : {THEIA_CONFIG_DIR: 'C:\\profile\\config'}), THEIA_PARENT_PID: '123', ...(managed ? { CCSTUDIO_LOC_MANAGED: '1' } : {}) } } });
+        process: { kill: pid => { assert.equal(pid, 456); if (orphaned) { const error = new Error('Process exited'); error.code = 'ESRCH'; throw error; } }, platform: 'win32', execPath: 'C:\\ccs\\node.exe', env: { LOCALAPPDATA: 'C:\\local', ...(omitConfigEnv ? {} : {THEIA_CONFIG_DIR: 'C:\\profile\\config'}), THEIA_PARENT_PID: '123', ...(managed ? { CCSTUDIO_LOC_MANAGED: '1' } : {}) } } });
     await exports.activate(context);
     await new Promise(resolve => setImmediate(resolve));
     return { state, calls, commands, errors, config: () => config };
@@ -98,4 +98,12 @@ test('a pending setup notification does not block extension activation', async (
 test('uses Theia global storage to recover the active configuration directory', async () => {
     const f = await fixture({ apply: true, omitConfigEnv: true });
     assert.equal(f.config().configDir, 'C:\\profile\\config');
+});
+
+test('an inherited managed marker without a live companion reconnects automatically', async () => {
+    const f = await fixture({ managed: true, automatic: true, orphaned: true });
+    assert(f.calls.some(c => c[0] === 'spawn'));
+    assert(f.calls.some(c => c[0] === 'execute' && c[1] === 'ccs.exit'));
+    assert(!f.commands.has('ccs.relaunch'));
+    assert(!f.calls.some(c => c[0] === 'message'));
 });

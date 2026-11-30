@@ -12,7 +12,19 @@ exports.activate = async context => {
     context.subscriptions.push(output);
     const storage = path.join(process.env.LOCALAPPDATA || context.globalStorageUri.fsPath, 'CCStudioLanguagePack', pkg.name);
     const powershell = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
-    const managed = process.env.CCSTUDIO_LOC_MANAGED === '1';
+    // Native CCS relaunch can inherit the marker after its companion has exited.
+    let managed = false;
+    if (process.env.CCSTUDIO_LOC_MANAGED === '1') {
+        try {
+            const companionPid = Number(await fs.readFile(path.join(storage, '.launcher.lock'), 'utf8'));
+            if (Number.isInteger(companionPid) && companionPid > 0) {
+                process.kill(companionPid, 0);
+                managed = true;
+            }
+        } catch (error) {
+            if (error.code !== 'ENOENT' && error.code !== 'ESRCH') throw error;
+        }
+    }
     let restarting = false;
     const globalStorage = path.dirname(context.globalStorageUri.fsPath);
     const configDir = process.env.THEIA_CONFIG_DIR || (path.basename(globalStorage) === 'globalStorage' ? path.dirname(globalStorage) : undefined);
