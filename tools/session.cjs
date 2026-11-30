@@ -1,6 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
+const net = require('node:net');
 
 function identity(pkg) {
     const id = `${pkg.publisher}.${pkg.name}`.toLowerCase();
@@ -21,8 +22,19 @@ async function readJson(filename) {
     try { return JSON.parse(await fs.readFile(filename, 'utf8')); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
+async function ensureDirectory(directory) {
+    // CCS Node 22.7 can terminate during recursive mkdir with non-ASCII ancestors.
+    try { await fs.mkdir(directory); }
+    catch (error) {
+        if (error.code === 'EEXIST' && (await fs.stat(directory)).isDirectory()) return;
+        const parent = path.dirname(directory);
+        if (error.code !== 'ENOENT' || parent === directory) throw error;
+        await ensureDirectory(parent);
+        await ensureDirectory(directory);
+    }
+}
 async function writeJson(filename, value) {
-    await fs.mkdir(path.dirname(filename), { recursive: true });
+    await ensureDirectory(path.dirname(filename));
     const temporary = `${filename}.${randomUUID()}.tmp`;
     try {
         await fs.writeFile(temporary, JSON.stringify(value, null, 2) + '\n');
@@ -36,10 +48,12 @@ function alive(pid) {
 }
 async function liveSession(guard) {
     const session = await readJson(guard);
-    return session && alive(session.launcherPid) ? session : undefined;
+    if (!session) return;
+    if (alive(session.launcherPid)) return session;
+    if (alive(session.ccsPid) || alive(session.backendPid)) return { ...session, orphaned: true };
 }
 function owns(session, owner, env) {
-    return !!session && session.owner === owner && env.CCSTUDIO_LOC_OWNER === owner &&
+    return !!session && !session.orphaned && session.owner === owner && env.CCSTUDIO_LOC_OWNER === owner &&
         session.token === env.CCSTUDIO_LOC_SESSION && (!session.backendPid || session.backendPid === Number(env.THEIA_PARENT_PID));
 }
 function validRequest(request, session, lifetime, now = Date.now()) {
@@ -48,20 +62,48 @@ function validRequest(request, session, lifetime, now = Date.now()) {
         Number.isFinite(age) && age >= 0 && age < lifetime;
 }
 async function acquire(guard, value) {
-    await fs.mkdir(path.dirname(guard), { recursive: true });
-    // Serialize stale-lock recovery too: two starters must not remove each other's new lock.
-    const recovery = `${guard}.acquire`;
-    let handle;
-    try { handle = await fs.open(recovery, 'wx'); }
-    catch (error) {
-        if (error.code === 'EEXIST') throw new Error(`Another companion is starting. If no CCS is running, remove ${recovery}.`);
+    await ensureDirectory(path.dirname(guard));
+    // Kernel ownership disappears on process exit, including termination during recovery.
+    const address = (process.platform === 'win32' ? '\\\\.\\pipe\\' : '\0') + `ccstudio-loc-${key(guard)}`;
+    const server = net.createServer(socket => socket.destroy());
+    try {
+        await new Promise((resolve, reject) => {
+            server.once('error', reject);
+            server.listen(address, resolve);
+        });
+    } catch (error) {
+        if (error.code === 'EADDRINUSE') throw new Error('Another companion is starting.');
         throw error;
     }
+    // Retain the file guard so older launchers also refuse a concurrent acquisition.
+    const recovery = `${guard}.acquire`;
+    const temporary = `${recovery}.${randomUUID()}.tmp`;
+    let linked = false;
     try {
+        let previousAcquisition;
+        try { previousAcquisition = await readJson(recovery); }
+        catch (error) {
+            if (error instanceof SyntaxError) throw new Error(`An older or incomplete acquisition guard exists. Close related CCS sessions before removing ${recovery}.`);
+            throw error;
+        }
+        if (previousAcquisition) {
+            if (!Number.isInteger(previousAcquisition.pid) || previousAcquisition.pid < 1 || alive(previousAcquisition.pid)) {
+                throw new Error('Another companion is starting.');
+            }
+            await fs.unlink(recovery);
+        }
+        await fs.writeFile(temporary, JSON.stringify({ pid: process.pid }), { flag: 'wx' });
+        await fs.link(temporary, recovery);
+        linked = true;
         const previous = await liveSession(guard);
         if (previous) throw new Error(`CCStudio profile is already controlled by ${previous.owner}. Close that session first.`);
         await writeJson(guard, value);
-    } finally { await handle.close(); await fs.unlink(recovery); }
+    } finally {
+        try {
+            if (linked) await fs.unlink(recovery);
+            await fs.rm(temporary, { force: true });
+        } finally { await new Promise(resolve => server.close(resolve)); }
+    }
 }
 async function release(guard, token) {
     if ((await readJson(guard))?.token === token) await fs.unlink(guard);
@@ -90,4 +132,4 @@ async function waitForExit(child) {
     if (!child?.pid || child.exitCode !== null || child.signalCode !== null) return;
     await new Promise(resolve => child.once('exit', resolve));
 }
-module.exports = { identity, key, locations, readJson, writeJson, alive, liveSession, owns, validRequest, acquire, release, conflicts, legacySession, waitForExit };
+module.exports = { identity, key, locations, readJson, writeJson, ensureDirectory, alive, liveSession, owns, validRequest, acquire, release, conflicts, legacySession, waitForExit };

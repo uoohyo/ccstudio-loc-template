@@ -1,5 +1,7 @@
 const test = require('node:test');
 const { EventEmitter } = require('node:events');
+const { once } = require('node:events');
+const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
@@ -31,6 +33,19 @@ async function temporary(t) {
     t.after(() => fs.rm(root, { recursive: true, force: true }));
     return root;
 }
+
+test('directory creation preserves Unicode paths and rejects an existing file', async t => {
+    const root = await temporary(t);
+    const directory = path.join(root, '한글 경로', '설정', 'plugins');
+    await session.ensureDirectory(directory);
+    await session.ensureDirectory(directory);
+    assert.equal((await fs.stat(directory)).isDirectory(), true);
+    const file = path.join(root, 'file');
+    await fs.writeFile(file, 'preserved');
+    await assert.rejects(session.ensureDirectory(file));
+    await assert.rejects(session.ensureDirectory(path.join(file, 'child')));
+    assert.equal(await fs.readFile(file, 'utf8'), 'preserved');
+});
 
 test('extension identities and profile paths are isolated', async t => {
     const base = await temporary(t);
@@ -104,6 +119,20 @@ test('acquire rejects live locks, replaces stale locks, and release checks the t
     assert.equal(await session.readJson(guard), undefined);
 });
 
+test('a surviving CCS or backend retains ownership after its launcher exits', async t => {
+    const root = await temporary(t);
+    const guard = path.join(root, 'profile.json');
+    for (const field of ['ccsPid', 'backendPid']) {
+        const previous = { owner: 'example.previous', token: 'previous', launcherPid: 2147483647, [field]: process.pid };
+        await session.writeJson(guard, previous);
+        const active = await session.liveSession(guard);
+        assert.equal(active?.orphaned, true);
+        assert.equal(session.owns(active, previous.owner, { CCSTUDIO_LOC_OWNER: previous.owner, CCSTUDIO_LOC_SESSION: previous.token }), false);
+        await assert.rejects(session.acquire(guard, { owner: 'example.next', launcherPid: process.pid }), /already controlled/);
+        assert.deepEqual(await session.readJson(guard), previous);
+    }
+});
+
 test('simultaneous starters cannot both acquire one profile', async t => {
     const root = await temporary(t);
     const guard = path.join(root, 'sessions', 'profile.json');
@@ -117,6 +146,29 @@ test('simultaneous starters cannot both acquire one profile', async t => {
     const winner = await session.readJson(guard);
     assert(values.some(value => value.token === winner.token));
     await session.release(guard, winner.token);
+});
+
+test('a process killed during acquisition does not block the next starter', async t => {
+    const root = await temporary(t);
+    const guard = path.join(root, 'profile.json');
+    const child = spawn(process.execPath, ['-e', `
+        const fs = require('node:fs/promises');
+        fs.rename = async () => { process.send('acquiring'); await new Promise(() => {}); };
+        require(${JSON.stringify(require.resolve('../tools/session.cjs'))}).acquire(
+            ${JSON.stringify(guard)}, { owner: 'example.crashed', token: 'crashed', launcherPid: process.pid }
+        ).catch(error => { console.error(error); process.exit(1); });
+    `], { stdio: ['ignore', 'ignore', 'inherit', 'ipc'] });
+    t.after(() => { if (child.exitCode === null) child.kill(); });
+    const message = once(child, 'message');
+    const earlyExit = once(child, 'exit').then(() => { throw new Error('Child exited before acquisition'); });
+    await Promise.race([message, earlyExit]);
+    const exited = once(child, 'exit');
+    child.kill('SIGKILL');
+    await exited;
+    const next = { owner: 'example.next', token: 'next', launcherPid: process.pid };
+    await session.acquire(guard, next);
+    assert.deepEqual(await session.readJson(guard), next);
+    await session.release(guard, next.token);
 });
 
 test('conflicts include overlapping duplicate locales but not foreign locales', () => {

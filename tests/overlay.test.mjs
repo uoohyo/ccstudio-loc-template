@@ -245,3 +245,25 @@ test('project progress translation preserves cancellation, project names and the
     original.showProgress(options,cancel);assert.equal(calls[2].options.text,'Building');
     f.host.__ccstudioLocOverlay.restore();assert.equal(project.messageService,original);
 });
+
+test('numbered debugger views translate late titles and preserve instance numbers', () => {
+    const f=fixture();
+    const widgets=[{id:'ccs-memory-view-2',title:{label:'Memory (2)',caption:'Memory (2)'}},
+        {id:'ccs-memory-view-custom',title:{label:'Memory',caption:'User memory'}},
+        {id:'user-file-2',title:{label:'Memory (2)'}}];
+    const get=f.host.theia.container.get;
+    f.host.theia['@theia/core/lib/browser/shell/application-shell']={ApplicationShell:'shell'};
+    f.host.theia.container.get=key=>key==='shell'?{widgets}:get(key);
+    f.catalog.widgets={'ccs-memory-view':{source:'Memory',target:'메모리'}};
+    applyOverlay(f.host,f.catalog);
+    assert.equal(widgets[0].title.label,'메모리 (2)');
+    assert.equal(widgets[1].title.label,'Memory');
+    assert.equal(widgets[2].title.label,'Memory (2)');
+    widgets.push({id:'ccs-memory-view-1',title:{label:'Memory (1)',caption:'A user caption'}});
+    f.host.__ccstudioLocOverlay.update();
+    assert.equal(widgets[3].title.label,'메모리 (1)');
+    assert.equal(widgets[3].title.caption,'A user caption');
+    f.host.__ccstudioLocOverlay.restore();
+    assert.equal(widgets[0].title.label,'Memory (2)');
+    assert.equal(widgets[3].title.label,'Memory (1)');
+});

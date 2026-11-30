@@ -107,12 +107,17 @@ export function applyOverlay(host, catalog, translateStaticUi) {
             const shellKey = t['@theia/core/lib/browser/shell/application-shell']?.ApplicationShell;
             if (catalog.widgets && shellKey) {
                 for (const widget of t.container.get(shellKey).widgets) {
-                    if (!Object.hasOwn(catalog.widgets, widget.id)) continue;
-                    const entry = catalog.widgets[widget.id];
+                    const key = Object.hasOwn(catalog.widgets, widget.id) ? widget.id : widget.id.replace(/-\d+$/, '');
+                    if (!Object.hasOwn(catalog.widgets, key)) continue;
+                    const entry = catalog.widgets[key];
                     let titleChanged = false;
                     for (const object of [widget.titleOptions, widget.title]) {
                         for (const field of ['label', 'caption']) {
-                            if (object?.[field] === entry.source && replace(object, field, entry, widget.id)) {
+                            const value = object?.[field];
+                            if (typeof value !== 'string' || !value.startsWith(entry.source)) continue;
+                            const suffix = value.slice(entry.source.length);
+                            if (suffix && !/^ \(\d+\)$/.test(suffix)) continue;
+                            if (replace(object, field, {source: value, target: entry.target + suffix}, widget.id)) {
                                 titleChanged = true;
                             }
                         }

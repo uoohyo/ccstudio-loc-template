@@ -30,17 +30,18 @@ const catalog = JSON.parse(await fs.readFile(path.join(root, 'translations', 'cc
 if (catalog.locale !== pkg.contributes.localizations[0].languageId) throw new Error('Language mismatch.');
 const owner = sessionState.identity(pkg);
 const profile = path.resolve(values.profile || path.join(process.env.LOCALAPPDATA, 'CCStudioLanguagePack', owner));
-const workspace = path.resolve(values.workspace || path.join(profile, 'workspace'));
-const cache = path.resolve(values['cache-root'] || path.join(profile, 'cache'));
-const config = path.resolve(values['config-dir'] || path.join(profile, 'config'));
+const workspace = values.workspace && path.resolve(values.workspace);
+if (!values['cache-root'] || !values['config-dir']) throw new Error('The existing CCS configuration and cache directories are required.');
+const cache = path.resolve(values['cache-root']);
+const config = path.resolve(values['config-dir']);
 if (values['wait-pid']) {
     const pid = Number(values['wait-pid']);
     if (!Number.isInteger(pid) || pid < 1) throw new Error('Invalid process ID');
     for (let i = 0; i < 16 && alive(pid); i++) await pause(500);
-    if (alive(pid)) throw new Error('CCStudio is still open. Close it normally, then use the localized shortcut.');
+    if (alive(pid)) throw new Error('CCStudio is still open. Close it normally, then start CCS normally again.');
     await pause(1000);
 }
-await fs.mkdir(profile, { recursive: true });
+await sessionState.ensureDirectory(profile);
 const paths = sessionState.locations(process.env.LOCALAPPDATA, pkg, config, cache);
 if (await sessionState.legacySession(paths.root, config)) throw new Error('Close the older companion session first.');
 const guard = paths.guard;
@@ -85,14 +86,13 @@ try {
     }
     // The VSIX remains a user-installed extension in the active CCS profile.
     if (values.workspace) await fs.access(workspace);
-    else await fs.mkdir(workspace, { recursive: true });
     const env = { ...process.env, THEIA_CACHE_ROOT_DIR: cache, THEIA_CONFIG_DIR: config,
         CCSTUDIO_LOC_MANAGED: '1', CCSTUDIO_LOC_OWNER: owner, CCSTUDIO_LOC_SESSION: token };
     delete env.CCSTUDIO_LOC_ROOT;
     delete env.THEIA_PARENT_PID;
     delete env.ELECTRON_RUN_AS_NODE;
     child = spawn(exe, ['--remote-debugging-pipe', `--electronUserData=${path.join(cache, 'electron')}`,
-        workspace], { env, stdio: ['ignore', 'pipe', 'pipe', 'pipe', 'pipe'] });
+        ...(workspace ? [workspace] : [])], { env, stdio: ['ignore', 'pipe', 'pipe', 'pipe', 'pipe'] });
     ownership.ccsPid = child.pid;
     await writeJson(guard, ownership);
     await writeJson(paths.cacheGuard, ownership);

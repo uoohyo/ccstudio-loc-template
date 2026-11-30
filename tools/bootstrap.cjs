@@ -4,7 +4,9 @@ const fs = nativeFs.promises;
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { createReadStream } = nativeFs;
-const { writeJson } = require('./session.cjs');
+const { pathToFileURL } = require('node:url');
+// Dynamic import avoids a CCS Node 22.7 crash when the calling CJS module has a Unicode path.
+const sessionUrl = pathToFileURL(path.join(__dirname, 'session.cjs')).href;
 
 async function findInstallation(appRoot, executable) {
     for (const seed of [appRoot, executable].filter(Boolean)) {
@@ -29,8 +31,9 @@ async function verifyInstallation(executable, expected) {
 }
 
 async function prepare(storage, config) {
+    const { writeJson, ensureDirectory } = (await import(sessionUrl)).default;
     if (!config.configDir || !path.isAbsolute(config.configDir)) throw new Error('The active CCStudio configuration directory is unavailable.');
-    await fs.mkdir(storage, { recursive: true });
+    await ensureDirectory(storage);
     await fs.copyFile(path.join(config.extensionRoot, 'tools', 'start.ps1'), path.join(storage, 'start.ps1'));
     await writeJson(path.join(storage, 'bootstrap.json'), config);
 }
@@ -39,14 +42,16 @@ module.exports = { findInstallation, verifyInstallation, prepare };
 
 if (require.main === module) {
     (async () => {
+        const { ensureDirectory } = (await import(sessionUrl)).default;
         const { spawn } = require('node:child_process');
         const config = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
         const args = [path.join(config.extensionRoot, 'tools', 'launch.mjs'), '--ccs', config.ccs,
-            '--workspace', config.workspace, '--profile', config.profile,
+            '--profile', config.profile,
             '--cache-root', config.cacheRoot, '--config-dir', config.configDir];
+        if (config.workspace) args.push('--workspace', config.workspace);
         const waitPid = Number(process.argv[3] || 0);
         if (waitPid > 0) args.push('--wait-pid', String(waitPid));
-        await fs.mkdir(config.profile, { recursive: true });
+        await ensureDirectory(config.profile);
         const log = await fs.open(path.join(config.profile, 'last-run.log'), 'a');
         const env = { ...process.env };
         delete env.THEIA_PARENT_PID;

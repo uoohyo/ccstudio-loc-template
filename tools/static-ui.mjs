@@ -1,5 +1,6 @@
 export function translateStaticUi(host, scopes, scopeRoot = host.document.body) {
     const document = host.document;
+    const displayAttributes = ['title', 'placeholder', 'aria-label', 'label', 'caption', 'heading', 'tooltip'];
     const localScopes = Object.values(scopes).filter(scope => !scope.shadowRoots);
     const shadowControllers = new Map();
     const changed = new Map();
@@ -32,7 +33,7 @@ export function translateStaticUi(host, scopes, scopeRoot = host.document.body) 
         for (const scope of localScopes) {
             if (!scope.attributes || !element.matches(scope.selector)) continue;
             for (const [name, messages] of Object.entries(scope.attributes)) {
-                if (!['title', 'placeholder', 'aria-label', 'label'].includes(name)) continue;
+                if (!displayAttributes.includes(name)) continue;
                 const property = !element.hasAttribute(name) && element.tagName.startsWith('GC-') && typeof element[name] === 'string';
                 const source = property ? element[name] : element.getAttribute(name);
                 const target = Object.hasOwn(messages, source) ? messages[source] : undefined;
@@ -54,7 +55,7 @@ export function translateStaticUi(host, scopes, scopeRoot = host.document.body) 
             return;
         }
         translateAttributes(root);
-        for (const element of root.querySelectorAll('[title], [placeholder], [aria-label], [label]')) translateAttributes(element);
+        for (const element of root.querySelectorAll(displayAttributes.map(name => `[${name}]`).join(', '))) translateAttributes(element);
         const walker = document.createTreeWalker(root, 4);
         while (walker.nextNode()) translate(walker.currentNode);
     }
@@ -105,7 +106,7 @@ export function translateStaticUi(host, scopes, scopeRoot = host.document.body) 
             attributes.delete(element);
         }
     });
-    observer.observe(scopeRoot, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label', 'label'] });
+    observer.observe(scopeRoot, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: displayAttributes });
     update();
     return {
         update,

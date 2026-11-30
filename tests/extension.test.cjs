@@ -7,19 +7,19 @@ const { EventEmitter } = require('node:events');
 const source = fs.readFileSync(path.join(__dirname, '../extension.cjs'), 'utf8');
 const ui = require('../translations/extension-ui.json');
 
-async function fixture({ language = 'en', previousLanguage, managed = false, automatic = false, disabled = false, deferred = false, apply = false, pendingPrompt = false, mismatch = false, omitConfigEnv = false, orphaned = false, foreign = false, duplicate = false, shortcutError = false, shortcutDeferred = false, saveCancelled = false, appName = 'CCStudio IDE', platform = 'win32', initializing = false, pendingLocale } = {}) {
+async function fixture({ language = 'en', previousLanguage, managed = false, automatic = false, disabled = false, deferred = false, apply = false, pendingPrompt = false, mismatch = false, omitConfigEnv = false, orphaned = false, foreign = false, duplicate = false, prepareError = false, prepareDeferred = false, emptyWindow = false, saveCancelled = false, appName = 'CCStudio IDE', platform = 'win32', initializing = false, pendingLocale, survivingCcs = false } = {}) {
     const state = new Map(deferred ? [['setupOffered', true]] : []);
     if (previousLanguage) state.set('displayLanguage', previousLanguage);
     const calls = [], commands = new Map(), errors = [];
     let config = managed || automatic || disabled ? { enabled: !disabled && (managed || automatic), node: 'C:\\ccs\\node.exe', configDir: 'C:\\profile\\config', ...(pendingLocale ? { pendingLocale } : {}) } : undefined;
-    let releaseShortcut;
+    let releasePrepare;
     const context = { subscriptions: [], extensionPath: 'C:\\extensions\\pack', extension: { id: 'example.test-pack', packageJSON: { publisher: 'example', name: 'test-pack', displayName: 'Test', contributes: { localizations: [{ languageId: 'ko', translations: [{id:'vscode'}] }] } } },
         globalStorageUri: { fsPath: 'C:\\profile\\config\\globalStorage\\test-pack' }, globalState: { get: k => state.get(k), update: async (k, v) => state.set(k, v) } };
-    const session = (managed || foreign) && !orphaned ? {owner:foreign ? 'other.pack' : 'example.test-pack', token:'test-token', requestedLocale: initializing ? 'ko' : null, ccsPid:123, launcherPid:456,profile:'C:\\active-profile'} : undefined;
+    const session = (managed || foreign || survivingCcs) && !orphaned ? {owner:foreign ? 'other.pack' : 'example.test-pack', token:'test-token', requestedLocale: initializing ? 'ko' : null, ccsPid:123, launcherPid:456,profile:'C:\\active-profile', ...(survivingCcs ? {orphaned:true} : {})} : undefined;
     const vscode = {
         extensions: { all: duplicate ? [{id:'duplicate.pack',packageJSON:{contributes:{localizations:[{languageId:'ko',translations:[{id:'vscode'}]}]}}}] : [] },
         env: { language, appName, appRoot: 'C:\\ccs\\resources\\app.asar' },
-        workspace: { saveAll: async () => !saveCancelled, workspaceFile: { fsPath: 'C:\\projects\\my project.code-workspace' } },
+        workspace: { saveAll: async () => !saveCancelled, workspaceFile: emptyWindow ? undefined : { fsPath: 'C:\\projects\\my project.code-workspace' } },
         window: {
             createOutputChannel: () => ({ appendLine: () => {}, dispose: () => {} }),
             showInformationMessage: async (message, ...actions) => { calls.push(['message', message]); if (pendingPrompt) return new Promise(() => {}); return apply ? actions[0] : undefined; },
@@ -36,7 +36,7 @@ async function fixture({ language = 'en', previousLanguage, managed = false, aut
             access: async () => {}, rm: async file => calls.push(['remove', file]), writeFile: async (file, value) => { if (file.endsWith('bootstrap.json')) config = JSON.parse(value); else calls.push([file.endsWith('language-request.json') ? 'language-request' : 'restart-request', file, JSON.parse(value)]); } },
         'node:child_process': {
             spawn: (_exe, args) => { calls.push(['spawn', args]); const child = new EventEmitter(); child.unref = () => {}; queueMicrotask(() => child.emit('spawn')); return child; },
-            execFile: (_exe, args, _options, callback) => { calls.push(['shortcut', args]); if (shortcutDeferred && !releaseShortcut) releaseShortcut = () => callback(shortcutError ? Error('Shortcut occupied') : null, ''); else callback(shortcutError ? Error('Shortcut occupied') : null, ''); }
+            execFile: () => { throw Error('Extension must not create a shortcut'); }
         },
         './tools/session.cjs': {
             ...require('../tools/session.cjs'),
@@ -48,7 +48,7 @@ async function fixture({ language = 'en', previousLanguage, managed = false, aut
         './tools/bootstrap.cjs': {
             findInstallation: async () => 'C:\\ti\\ccs\\theia\\ccstudio.exe',
             verifyInstallation: async () => { if (mismatch) throw Error('Unsupported version'); },
-            prepare: async (_storage, value) => { config = value; calls.push(['prepare', value]); }
+            prepare: async (_storage, value) => { if (prepareDeferred && !releasePrepare && calls.some(call => call[0] === 'message')) await new Promise(resolve => { releasePrepare = resolve; }); if (prepareError) throw Error('Storage unavailable'); config = value; calls.push(['prepare', value]); }
         }
     };
     const exports = {};
@@ -56,7 +56,7 @@ async function fixture({ language = 'en', previousLanguage, managed = false, aut
         process: { kill: pid => { assert.equal(pid, 456); if (orphaned) { const error = new Error('Process exited'); error.code = 'ESRCH'; throw error; } }, platform, execPath: 'C:\\ccs\\node.exe', env: { LOCALAPPDATA: 'C:\\local', ...(omitConfigEnv ? {} : {THEIA_CONFIG_DIR: 'C:\\profile\\config'}), THEIA_PARENT_PID: '123', ...((managed || foreign) ? { CCSTUDIO_LOC_MANAGED: '1', CCSTUDIO_LOC_OWNER:foreign?'other.pack':'example.test-pack',CCSTUDIO_LOC_SESSION:'test-token' } : {}) } } });
     await exports.activate(context);
     await new Promise(resolve => setImmediate(resolve));
-    return { state, calls, commands, errors, config: () => config, releaseShortcut: () => releaseShortcut() };
+    return { state, calls, commands, errors, config: () => config, releasePrepare: () => releasePrepare() };
 }
 
 test('accepting setup preserves the workspace and starts the companion before closing CCS', async () => {
@@ -75,6 +75,13 @@ test('configured normal startup reroutes without another setup prompt', async ()
     const f = await fixture({ automatic: true, language:'ko' });
     assert(f.calls.some(c => c[0] === 'spawn'));
     assert(!f.calls.some(c => c[0] === 'message' || c[0] === 'shortcut'));
+});
+
+test('a surviving CCS after companion failure cannot start another session', async () => {
+    const f = await fixture({ managed: true, automatic: true, language: 'ko', survivingCcs: true });
+    assert(f.errors.some(message => message.includes('companion stopped')));
+    assert(!f.calls.some(call => ['prepare', 'spawn', 'execute', 'restart-request'].includes(call[0])));
+    assert.equal(f.commands.has('ccs.relaunch'), false);
 });
 
 test('managed startup avoids loops and reroutes only the relaunch command', async () => {
@@ -199,12 +206,12 @@ test('foreign-owner disable carries its English request across the handoff', asy
 });
 
 test('rapid enable and disable apply in approval order', async () => {
-    const f = await fixture({ managed: true, apply: true, shortcutDeferred: true });
+    const f = await fixture({ managed: true, apply: true, prepareDeferred: true });
     const enabling = f.commands.get('example.test-pack.enable')();
     await new Promise(resolve => setImmediate(resolve));
     const disabling = f.commands.get('example.test-pack.disable')();
     await new Promise(resolve => setImmediate(resolve));
-    f.releaseShortcut();
+    f.releasePrepare();
     await Promise.all([enabling, disabling]);
     assert.equal(f.config().enabled, false);
     const request = f.calls.find(c => c[0] === 'restart-request');
@@ -257,9 +264,9 @@ test('overlapping same-locale providers cannot enable a companion', async () => 
     assert(!f.calls.some(c => ['prepare','spawn','execute'].includes(c[0])));
 });
 
-test('shortcut failure leaves automatic translation disabled', async () => {
-    const f = await fixture({apply:true,shortcutError:true});
-    assert.equal(f.config().enabled,false);
+test('preparation failure cannot start a companion or close CCS', async () => {
+    const f = await fixture({apply:true,prepareError:true});
+    assert.equal(f.config(),undefined);
     assert(!f.calls.some(c => ['spawn','execute'].includes(c[0])));
 });
 
@@ -295,4 +302,12 @@ test('non-CCS hosts cannot register handlers, write setup, or launch companions'
 test('the companion locale request suppresses restart until extension activation acknowledges it', async () => {
     const f=await fixture({managed:true,initializing:true,language:'ko',previousLanguage:'en'});
     assert(!f.calls.some(c=>['restart-request','spawn','execute','shortcut'].includes(c[0])));
+});
+
+test('setup in an empty window does not create a workspace or shortcut', async () => {
+    const f = await fixture({apply:true,emptyWindow:true});
+    assert.equal(f.config().workspace,undefined);
+    assert.equal(f.config().shortcutName,undefined);
+    assert.equal(f.config().configDir,'C:\\profile\\config');
+    assert(f.calls.some(call=>call[0]==='spawn'));
 });

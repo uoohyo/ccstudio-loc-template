@@ -4,7 +4,23 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { spawnSync } = require('node:child_process');
 const { findInstallation, verifyInstallation, prepare } = require('../tools/bootstrap.cjs');
+
+test('bootstrap loads from a Unicode extension directory', async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ccs-loc-bootstrap-'));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const directory = path.join(root, '한글 확장');
+    await fs.mkdir(directory);
+    for (const file of ['bootstrap.cjs', 'session.cjs']) {
+        await fs.copyFile(path.join(__dirname, '../tools', file), path.join(directory, file));
+    }
+    const result = spawnSync(process.execPath, ['-e',
+        `require(${JSON.stringify(path.join(directory, 'bootstrap.cjs'))}); console.log('loaded')`
+    ], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), 'loaded');
+});
 
 test('detects the installation and rejects a changed application archive', async t => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ccs-loc-bootstrap-'));

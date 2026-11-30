@@ -2,9 +2,8 @@ const vscode = require('vscode');
 const ui = require('./translations/extension-ui.json');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { spawn, execFile } = require('node:child_process');
+const { spawn } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
-const { promisify } = require('node:util');
 const { findInstallation, verifyInstallation, prepare } = require('./tools/bootstrap.cjs');
 const sessions = require('./tools/session.cjs');
 
@@ -22,11 +21,10 @@ exports.activate = async context => {
     if (!configDir || !cacheRoot) { output.appendLine('CCStudio configuration directory is unavailable.'); return; }
     const { root, storage, guard, cacheGuard } = sessions.locations(process.env.LOCALAPPDATA || globalStorage, pkg, configDir, cacheRoot);
     const filename = path.join(storage, 'bootstrap.json');
-    const powershell = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
     const parentPid = Number(process.env.THEIA_PARENT_PID);
     const active = await sessions.liveSession(guard);
     const managed = sessions.owns(active, owner, process.env);
-    const inSession = !!active && (!active.backendPid || active.backendPid === parentPid) && active.token === process.env.CCSTUDIO_LOC_SESSION;
+    const inSession = !!active && !active.orphaned && (!active.backendPid || active.backendPid === parentPid) && active.token === process.env.CCSTUDIO_LOC_SESSION;
     let restarting = false;
     let operation = Promise.resolve();
     const mutate = fn => {
@@ -40,7 +38,7 @@ exports.activate = async context => {
         if (duplicates.length) throw new Error(`Multiple packs provide ${locale}: ${[owner, ...duplicates].join(', ')}. Disable the duplicate packs or use separate CCS profiles.`);
     }
     function workspace() {
-        return vscode.workspace.workspaceFile?.fsPath || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || path.join(storage, 'workspace');
+        return vscode.workspace.workspaceFile?.fsPath || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
     }
     async function configuration() {
         checkConflicts();
@@ -50,18 +48,18 @@ exports.activate = async context => {
         const node = path.resolve(path.dirname(ccs), '..', 'tools', 'node', 'node.exe');
         await fs.access(node);
         return { owner, locale, revision: randomUUID(), enabled: true, extensionRoot: context.extensionPath,
-            ccs, node, workspace: workspace(), profile: storage, configDir, cacheRoot, guard,
-            shortcutName: `CCStudio IDE (${locale} - ${owner} - ${sessions.key(configDir).slice(0, 8)}).lnk` };
+            ccs, node, workspace: workspace(), profile: storage, configDir, cacheRoot, guard };
     }
     async function preflight() {
         const legacy = await sessions.legacySession(root, configDir);
         if (legacy) throw new Error('An older language companion is running. Close CCS normally, start CCS again, then apply this language pack.');
         const current = await sessions.liveSession(guard) || await sessions.liveSession(cacheGuard);
+        if (current?.orphaned) throw new Error('The companion stopped while CCS is still running. Close CCS normally, then start it again before applying this language pack.');
         if (current && (!inSession || current.token !== active.token)) throw new Error(`Another CCS session is using this profile (${current.owner}). Close it before applying this language pack.`);
     }
     async function restart() {
         if (restarting) return;
-        if (!Number.isInteger(parentPid) || parentPid < 1) throw new Error('CCStudio parent process could not be identified; close CCS and use the localized shortcut.');
+        if (!Number.isInteger(parentPid) || parentPid < 1) throw new Error('CCStudio parent process could not be identified; close CCS normally and start it again.');
         await preflight();
         restarting = true;
         try {
@@ -83,19 +81,11 @@ exports.activate = async context => {
             await vscode.commands.executeCommand('ccs.exit');
         } finally { restarting = false; }
     }
-    async function shortcut(remove = false) {
-        await promisify(execFile)(powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-            path.join(context.extensionPath, 'tools', 'shortcut.ps1'), '-Storage', storage, ...(remove ? ['-Remove'] : [])], { windowsHide: true });
-    }
     async function applyAndRestart() {
         await preflight();
         const config = await configuration();
-        const previous = await sessions.readJson(filename);
-        await prepare(storage, { ...config, enabled: false });
-        try { await shortcut(); }
-        catch (error) { await sessions.writeJson(filename, previous || { ...config, enabled: false }); throw error; }
+        await prepare(storage, config);
         await fs.rm(path.join(storage, 'language-request.json'), { force: true });
-        await sessions.writeJson(filename, config);
         await restart();
     }
     async function enable() {
@@ -120,7 +110,6 @@ exports.activate = async context => {
                 if (switchToEnglish && !managed) config.pendingLocale = 'en';
                 await sessions.writeJson(filename, config);
                 if (inSession) await fs.rm(path.join(active.profile, 'restart-request.json'), { force: true });
-                try { await shortcut(true); } catch (error) { output.appendLine(error.message); }
                 if (switchToEnglish) {
                     if (managed) await sessions.writeJson(path.join(storage, 'language-request.json'), {
                         locale: 'en', token: active.token, ccsPid: active.ccsPid, requestedAt: Date.now()
