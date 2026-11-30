@@ -109,7 +109,7 @@ test('acquire rejects live locks, replaces stale locks, and release checks the t
     await assert.rejects(session.acquire(guard, { ...live, owner: 'example.pack' }), /already controlled by other\.pack/);
     assert.deepEqual(await session.readJson(guard), live);
 
-    await session.writeJson(guard, { owner: 'stale.pack', token: 'stale-token', launcherPid: 2147483647, ccsPid: 12 });
+    await session.writeJson(guard, { owner: 'stale.pack', token: 'stale-token', launcherPid: 2147483647, ccsPid: 2147483647 });
     const replacement = { owner: 'example.pack', token: 'new-token', launcherPid: process.pid, ccsPid: 13 };
     await session.acquire(guard, replacement);
     assert.deepEqual(await session.liveSession(guard), replacement);
