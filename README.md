@@ -20,7 +20,7 @@ This repository has two translation layers:
 - A standard VSIX language pack for VS Code-derived and Theia UI strings.
 - An optional Windows companion for TI command/menu labels that have no language-pack keys. It uses a private Electron inspection pipe and does not modify the installed CCS application archive.
 
-On a supported Windows CCS installation, first activation prepares the companion silently and waits for the IDE restart. No extension-owned restart notification appears. Disabled or previously deferred setups remain unchanged until the enable command is run.
+On a supported Windows CCS installation, first activation offers an Apply and Restart notification. Accepting it prepares the companion and reopens the same workspace. A normal IDE restart does not replace this initial setup. Disabled or previously deferred setups remain unchanged until the enable command is run.
 
 The companion uses internal CCS objects and is restricted to the installation hash in `sources.lock.json`. It does not translate source files, build output, register values, or every TI dialog.
 

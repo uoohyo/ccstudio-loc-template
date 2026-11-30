@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Prepare translation silently on first installation and use the IDE restart action without a duplicate notification.
+- Restore the Apply and Restart notification for explicit companion setup.
 
 - Reconnect automatic translation when a native CCS relaunch inherits a stale companion marker.
 

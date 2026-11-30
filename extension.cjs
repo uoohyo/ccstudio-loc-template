@@ -61,14 +61,11 @@ exports.activate = async context => {
         try { await vscode.commands.executeCommand('ccs.exit'); }
         finally { restarting = false; }
     }
-    async function prepareAutomatic() {
+    async function enable() {
         const config = await configuration();
         await prepare(storage, config);
         await promisify(execFile)(powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
             path.join(context.extensionPath, 'tools', 'shortcut.ps1'), '-Storage', storage], { windowsHide: true });
-    }
-    async function enable() {
-        await prepareAutomatic();
         await restart();
     }
     async function disable() {
@@ -116,9 +113,8 @@ exports.activate = async context => {
         await guarded(async () => { await prepare(storage, await configuration()); await restart(); })();
     } else if (!setup && !context.globalState.get('setupOffered')) {
         await context.globalState.update('setupOffered', true);
-        await guarded(async () => {
-            await prepareAutomatic();
-            context.subscriptions.push(vscode.commands.registerCommand('ccs.relaunch', guarded(restart)));
-        })();
+        vscode.window.showInformationMessage(ui.setup, ui.apply, ui.later).then(choice => {
+            if (choice === ui.apply) return guarded(enable)();
+        });
     }
 };

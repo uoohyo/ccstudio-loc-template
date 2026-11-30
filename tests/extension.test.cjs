@@ -7,7 +7,7 @@ const { EventEmitter } = require('node:events');
 const source = fs.readFileSync(path.join(__dirname, '../extension.cjs'), 'utf8');
 const ui = require('../translations/extension-ui.json');
 
-async function fixture({ managed = false, automatic = false, disabled = false, deferred = false, mismatch = false, omitConfigEnv = false, orphaned = false } = {}) {
+async function fixture({ managed = false, automatic = false, disabled = false, deferred = false, apply = false, pendingPrompt = false, mismatch = false, omitConfigEnv = false, orphaned = false } = {}) {
     const state = new Map(deferred ? [['setupOffered', true]] : []);
     const calls = [], commands = new Map(), errors = [];
     let config = managed || automatic || disabled ? { enabled: managed || automatic, node: 'C:\\ccs\\node.exe', configDir: 'C:\\profile\\config' } : undefined;
@@ -18,7 +18,7 @@ async function fixture({ managed = false, automatic = false, disabled = false, d
         workspace: { workspaceFile: { fsPath: 'C:\\projects\\my project.code-workspace' } },
         window: {
             createOutputChannel: () => ({ appendLine: () => {}, dispose: () => {} }),
-            showInformationMessage: async message => { calls.push(['message', message]); },
+            showInformationMessage: async (message, ...actions) => { calls.push(['message', message]); if (pendingPrompt) return new Promise(() => {}); return apply ? actions[0] : undefined; },
             showErrorMessage: message => errors.push(message)
         },
         commands: {
@@ -48,13 +48,13 @@ async function fixture({ managed = false, automatic = false, disabled = false, d
     return { state, calls, commands, errors, config: () => config };
 }
 
-test('first activation prepares silently and waits for the IDE relaunch command', async () => {
-    const f = await fixture();
+test('accepting setup preserves the workspace and starts the companion before closing CCS', async () => {
+    const f = await fixture({ apply: true });
     assert.equal(f.config().enabled, true);
     assert.equal(f.config().workspace, 'C:\\projects\\my project.code-workspace');
     assert.equal(f.config().configDir, 'C:\\profile\\config');
-    assert(!f.calls.some(c => ['message', 'spawn', 'execute'].includes(c[0])));
-    await f.commands.get('ccs.relaunch')();
+    assert(f.calls.some(c => c[0] === 'message'));
+    assert(!f.commands.has('ccs.relaunch'));
     const spawn = f.calls.findIndex(c => c[0] === 'spawn');
     assert.equal(f.calls[spawn][1].at(-1), '123');
     assert(spawn < f.calls.findIndex(c => c[0] === 'execute' && c[1] === 'ccs.exit'));
@@ -86,7 +86,7 @@ test('disable persists the setting without exiting the running IDE', async () =>
 });
 
 test('an unsupported installation cannot close CCS or create startup files', async () => {
-    const f = await fixture({ mismatch: true });
+    const f = await fixture({ apply: true, mismatch: true });
     assert.equal(f.errors.length, 1);
     assert(!f.calls.some(c => ['prepare', 'spawn', 'execute', 'shortcut'].includes(c[0])));
 });
@@ -102,7 +102,7 @@ test('disabled and previously deferred setups stay unchanged until manually enab
 });
 
 test('uses Theia global storage to recover the active configuration directory', async () => {
-    const f = await fixture({ omitConfigEnv: true });
+    const f = await fixture({ apply: true, omitConfigEnv: true });
     assert.equal(f.config().configDir, 'C:\\profile\\config');
 });
 
@@ -112,4 +112,19 @@ test('an inherited managed marker without a live companion reconnects automatica
     assert(f.calls.some(c => c[0] === 'execute' && c[1] === 'ccs.exit'));
     assert(!f.commands.has('ccs.relaunch'));
     assert(!f.calls.some(c => c[0] === 'message'));
+});
+
+
+test('first setup waits for consent without preparing files or restarting CCS', async () => {
+    const f = await fixture();
+    assert(f.calls.some(c => c[0] === 'message'));
+    assert(!f.calls.some(c => ['prepare', 'shortcut', 'spawn', 'execute'].includes(c[0])));
+    assert.equal(f.config(), undefined);
+    assert.equal(f.state.get('setupOffered'), true);
+});
+
+test('an unanswered setup notification does not block activation', async () => {
+    const f = await fixture({ pendingPrompt: true });
+    assert(f.commands.has('ccstudioLoc.enable'));
+    assert(!f.calls.some(c => ['prepare', 'spawn', 'execute'].includes(c[0])));
 });
