@@ -2,10 +2,14 @@
 import argparse
 from collections import Counter
 import hashlib
+from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import struct
+import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +91,35 @@ def manifest_candidates(path):
     yield from walk(package.get('contributes', {}), ['contributes'])
 
 
+def html_candidates(source):
+    class Texts(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.hidden = []
+            self.rows = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in {'script', 'style', 'pre', 'code'}:
+                self.hidden.append(tag)
+            if not self.hidden:
+                for name, value in attrs:
+                    if name in {'title', 'placeholder', 'aria-label', 'label', 'caption', 'heading', 'tooltip'} and value and re.search('[A-Za-z]', value):
+                        self.rows.append({'line': self.getpos()[0], 'kind': 'extension-html-attribute',
+                                          'attribute': name, 'text': value, 'dynamic': '${' in value})
+
+        def handle_endtag(self, tag):
+            if tag in self.hidden:
+                self.hidden = self.hidden[:self.hidden.index(tag)]
+
+        def handle_data(self, data):
+            if not self.hidden and re.search('[A-Za-z]', data):
+                self.rows.append({'line': self.getpos()[0], 'kind': 'extension-html-text',
+                                  'text': data.strip(), 'dynamic': '${' in data})
+    parser = Texts()
+    parser.feed(source)
+    return parser.rows
+
+
 def asar_sources(archive):
     with archive.open('rb') as stream:
         header = stream.read(16)
@@ -117,22 +150,55 @@ def catalog_strings(root):
         elif isinstance(value, list):
             for child in value: yield from strings(child)
         elif isinstance(value, str): yield value
-    for file in (root / 'catalogs/en').glob('*.json'):
+    for file in (root / 'catalogs/en').rglob('*.json'):
         known.update(strings(json.loads(file.read_text(encoding='utf-8'))))
     return known
 
 
-def audit(ccs, output, root=ROOT):
+def source_area(name):
+    if name.endswith('.xml'):
+        return 'device-and-tool-metadata'
+    if name.startswith('node_modules/@ccs/'):
+        return 'ccs-frontend'
+    if name.startswith('node_modules/@guicomposer/'):
+        return 'gui-composer'
+    if name.endswith(('/package.json', '/package.nls.json')):
+        return 'extension-manifest'
+    if '/c2000-idea/extension/register_data/' in name:
+        return 'register-data'
+    if name.endswith('.html'):
+        return 'extension-html'
+    if '/server/' in name:
+        return 'language-server'
+    return 'extension-runtime'
+
+
+def preference_label(identifier):
+    leaf = identifier.rsplit('.', 1)[-1]
+    if leaf == 'SysConfig':
+        return leaf
+    return re.sub(r'(?<=[a-z0-9_])(?=[A-Z])', ' ', leaf[0].upper() + leaf[1:])
+
+
+def audit(ccs, output, root=ROOT, ast=False, extension_runtime=False):
     lock = json.loads((root / 'sources.lock.json').read_text())
     known = catalog_strings(root)
     review = json.loads((root / 'catalogs/source-review.json').read_text())
     records, files = [], []
     def record(location, entry):
         text = entry['text']
-        status = 'catalogued' if text in known else review.get(text, 'review-required')
-        if entry.get('dynamic'): status = 'dynamic-review-required'
+        reviewed = review.get(text, 'review-required')
+        if isinstance(reviewed, dict):
+            if reviewed.get('template') not in known:
+                raise ValueError(f'Reviewed template is missing: {text}')
+            status = 'catalogued-template'
+        else:
+            status = 'catalogued' if text in known else reviewed
+            if status == 'review-required' and text.strip() in known:
+                status = 'catalogued-trimmed'
+            if entry.get('dynamic'): status = 'dynamic-review-required'
         if entry.get('valueBound'): status = 'value-bound-review-required'
-        records.append({'file': location, **entry, 'status': status})
+        records.append({'file': location, 'area': source_area(location), **entry, 'status': status})
     baseline = {source['path']: source['sha256'] for source in lock.get('metadataSources', [])}
     for path in metadata_files(ccs, lock.get('metadataSources', [])):
         name = path.relative_to(ccs).as_posix()
@@ -150,17 +216,61 @@ def audit(ccs, output, root=ROOT):
     digest = hashlib.sha256()
     with archive.open('rb') as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b''): digest.update(block)
-    for name, source in asar_sources(archive):
+    archive_sources = list(asar_sources(archive))
+    for name, source in archive_sources:
         files.append({'file': name, 'sha256': hashlib.sha256(source.encode()).hexdigest()})
         for entry in js_candidates(source): record(name, entry)
+    runtime_sources = []
+    if extension_runtime:
+        if not ast:
+            raise ValueError('--extension-runtime requires --ast')
+        for extension in sorted((ccs / 'theia/resources/app/plugins').glob('*/extension')):
+            for directory, subdirectories, filenames in os.walk(extension):
+                subdirectories[:] = sorted(name for name in subdirectories if name != 'node_modules')
+                for filename in sorted(filenames):
+                    source_path = Path(directory) / filename
+                    if source_path.suffix not in {'.js', '.mjs', '.html'}:
+                        continue
+                    name = source_path.relative_to(ccs).as_posix()
+                    content = source_path.read_text(encoding='utf-8-sig')
+                    files.append({'file': name, 'sha256': hashlib.sha256(source_path.read_bytes()).hexdigest(),
+                                  'kind': 'extension-runtime' if source_path.suffix != '.html' else 'extension-html'})
+                    if source_path.suffix == '.html':
+                        for entry in html_candidates(content): record(name, entry)
+                    else:
+                        runtime_sources.append((name, content))
+    syntax = None
+    if ast:
+        parser = ccs / 'theia/resources/app/plugins/vscode.html-language-features/extension/server/node_modules/typescript/lib/typescript.js'
+        if not parser.is_file():
+            raise ValueError('The installed CCS TypeScript parser is unavailable')
+        with tempfile.TemporaryDirectory(prefix='ccs-source-audit-') as directory:
+            source_file, parsed_file = Path(directory) / 'sources.json', Path(directory) / 'parsed.json'
+            source_file.write_text(json.dumps([{'file': name, 'source': source} for name, source in archive_sources + runtime_sources]), encoding='utf-8')
+            subprocess.run(['node', str(root / 'tools/audit_ui_ast.cjs'), str(parser.resolve()), str(source_file), str(parsed_file)], check=True)
+            syntax = json.loads(parsed_file.read_text(encoding='utf-8'))
+        seen = {(row['file'], row.get('line'), row['text']) for row in records}
+        for entry in syntax.pop('candidates'):
+            location = entry.pop('file')
+            if (location, entry.get('line'), entry['text']) not in seen:
+                record(location, entry)
+                seen.add((location, entry.get('line'), entry['text']))
+        for entry in syntax['preferenceIds']:
+            record(entry['file'], {'line': entry['line'], 'kind': 'derived-preference-label',
+                                   'settingId': entry['id'], 'text': preference_label(entry['id']),
+                                   'inferred': True})
     result = {'ccstudio': lock['ccstudio'],
               'archive': {'sha256': digest.hexdigest(), 'baselineMatches': digest.hexdigest() == lock['appAsarSha256']},
-              'limits': ['Lexical JavaScript scan; computed strings and indirect assignments require source review.',
+              'limits': ['Lexical scan plus optional bounded syntax analysis; imported constants, data flow and backend responses require source review.',
                          'Catalogued strings still require selector, lifecycle and displayed-value verification.',
                          'Metadata discovery covers toolDefinitions resources/templates and DebugServer/propertyDB; other device data needs separate review.',
-                         'Bundled extension manifests and English NLS are inspected; their runtime bundles and external webviews need separate review.',
+                         'Extension runtime analysis is opt-in and excludes node_modules, source maps and remotely loaded webview content.',
+                         'Source area describes file location, not proof of visible UI; register data can also be inserted into user source code.',
+                         'HTML script, style, pre and code bodies are excluded; embedded script and dynamically generated HTML require separate review.',
                          'Value-bound choices require preserving stored values; catalog presence does not make them safe to replace.'],
-              'files': files, 'counts': dict(Counter(row['status'] for row in records)),
+              'syntax': syntax, 'files': files, 'counts': dict(Counter(row['status'] for row in records)),
+              'areaCounts': {area: dict(Counter(row['status'] for row in records if row['area'] == area))
+                             for area in sorted({row['area'] for row in records})},
               'uniqueTextCounts': dict(Counter(status for status, text in {(row['status'], row['text']) for row in records})),
               'candidates': records}
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -172,5 +282,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ccs', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--ast', action='store_true', help='Also inspect syntax trees, joined literals, conditional titles and JSX using the installed CCS parser')
+    parser.add_argument('--extension-runtime', action='store_true', help='Inventory bundled extension HTML and inspect runtime JavaScript outside node_modules')
     args = parser.parse_args()
-    audit(args.ccs, args.output)
+    audit(args.ccs, args.output, ast=args.ast, extension_runtime=args.extension_runtime)

@@ -188,6 +188,15 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(overlay['commands']['ccs.update']['variants'], {
                 'Checking for available updates...':'Checking for available updates...'
             })
+            contributions=package['contributes']['localizations'][0]['translations']
+            git=next(entry for entry in contributions if entry['id']=='vscode.git')
+            self.assertEqual(catalog.read(output/git['path']),
+                             catalog.read(catalog.ROOT/'catalogs/en/extensions/vscode.git.json'))
+            catalog.validate(output)
+            contributions.remove(git)
+            catalog.write(output/'package.json',package)
+            with self.assertRaisesRegex(ValueError,'Every source catalog'):
+                catalog.validate(output)
 
     def test_legacy_command_ids_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

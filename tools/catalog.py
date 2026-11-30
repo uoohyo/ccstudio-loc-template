@@ -130,6 +130,7 @@ def validate(root):
         raise ValueError('Command IDs must use the publisher.name namespace')
     sources = {'vscode': read(root / 'catalogs/en/vscode.json'),
                'theia': theia_pack(read(root / 'catalogs/en/theia.json'))}
+    sources.update({file.stem: read(file) for file in sorted((root / 'catalogs/en/extensions').glob('*.json'))})
     counts = {}
     locales = package['contributes']['localizations']
     if len(locales) != 1:
@@ -149,7 +150,7 @@ def validate(root):
         counts[entry['id']] = validate_translation(sources[entry['id']]['contents'], target['contents'], entry['id'])
         translations[entry['id']] = target['contents']
     if ids != set(sources):
-        raise ValueError('Both vscode and theia translation files are required')
+        raise ValueError('Every source catalog requires one translation contribution')
     overlay = read(root / 'translations/ccs-overlay.json')
     for kind, file in [('commands', 'ccs-commands.json'), ('menus', 'ccs-menus.json'), ('submenus', 'ccs-submenus.json'), ('widgets', 'ccs-widgets.json'), ('tooltips', 'ccs-tooltips.json'), ('progress', 'ccs-progress.json')]:
         original = read(root / 'catalogs/en' / file)
@@ -185,7 +186,7 @@ def validate(root):
                 raise ValueError(f'UI templates require one placeholder and a literal: {key}')
         source_attributes = original_ui[key].get('attributes', {})
         target_attributes = scope.get('attributes', {})
-        if set(source_attributes) - {'title', 'placeholder', 'aria-label', 'label'}:
+        if set(source_attributes) - {'title', 'placeholder', 'aria-label', 'label', 'caption', 'heading', 'tooltip'}:
             raise ValueError(f'Unsafe UI attributes: {key}')
         attribute_count += validate_translation(source_attributes, target_attributes, f'{key}: attributes', complete=True)[0]
     counts['static-ui'] = ui_count
@@ -262,6 +263,10 @@ def initialize(args):
                                              [args.language, args.name, args.localized_name]))
     locale = package['contributes']['localizations'][0]
     locale.update(languageId=args.language, languageName=args.name, localizedLanguageName=args.localized_name)
+    for file in sorted((ROOT / 'catalogs/en/extensions').glob('*.json')):
+        relative = f'translations/extensions/{file.stem}.i18n.json'
+        locale['translations'].append({'id': file.stem, 'path': './' + relative})
+        write(output / relative, read(file))
     write(output / 'package.json', package)
     (output / 'CHANGELOG.md').write_text(
         '# Changelog\n\n## Unreleased\n\n- Initialize the language pack with English source values.\n',

@@ -6,16 +6,35 @@
   "vscodeLocCommit": "ffdb110f9daede6459e460ad3c3cd03b5b661dab",
   "appAsarSha256": "2b610ae58836b8cc04db73a163afa41ef84823d6b1c2a6317dd831a57270825e",
   "sources": {
-    "catalogs/en/ccs-commands.json": "206be780c8cd4f286ac472b7329f6cd3682e1b3ccd545a6d500461e8f2022478",
+    "catalogs/en/ccs-commands.json": "540fe7d54eafe11fbbff660d571fff4ffa00ea91cc1b3fc51b011c73c8390c10",
     "catalogs/en/ccs-menus.json": "2d73ec64b2bf3e0186c210da14a7ab1a929dd95bab745d2b3c7baa0ddf88d06e",
     "catalogs/en/theia.json": "702d5b49792e931139dab849df6addb14683bae388b034a059438ad830174d8e",
     "catalogs/en/vscode.json": "2baf43cb3ad58efe48ad9a3e3ec4d205a23d347c14deec5479b962b88615fa21",
     "catalogs/en/ccs-submenus.json": "04cc1085a45f78fc0e2d975e2f332ad2b7960c967c388400670ca3ace369e79b",
     "catalogs/en/extension-ui.json": "ec720450fec56f9fc01f8879b9a795afca936635f194b588f83a2eb6d057a50f",
-    "catalogs/en/ccs-ui.json": "3a05cde4188f3ee73a89c699508607acf167e774704f88a1459cc73d94efaeb4",
-    "catalogs/en/ccs-widgets.json": "cf297a6666637cacb6a1247ab9c3b4b3da5b9b6c997d28e537cf161bac59c358",
+    "catalogs/en/ccs-ui.json": "b28c7621390f186d12ac9a9ea703f0371625a66d990af5136db36886cc01a34f",
+    "catalogs/en/ccs-widgets.json": "d5ea8688a2edcc967da788e6d69ef2c223e4257b0eb106e5627f3d4a53a944ff",
     "catalogs/en/ccs-tooltips.json": "44be30159e325cf9f136c2fb5e0b5c4496282faf40795568dd4b44f170310d98",
-    "catalogs/en/ccs-progress.json": "33381d832fee12b9374ac1d8df6792c1c371b97c4ec0c578f5c9651fa6ec02e8"
+    "catalogs/en/ccs-progress.json": "33381d832fee12b9374ac1d8df6792c1c371b97c4ec0c578f5c9651fa6ec02e8",
+    "catalogs/en/extensions/vscode.configuration-editing.json": "d9723a1c9c9c1cabab9c6c7dbb96c19e4f4e91168d0f5291641f9daf3a44e7ba",
+    "catalogs/en/extensions/vscode.cpp.json": "53be49803f500f1448ce98fcd0728222d6b5eb948a49f81f622ec89c28bce91d",
+    "catalogs/en/extensions/vscode.diff.json": "19b4ae52443ed9263f003f71cbf9dd4c0587a831ccf2f244fae1e0558fd5e217",
+    "catalogs/en/extensions/vscode.git-base.json": "2dcc1135172fbf45db6a2b7165dd7b28959520cfa93a896642b80f0783250499",
+    "catalogs/en/extensions/vscode.git.json": "28d4b2309033ba0dfc454b276dbff40301df68c3cd74802de748f9488ca2755e",
+    "catalogs/en/extensions/vscode.html-language-features.json": "7f98a6145fccb700998aa523e9b678d0735afd2f3a82b7493730f289e258bd2e",
+    "catalogs/en/extensions/vscode.html.json": "3b6646c4abc2220d2d1f3c87d0a4487aae7e0c41c0d8b97f86c37f4332b98ee2",
+    "catalogs/en/extensions/vscode.javascript.json": "f9f0bee6134a09ea98b3674646352dd8b74f3a2ba2d76d0c702e56fa9349291d",
+    "catalogs/en/extensions/vscode.json-language-features.json": "def55c927be1522349fb681bc37071b12f9b17fc3bf40dc11f76c952f993a955",
+    "catalogs/en/extensions/vscode.json.json": "fa7c7e4e6b2977af3c45f92e332f909eb4852c9a0925c41967b8400a03a5f07b",
+    "catalogs/en/extensions/vscode.log.json": "301b2478bdd140f717ca9d7d91fce26f8da9a2641ff037d9f35f78774f5966b8",
+    "catalogs/en/extensions/vscode.make.json": "0c22bba84330646c36fe288cda01098285d0bc537f608a12610e38a531ba197a",
+    "catalogs/en/extensions/vscode.markdown-language-features.json": "e99b5abbda2ff6adcad53362d8da66a7565ff18adf9595bff9630e3ca33cf734",
+    "catalogs/en/extensions/vscode.markdown-math.json": "7130d66ef334c00ef73e7cd9d3cf05eb7f7334a308021fa11a0fd13468e8b9c1",
+    "catalogs/en/extensions/vscode.markdown.json": "1f19d52fb165c64e081f04b931767fc105c9faaf4060b98b9142b88baf75d05a",
+    "catalogs/en/extensions/vscode.merge-conflict.json": "ea8914738dbeb0c21d272d812733b6e552526f9b2c6b0f3a8aa38631ee7f4874",
+    "catalogs/en/extensions/vscode.python.json": "bc0836ddc9c6be2325ee5479abc4301e9ca02d33cd041a52f5037f852218dec8",
+    "catalogs/en/extensions/vscode.search-result.json": "659847af70511b99ec9fd3be69265ed7de947f0568fa07ed49610d2b1166bd9a",
+    "catalogs/en/extensions/vscode.xml.json": "b7a01279e763baa89ba80cb04d355c4689c5a148fd896aeaf2f208bd78b89e94"
   },
   "metadataSources": [
     {
@@ -1878,5 +1897,124 @@
       "path": "eclipse/plugins/com.ti.ccs.tooldefs.tms470_20.2.0.202611090034/resources/toolDefinitions/native/TMS470_5.2.9.xml",
       "sha256": "51810452bd162ad96a972b169a22255c0a84de4023d31586d39ca6a47cd19b2e"
     }
-  ]
+  ],
+  "extensionTranslationSources": {
+    "vscodeLocCommit": "27ca299058e5ff97360d3f2a7167a1821403cc7c",
+    "files": [
+      {
+        "id": "vscode.configuration-editing",
+        "path": "theia/resources/app/plugins/vscode.configuration-editing/extension/package.nls.json",
+        "sha256": "b41d5173cee75e52f157e8f88ff1cad6abfa3319dcb77ca47ab2559e7bb000fb",
+        "translationSha256": "ef11a6fd1fe08ee72b0e6fe10217051a721fa2bacc89a0f9b4be86f94216c08a"
+      },
+      {
+        "id": "vscode.cpp",
+        "path": "theia/resources/app/plugins/vscode.cpp/extension/package.nls.json",
+        "sha256": "7dd2bf7e03b472300f6dacb630320087c1bf049967e8c35a6e5f81d3951ce063",
+        "translationSha256": "ff56ed00ff11cfa1e1e9fc9247fcc1acc5b6da270af527b44ec3a26a931177ae"
+      },
+      {
+        "id": "vscode.diff",
+        "path": "theia/resources/app/plugins/vscode.diff/extension/package.nls.json",
+        "sha256": "fefa7fdba3c4c23ac61845337a6e9a9645e574d01d5f2bcdc069d3431c3ee757",
+        "translationSha256": "86e0c12cd5f9ca400ff576d78bf9c3d4f7c426219c2de2384bed2978a3c1ab3d"
+      },
+      {
+        "id": "vscode.git",
+        "path": "theia/resources/app/plugins/vscode.git/extension/package.nls.json",
+        "sha256": "ecbf03cdea44430490b0dc2921dac66868b4e4fb41eb2f43fa4a4c36d6893bc4",
+        "translationSha256": "0fc0f76bd9408a7f46401f4f84faf39ec6d35806d93f6b782137b7f973ae5986"
+      },
+      {
+        "id": "vscode.git-base",
+        "path": "theia/resources/app/plugins/vscode.git-base/extension/package.nls.json",
+        "sha256": "4c4c191eab523be69b51924a4861ee4ddb250a628b79c51acbebd65471627f7c",
+        "translationSha256": "509d34f436a928e0ba7d6e0b834466ca3b7a8144d0c120f8c7f5e3c19cfe8232"
+      },
+      {
+        "id": "vscode.html",
+        "path": "theia/resources/app/plugins/vscode.html/extension/package.nls.json",
+        "sha256": "1a79bbae059ffeecdf42cb319db235c49fbca6cdeb7e195792b4a782c4460ff4",
+        "translationSha256": "2655cf15ca270bd0319fa56ff668fe6149c4f3622f86cb75c43f03db6fdcda8c"
+      },
+      {
+        "id": "vscode.html-language-features",
+        "path": "theia/resources/app/plugins/vscode.html-language-features/extension/package.nls.json",
+        "sha256": "d5e65400814a27a55a503c0b33f71c9352b96a5d5f37ed54bc00f787feaed2ec",
+        "translationSha256": "65078be5bf7e17e0c87d2219a45093391081262ad50ba423535198c71fc07b53"
+      },
+      {
+        "id": "vscode.javascript",
+        "path": "theia/resources/app/plugins/vscode.javascript/extension/package.nls.json",
+        "sha256": "a4efc274a873e67090fe03348bcf6874450f8e6f3189e2133275ce3eac628ef0",
+        "translationSha256": "fb0230be5670b1c343d6446b68fd73185d7cf011c268fcd06f696b16a33d9554"
+      },
+      {
+        "id": "vscode.json",
+        "path": "theia/resources/app/plugins/vscode.json/extension/package.nls.json",
+        "sha256": "53c7eb046865106aa09cf501aa2c734fcebc3ae3f31567152c923dfd82a0e108",
+        "translationSha256": "fc8e2e2b195b1246de70aaff29eb0d17deac5aa58519a7d2eaa2526c4a5c8660"
+      },
+      {
+        "id": "vscode.json-language-features",
+        "path": "theia/resources/app/plugins/vscode.json-language-features/extension/package.nls.json",
+        "sha256": "945c23aa738c48644ecd95b91eb261fc955d7cc1461994282029ec088625740c",
+        "translationSha256": "99227e252d50f560923ae3b55a592f386f8b50132a336aeeac56971dc98e1111"
+      },
+      {
+        "id": "vscode.log",
+        "path": "theia/resources/app/plugins/vscode.log/extension/package.nls.json",
+        "sha256": "6a72b3bd7cebabc95dc4d88fc060a122ea4a2afe1683adc2fda1eaab66641fe8",
+        "translationSha256": "02166ef308f0179190f41edf648c8addf473e607f27e3f0b5a0b9db598871164"
+      },
+      {
+        "id": "vscode.make",
+        "path": "theia/resources/app/plugins/vscode.make/extension/package.nls.json",
+        "sha256": "6583d7e7c72667157653b670e6d3de6c05b63bb4bf789cb946b76d6c0793a642",
+        "translationSha256": "dc0182e4929019c27177d990ce6c459ef80535a6ab664f060b23fc6ca22b45ee"
+      },
+      {
+        "id": "vscode.markdown",
+        "path": "theia/resources/app/plugins/vscode.markdown/extension/package.nls.json",
+        "sha256": "0acb8cd25798d3e1cf921691ee0a96b75349c4407dd118ccf40e6c7d08545f45",
+        "translationSha256": "3441beabdefce4309415c00b7cbc9bb9a5e0f2ee367548b95b9f5a60d6db91e1"
+      },
+      {
+        "id": "vscode.markdown-language-features",
+        "path": "theia/resources/app/plugins/vscode.markdown-language-features/extension/package.nls.json",
+        "sha256": "6d4e72da84d2d8e4fb64737c70fae176b72228e41c75e98440da03a728826201",
+        "translationSha256": "c646ff3e58b8665ca158db0dba9553e7e4319e9c9cd71d091c2bec98cdb2ec35"
+      },
+      {
+        "id": "vscode.markdown-math",
+        "path": "theia/resources/app/plugins/vscode.markdown-math/extension/package.nls.json",
+        "sha256": "86fe67d038221e096768397ae33d2d72e5858236f0f23bf2fed0573e5aaa417d",
+        "translationSha256": "8af993683d5de1376d7304a8931de8be12705a5536399c1347a11518b71171c9"
+      },
+      {
+        "id": "vscode.merge-conflict",
+        "path": "theia/resources/app/plugins/vscode.merge-conflict/extension/package.nls.json",
+        "sha256": "6dc6601d4878d077bc7fe6f69915609208c62daee246801d7500750fd34bca14",
+        "translationSha256": "a2e2e44993403bca52b4e66dfb1f9222f37102053cefcdf9ba68bdd5390c9efa"
+      },
+      {
+        "id": "vscode.python",
+        "path": "theia/resources/app/plugins/vscode.python/extension/package.nls.json",
+        "sha256": "adebd62ad764bb2bd0d28853dffbfaf4b04ed6190f16d3d1dec273476d214ef6",
+        "translationSha256": "dfe629a86b3e532e0d2a90107dc6d6b09b0e15e0d222b6136b3681feb8c6a57a"
+      },
+      {
+        "id": "vscode.search-result",
+        "path": "theia/resources/app/plugins/vscode.search-result/extension/package.nls.json",
+        "sha256": "e1649f32305906924b78cd2dca66eca07c15440fc93c46435aa79a7c3296f01d",
+        "translationSha256": "39dc7258fb5ff254cf57dbb7df387ea2a81f6228bf29bfefb1fa97fd0cac29e3"
+      },
+      {
+        "id": "vscode.xml",
+        "path": "theia/resources/app/plugins/vscode.xml/extension/package.nls.json",
+        "sha256": "e9468026dbe4861f163f518aa9c8ea88989d28363504df50716bb85c0ce59da5",
+        "translationSha256": "e9d78b31bf88eaa25fe3e2fde2c34860160998909e66e74b591542a9c6549193"
+      }
+    ]
+  }
 }

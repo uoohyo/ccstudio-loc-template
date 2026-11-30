@@ -13,3 +13,4 @@ tools/catalog.py
 docs/**
 .gitignore
 tools/audit_sources.py
+tools/audit_ui_ast.cjs

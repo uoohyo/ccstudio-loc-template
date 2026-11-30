@@ -1168,7 +1168,8 @@
       "Frequency Display Unit": "Frequency Display Unit",
       "Magnitude Display Scale": "Magnitude Display Scale",
       "Color Bar Title": "Color Bar Title",
-      "Overlap (%)": "Overlap (%)"
+      "Overlap (%)": "Overlap (%)",
+      "Capacity": "Capacity"
     }
   },
   "graph-settings-attributes": {
@@ -1544,6 +1545,9 @@
       "C2000 Linker flags": "C2000 Linker flags",
       "C2000 Hex Utility flags": "C2000 Hex Utility flags",
       "Enable 'C2000 Hex Utility'": "Enable 'C2000 Hex Utility'"
+    },
+    "templates": {
+      "Enable '{0}'": "Enable '{0}'"
     }
   },
   "properties-title": {
@@ -3589,7 +3593,246 @@
       "- Select this option only if the firmware file has the following extension: .hex, .x0, .SREC.": "- Select this option only if the firmware file has the following extension: .hex, .x0, .SREC.",
       "- If checked, the program flash checksum will be written and shown in text box.": "- If checked, the program flash checksum will be written and shown in text box.",
       "- Enter the size of your boot flash here.*": "- Enter the size of your boot flash here.*",
-      "- If checked, the 2kB checksum value will written and shown in the text box.": "- If checked, the 2kB checksum value will written and shown in the text box."
+      "- If checked, the 2kB checksum value will written and shown in the text box.": "- If checked, the 2kB checksum value will written and shown in the text box.",
+      "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.": "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.",
+      "Eg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "Eg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.",
+      "CMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors.": "CMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors.",
+      "Eg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "Eg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.",
+      "If range option is enabled, the given 64-bit aligned range(s) will be avoided during Flash programming. They are non-inclusive on the upper": "If range option is enabled, the given 64-bit aligned range(s) will be avoided during Flash programming. They are non-inclusive on the upper",
+      "limit, i.e. [Start Address, End Address).": "limit, i.e. [Start Address, End Address).",
+      "Note: Please separate multiple ranges with a comma.": "Note: Please separate multiple ranges with a comma.",
+      "WARNING: Be careful while programming Non-Main Flash. Verify the generated Non-Main configuration before proceeding. Incorrect fields can brick the device.": "WARNING: Be careful while programming Non-Main Flash. Verify the generated Non-Main configuration before proceeding. Incorrect fields can brick the device.",
+      "Note: If you have custom board with different flash. Please refer SDK Documentation to build your flasher application and enter the path of .out below": "Note: If you have custom board with different flash. Please refer SDK Documentation to build your flasher application and enter the path of .out below",
+      "SBL Offset is set by the ROM bootloader. Please enter the custom appimage offset in hexadecimal format if you have configured a different application offset in SBL.": "SBL Offset is set by the ROM bootloader. Please enter the custom appimage offset in hexadecimal format if you have configured a different application offset in SBL.",
+      "For a custom board with different flash, see SDK documentation to build the UART UniFlash flasher app and enter the TI image path here": "For a custom board with different flash, see SDK documentation to build the UART UniFlash flasher app and enter the TI image path here",
+      "SBL Offset is set by the ROM bootloader. Please enter the custom application image offset in hexadecimal format if you have configured a different application offset in SBL.": "SBL Offset is set by the ROM bootloader. Please enter the custom application image offset in hexadecimal format if you have configured a different application offset in SBL.",
+      "SBL Offset is set by the ROM bootloader. Please enter the custom application offset in hexadecimal format if you have configured a different application offset in SBL.": "SBL Offset is set by the ROM bootloader. Please enter the custom application offset in hexadecimal format if you have configured a different application offset in SBL.",
+      "Note: This option affects erase, program and verification.": "Note: This option affects erase, program and verification.",
+      "The specified sectors are erased but nothing else. The sectors can be given as a range and/or single sectors.": "The specified sectors are erased but nothing else. The sectors can be given as a range and/or single sectors.",
+      "Example: \"0-5,8\" will erase sectors 0, 1, 2, 3, 4, 5, 8.": "Example: \"0-5,8\" will erase sectors 0, 1, 2, 3, 4, 5, 8.",
+      "Keep CCFG data. The upper N bytes of device CCFG are kept. N is given by CCFG.CCFG_O_SIZE_AND_DIS_FLAGS[31:16] in CCFG. If value is invalid, this option is ignored.": "Keep CCFG data. The upper N bytes of device CCFG are kept. N is given by CCFG.CCFG_O_SIZE_AND_DIS_FLAGS[31:16] in CCFG. If value is invalid, this option is ignored.",
+      "The specified sectors are not programmed. The sectors can be given as a range and/or single sectors.": "The specified sectors are not programmed. The sectors can be given as a range and/or single sectors.",
+      "Example: \"0-5,8\" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.": "Example: \"0-5,8\" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.",
+      "Note: If the \"Verify Only\" option is selected, image data will be verified via device management commands (contents on the device are never read back).": "Note: If the \"Verify Only\" option is selected, image data will be verified via device management commands (contents on the device are never read back).",
+      "The HSM Image should be given as an encrypted binary file(.bin). The Image will be decrypted and verified by TI owned keys. Optionally, the customer can sign the encrypted binary which would then be verified using the public key hash in SCFG (Secure Configuration).": "The HSM Image should be given as an encrypted binary file(.bin). The Image will be decrypted and verified by TI owned keys. Optionally, the customer can sign the encrypted binary which would then be verified using the public key hash in SCFG (Secure Configuration).",
+      "Comma separated list of CRC fields in CCFG that will be overwritten.": "Comma separated list of CRC fields in CCFG that will be overwritten.",
+      "Valid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32": "Valid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32",
+      "Note: To avoid the device being \"Locked\" a check of current \"Permission\" configuration (CCFG/SCFG) will be done when programming the device.": "Note: To avoid the device being \"Locked\" a check of current \"Permission\" configuration (CCFG/SCFG) will be done when programming the device.",
+      "The check will be enabled by default. Disabling the check should be done with caution to avoid not being able to do further programming and debugging of the device.": "The check will be enabled by default. Disabling the check should be done with caution to avoid not being able to do further programming and debugging of the device.",
+      "Comma separated list of CRC fields in SCFG that will be overwritten.": "Comma separated list of CRC fields in SCFG that will be overwritten.",
+      "Valid field names are: scfg.crc32": "Valid field names are: scfg.crc32",
+      "Valid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32": "Valid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32",
+      "NOTE: These settings are for J-Link connections only.": "NOTE: These settings are for J-Link connections only.",
+      "If you are using XDS110, configure the equivalent settings under CS_DAP.": "If you are using XDS110, configure the equivalent settings under CS_DAP.",
+      "Notes:": "Notes:",
+      "1. PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/- 3%": "1. PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/- 3%",
+      "tolerant INTOSC2 as the clock source.": "tolerant INTOSC2 as the clock source.",
+      "2. If Clock Configuration registers are locked by application, PLL will not be configuable on CPU2.": "2. If Clock Configuration registers are locked by application, PLL will not be configuable on CPU2.",
+      "Hence, please enter the device frequency in MHz in USER PLLSYSCLK field.": "Hence, please enter the device frequency in MHz in USER PLLSYSCLK field.",
+      "If range option is enabled, the given range(s) will be avoided during Flash programming.": "If range option is enabled, the given range(s) will be avoided during Flash programming.",
+      "Note: Please list multiple ranges in ascending order separated by a comma, and only provide 64bit aligned memory addresses": "Note: Please list multiple ranges in ascending order separated by a comma, and only provide 64bit aligned memory addresses",
+      "Note: All security values are located in One-time programmable (OTP) memory.": "Note: All security values are located in One-time programmable (OTP) memory.",
+      "Take caution prior to programming these values, as each bit can be programmed from 1 to 0 only once.": "Take caution prior to programming these values, as each bit can be programmed from 1 to 0 only once.",
+      "CMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP.": "CMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP.",
+      "A value of 0 disables protection and a value of 1 enables protection from program.": "A value of 0 disables protection and a value of 1 enables protection from program.",
+      "Note: Please list multiple ranges in ascending order separated by a comma": "Note: Please list multiple ranges in ascending order separated by a comma",
+      "Note: any unwritten memory locations between sections will be filled with 1 when sections are combined,": "Note: any unwritten memory locations between sections will be filled with 1 when sections are combined,",
+      "and ECC will be programmed if AutoEccGeneration is enabled.": "and ECC will be programmed if AutoEccGeneration is enabled.",
+      "Note2: Program sections on different pages will not be combined. If AutoEccGeneration is enabled,": "Note2: Program sections on different pages will not be combined. If AutoEccGeneration is enabled,",
+      "page 0 and page 1 sections cannot share the same 64-bit aligned memory.": "page 0 and page 1 sections cannot share the same 64-bit aligned memory.",
+      "Enter values for the fields you wish to program and leave any of the fields as default to skip.": "Enter values for the fields you wish to program and leave any of the fields as default to skip.",
+      "Warning: Programming the OTPSEC field can permanently disable the JTAG.": "Warning: Programming the OTPSEC field can permanently disable the JTAG.",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU3 Flash operations.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU3 Flash operations.",
+      "Plugin automatically configures PLL when CPU1 Flash operations are invoked.": "Plugin automatically configures PLL when CPU1 Flash operations are invoked.",
+      "When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU3 using 10MHZ INTOSC as the clock source.": "When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU3 using 10MHZ INTOSC as the clock source.",
+      "Plugin will leave PLL config like this and user application should configure the PLL as required by application.": "Plugin will leave PLL config like this and user application should configure the PLL as required by application.",
+      "Before doing any flash operations using the flash plugin,": "Before doing any flash operations using the flash plugin,",
+      "(a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.": "(a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.",
+      "(b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.": "(b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.",
+      "Note: When loading Multi-Core Flash Examples, ensure that the device is in the correct Bank Mode prior to programming.": "Note: When loading Multi-Core Flash Examples, ensure that the device is in the correct Bank Mode prior to programming.",
+      "Bank Mode 2 and Bank Mode 3 can be used for Multi-Core Flash programming.": "Bank Mode 2 and Bank Mode 3 can be used for Multi-Core Flash programming.",
+      "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.": "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.",
+      "CMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).": "CMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).",
+      "Eg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "Eg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.",
+      "Note: Any unwritten memory locations between sections will be filled with 1 when sections are combined,": "Note: Any unwritten memory locations between sections will be filled with 1 when sections are combined,",
+      "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.": "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.",
+      "Enable SECCFG sector erase if ONLY necessary, please proceed with caution (device may get locked).": "Enable SECCFG sector erase if ONLY necessary, please proceed with caution (device may get locked).",
+      "Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.",
+      "!!!!!WARNING!!!!! - The following selection allows Flash CERT memory to be erased by the user.": "!!!!!WARNING!!!!! - The following selection allows Flash CERT memory to be erased by the user.",
+      "Note: When loading data to CERT memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "Note: When loading data to CERT memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.",
+      "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.": "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.",
+      "Note: Bank Mode Flash Address Mapping": "Note: Bank Mode Flash Address Mapping",
+      "Bank Mode 0": "Bank Mode 0",
+      "----------------": "----------------",
+      "FRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)": "FRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)",
+      "FRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)": "FRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)",
+      "FRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)",
+      "FRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)": "FRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)",
+      "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)": "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)",
+      "Bank Mode 1": "Bank Mode 1",
+      "FRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)",
+      "FRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)": "FRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)",
+      "FRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)": "FRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)",
+      "Bank Mode 2": "Bank Mode 2",
+      "FRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)": "FRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)",
+      "FRI-2(CPU3 program): Address Range (0x10500000 - 0x1057FFFF), Flash Banks (FLC2.B2/B3)": "FRI-2(CPU3 program): Address Range (0x10500000 - 0x1057FFFF), Flash Banks (FLC2.B2/B3)",
+      "Bank Mode 3": "Bank Mode 3",
+      "The following selection allows Flash BANKMGMT memory to be configured by the user.": "The following selection allows Flash BANKMGMT memory to be configured by the user.",
+      "Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1, 2 for Bank Mode 2, 3 for Bank Mode 3).": "Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1, 2 for Bank Mode 2, 3 for Bank Mode 3).",
+      "Note:": "Note:",
+      "* For Bank Mode 1 and 3 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.": "* For Bank Mode 1 and 3 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.",
+      "* For Bank Mode 3 Only: Fota enable and CPU3 swap check box should be checked to swap CPU 3 bank.": "* For Bank Mode 3 Only: Fota enable and CPU3 swap check box should be checked to swap CPU 3 bank.",
+      "* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.": "* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.",
+      "After programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.": "After programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.",
+      "FRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)": "FRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)",
+      "FRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)": "FRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)",
+      "FRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)",
+      "FRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)": "FRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)",
+      "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)",
+      "FRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)": "FRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)",
+      "FRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)": "FRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)",
+      "FRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)": "FRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)",
+      "FRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)": "FRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)",
+      "FRI-2(CPU3 program): Address Range (0x10500000 - 0x105FFFFF), Flash Banks (FLC2.B2/B3)": "FRI-2(CPU3 program): Address Range (0x10500000 - 0x105FFFFF), Flash Banks (FLC2.B2/B3)",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 Flash operations.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 Flash operations.",
+      "When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 using 10MHZ INTOSC as the clock source.": "When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 using 10MHZ INTOSC as the clock source.",
+      "(a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1.": "(a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1.",
+      "Note: In this version of the flash plugin, CPU1 flash applications are supported only.": "Note: In this version of the flash plugin, CPU1 flash applications are supported only.",
+      "Set the Flash Bank Mode Settings before load operations for CPU1.": "Set the Flash Bank Mode Settings before load operations for CPU1.",
+      "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)": "FRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)",
+      "Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1).": "Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1).",
+      "* For Bank Mode 1 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.": "* For Bank Mode 1 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.",
+      "Enable NonMain sector erase if ONLY necessary, please proceed with caution (device may get locked).": "Enable NonMain sector erase if ONLY necessary, please proceed with caution (device may get locked).",
+      "Note: For this device in Bank Mode 1, FLC1.B2/B3 CMDWEPROT will be used for FLC2.B0/B1.": "Note: For this device in Bank Mode 1, FLC1.B2/B3 CMDWEPROT will be used for FLC2.B0/B1.",
+      "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)": "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)",
+      "[Note: the available options are dependent on the device you are using/available RAM sections on the device]": "[Note: the available options are dependent on the device you are using/available RAM sections on the device]",
+      "The MAC Address will be stored in the User0 and User1 registers.": "The MAC Address will be stored in the User0 and User1 registers.",
+      "Example: MAC Address of 00-1A-B6-00-02-74 will be stored as": "Example: MAC Address of 00-1A-B6-00-02-74 will be stored as",
+      "User 0 = 0x00B61A00\tUser 1 = 0x00740200": "User 0 = 0x00B61A00\tUser 1 = 0x00740200",
+      "The following operation will erase the internal flash and the non-volatile user registers.": "The following operation will erase the internal flash and the non-volatile user registers.",
+      "Often the user registers are used to store the Ethernet MAC address. You should consider": "Often the user registers are used to store the Ethernet MAC address. You should consider",
+      "noting the current value of the user registers for reprogramming at a later time using the": "noting the current value of the user registers for reprogramming at a later time using the",
+      "User Register Programming utility.": "User Register Programming utility.",
+      "Note2: For 'Erase By Address', the start address needs to be an even address, and the end address needs to be an odd address.": "Note2: For 'Erase By Address', the start address needs to be an even address, and the end address needs to be an odd address.",
+      "User 0 = 0x00B61A00 User 1 = 0x00740200": "User 0 = 0x00B61A00 User 1 = 0x00740200",
+      "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!": "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!",
+      "See MSPM0 documentation for more details": "See MSPM0 documentation for more details",
+      "Note: Option will be ignored if device does not support ECC in SRAM region.": "Note: Option will be ignored if device does not support ECC in SRAM region.",
+      "See MSPM33 documentation for more details": "See MSPM33 documentation for more details",
+      "Note: The Serial Interface Settings are associated with each core; for devices with multiple cores on the same serial interface,": "Note: The Serial Interface Settings are associated with each core; for devices with multiple cores on the same serial interface,",
+      "users will need to modify these settings for each core separately.": "users will need to modify these settings for each core separately.",
+      "CMDWEPROTB - controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors.": "CMDWEPROTB - controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors.",
+      "[Note: for this device, API can only reside out of L3 RAM (and not L1 or L2) due to space constraints]": "[Note: for this device, API can only reside out of L3 RAM (and not L1 or L2) due to space constraints]",
+      "Note: PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/-3% tolerant INTOSC2 as the Clock source": "Note: PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/-3% tolerant INTOSC2 as the Clock source",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1, CPU2 and CM Flash operations.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1, CPU2 and CM Flash operations.",
+      "However, if users want to do only CPU2 or CM Flash operations without doing a prior": "However, if users want to do only CPU2 or CM Flash operations without doing a prior",
+      "CPU1 operation in the current session, they should click on \"Configure Clock\" button": "CPU1 operation in the current session, they should click on \"Configure Clock\" button",
+      "in CPU1's on-chip Flash Plugin before invoking CPU2 and CM Flash operations. When this": "in CPU1's on-chip Flash Plugin before invoking CPU2 and CM Flash operations. When this",
+      "button is used, Flash Plugin will configure the clock for CPU1/CPU2 at 190MHz and CM at": "button is used, Flash Plugin will configure the clock for CPU1/CPU2 at 190MHz and CM at",
+      "95MHz using INTOSC2 as the clock source. Plugin will leave PLL config like this and user": "95MHz using INTOSC2 as the clock source. Plugin will leave PLL config like this and user",
+      "application should configure the PLL as required by application. Users can also turn on": "application should configure the PLL as required by application. Users can also turn on",
+      "\"Automate Clock Configuration\" for the Flash Plugin to automatically switch to CPU1 to": "\"Automate Clock Configuration\" for the Flash Plugin to automatically switch to CPU1 to",
+      "try to configure the clock before program load/flash operation.": "try to configure the clock before program load/flash operation.",
+      "Note1: Any unwritten memory locations between sections will be filled with 1 when sections are combined,": "Note1: Any unwritten memory locations between sections will be filled with 1 when sections are combined,",
+      "CMDWEPROTB - Controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors.": "CMDWEPROTB - Controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors.",
+      "CMDWEPROTNM - Controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP.": "CMDWEPROTNM - Controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP.",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.",
+      "However, if users want to do only CPU2 Flash operations without doing a prior": "However, if users want to do only CPU2 Flash operations without doing a prior",
+      "in CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this": "in CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this",
+      "button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user": "button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user",
+      "application should configure the PLL as required by application.": "application should configure the PLL as required by application.",
+      "Note: There is a known issue wherein if Zone1 JLMEnable configuration is part of the executable, DCSM OTP program operations will not succeed.": "Note: There is a known issue wherein if Zone1 JLMEnable configuration is part of the executable, DCSM OTP program operations will not succeed.",
+      "The SysConfig Tool will be fixed to avoid this scenario in the near future.": "The SysConfig Tool will be fixed to avoid this scenario in the near future.",
+      "Select which bank will be mapped to either CPU1 or CPU2.": "Select which bank will be mapped to either CPU1 or CPU2.",
+      "Note: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.": "Note: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.",
+      "(a) Please select which flash banks should be mapped to which CPU (CPU1 vs CPU2) - This selection should be done in CPU1 flash plugin GUI.": "(a) Please select which flash banks should be mapped to which CPU (CPU1 vs CPU2) - This selection should be done in CPU1 flash plugin GUI.",
+      "(b) Please select the flash banks that the user would like the flash plugin to erase (in the CPU1 flash plugin GUI and the CPU2 flash plugin GUI)": "(b) Please select the flash banks that the user would like the flash plugin to erase (in the CPU1 flash plugin GUI and the CPU2 flash plugin GUI)",
+      "Select which bank will be mapped to which CPU (CPU1 or CPU2).": "Select which bank will be mapped to which CPU (CPU1 or CPU2).",
+      "Note: the range option affects erase, program load AND verification.": "Note: the range option affects erase, program load AND verification.",
+      "If range option is enabled, only the given range(s) will be affected for these operations.": "If range option is enabled, only the given range(s) will be affected for these operations.",
+      "- Select this option to perform checksum verification of Program and Data flash.": "- Select this option to perform checksum verification of Program and Data flash.",
+      "- This option only verifies memory sections contained in program written to flash.": "- This option only verifies memory sections contained in program written to flash.",
+      "- Select this option if your firmware supports a boot program.": "- Select this option if your firmware supports a boot program.",
+      "- If selected, the application program area will start above the boot program area.": "- If selected, the application program area will start above the boot program area.",
+      "- If checked, the 2kB+ checksum value will written and shown in the text box.": "- If checked, the 2kB+ checksum value will written and shown in the text box.",
+      "* If the boot size is less than 3kB, the 2kB+ checksum will not be written!!": "* If the boot size is less than 3kB, the 2kB+ checksum will not be written!!",
+      "Writing to data flash includes the following options:": "Writing to data flash includes the following options:",
+      "Download: Mass erase data flash prior to writing.": "Download: Mass erase data flash prior to writing.",
+      "Erase:        Mass erase data flash, no writing occurs.": "Erase:        Mass erase data flash, no writing occurs.",
+      "Skip:           NO erase and NO writing of data flash occurs.": "Skip:           NO erase and NO writing of data flash occurs.",
+      "Partial:       Only pages specified below will be erased, then written.": "Partial:       Only pages specified below will be erased, then written.",
+      "- This option is not available if you select to skip data flash.": "- This option is not available if you select to skip data flash.",
+      "- If partial is selected, only those pages specified will be checked.": "- If partial is selected, only those pages specified will be checked.",
+      "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.\nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors.\nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector.\nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors.\nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.",
+      "If range option is enabled, the given 64-bit aligned range(s) will be avoided during Flash programming. They are non-inclusive on the upper\n\t\t\tlimit, i.e. [Start Address, End Address).\n\t\t\t\nNote: Please separate multiple ranges with a comma.": "If range option is enabled, the given 64-bit aligned range(s) will be avoided during Flash programming. They are non-inclusive on the upper\n\t\t\tlimit, i.e. [Start Address, End Address).\n\t\t\t\nNote: Please separate multiple ranges with a comma.",
+      "Note: This option affects erase, program and verification.\nThe specified sectors are erased but nothing else. The sectors can be given as a range and/or single sectors.\nExample: \"0-5,8\" will erase sectors 0, 1, 2, 3, 4, 5, 8.": "Note: This option affects erase, program and verification.\nThe specified sectors are erased but nothing else. The sectors can be given as a range and/or single sectors.\nExample: \"0-5,8\" will erase sectors 0, 1, 2, 3, 4, 5, 8.",
+      "Note: This option affects erase, program and verification.\nThe specified sectors are not programmed. The sectors can be given as a range and/or single sectors.\nExample: \"0-5,8\" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.": "Note: This option affects erase, program and verification.\nThe specified sectors are not programmed. The sectors can be given as a range and/or single sectors.\nExample: \"0-5,8\" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.",
+      "Comma separated list of CRC fields in CCFG that will be overwritten.\nValid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32": "Comma separated list of CRC fields in CCFG that will be overwritten.\nValid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32,ccfg.debugCfg.crc32",
+      "Note: To avoid the device being \"Locked\" a check of current \"Permission\" configuration (CCFG/SCFG) will be done when programming the device.\n              The check will be enabled by default. Disabling the check should be done with caution to avoid not being able to do further programming and debugging of the device.": "Note: To avoid the device being \"Locked\" a check of current \"Permission\" configuration (CCFG/SCFG) will be done when programming the device.\n              The check will be enabled by default. Disabling the check should be done with caution to avoid not being able to do further programming and debugging of the device.",
+      "Comma separated list of CRC fields in SCFG that will be overwritten.\nValid field names are: scfg.crc32": "Comma separated list of CRC fields in SCFG that will be overwritten.\nValid field names are: scfg.crc32",
+      "Comma separated list of CRC fields in CCFG that will be overwritten.\nValid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32": "Comma separated list of CRC fields in CCFG that will be overwritten.\nValid field names are: ccfg.bootCfg.crc32,ccfg.crc32,ccfg.userRecord.crc32",
+      "NOTE: These settings are for J-Link connections only.\nIf you are using XDS110, configure the equivalent settings under CS_DAP.": "NOTE: These settings are for J-Link connections only.\nIf you are using XDS110, configure the equivalent settings under CS_DAP.",
+      "Notes:\n1. PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/- 3% \ntolerant INTOSC2 as the clock source.\n\t\t\n2. If Clock Configuration registers are locked by application, PLL will not be configuable on CPU2.\nHence, please enter the device frequency in MHz in USER PLLSYSCLK field.": "Notes:\n1. PLL should be configured for a SYSCLKOUT of at most 190MHz as the Flash algorithm uses +/- 3% \ntolerant INTOSC2 as the clock source.\n\t\t\n2. If Clock Configuration registers are locked by application, PLL will not be configuable on CPU2.\nHence, please enter the device frequency in MHz in USER PLLSYSCLK field.",
+      "If range option is enabled, the given range(s) will be avoided during Flash programming.\nNote: Please list multiple ranges in ascending order separated by a comma, and only provide 64bit aligned memory addresses": "If range option is enabled, the given range(s) will be avoided during Flash programming.\nNote: Please list multiple ranges in ascending order separated by a comma, and only provide 64bit aligned memory addresses",
+      "Note: All security values are located in One-time programmable (OTP) memory. \nTake caution prior to programming these values, as each bit can be programmed from 1 to 0 only once.": "Note: All security values are located in One-time programmable (OTP) memory. \nTake caution prior to programming these values, as each bit can be programmed from 1 to 0 only once.",
+      "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.": "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 63. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.",
+      "If range option is enabled, the given range(s) will be avoided during Flash programming.\nNote: Please list multiple ranges in ascending order separated by a comma": "If range option is enabled, the given range(s) will be avoided during Flash programming.\nNote: Please list multiple ranges in ascending order separated by a comma",
+      "Note: any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.": "Note: any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.",
+      "Note2: Program sections on different pages will not be combined. If AutoEccGeneration is enabled, \npage 0 and page 1 sections cannot share the same 64-bit aligned memory.": "Note2: Program sections on different pages will not be combined. If AutoEccGeneration is enabled, \npage 0 and page 1 sections cannot share the same 64-bit aligned memory.",
+      "Enter values for the fields you wish to program and leave any of the fields as default to skip.\nWarning: Programming the OTPSEC field can permanently disable the JTAG.": "Enter values for the fields you wish to program and leave any of the fields as default to skip.\nWarning: Programming the OTPSEC field can permanently disable the JTAG.",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU3 Flash operations.\n      Plugin automatically configures PLL when CPU1 Flash operations are invoked.\n      When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU3 using 10MHZ INTOSC as the clock source. \n\t  Plugin will leave PLL config like this and user application should configure the PLL as required by application. \n      Before doing any flash operations using the flash plugin, \n      (a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.\n      (b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.\n\t  Note: When loading Multi-Core Flash Examples, ensure that the device is in the correct Bank Mode prior to programming.\n\t        Bank Mode 2 and Bank Mode 3 can be used for Multi-Core Flash programming.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU3 Flash operations.\n      Plugin automatically configures PLL when CPU1 Flash operations are invoked.\n      When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU3 using 10MHZ INTOSC as the clock source. \n\t  Plugin will leave PLL config like this and user application should configure the PLL as required by application. \n      Before doing any flash operations using the flash plugin, \n      (a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1, Bank Mode 2, Bank Mode 3.\n      (b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.\n\t  Note: When loading Multi-Core Flash Examples, ensure that the device is in the correct Bank Mode prior to programming.\n\t        Bank Mode 2 and Bank Mode 3 can be used for Multi-Core Flash programming.",
+      "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).\nEg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.": "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).\nEg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.",
+      "Note: Any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.": "Note: Any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.",
+      "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.\n\t\t      Enable SECCFG sector erase if ONLY necessary, please proceed with caution (device may get locked).\n\t\t\t  Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.\n\t\t      Enable SECCFG sector erase if ONLY necessary, please proceed with caution (device may get locked).\n\t\t\t  Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.",
+      "!!!!!WARNING!!!!! - The following selection allows Flash CERT memory to be erased by the user.\n\t\t\t  Note: When loading data to CERT memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "!!!!!WARNING!!!!! - The following selection allows Flash CERT memory to be erased by the user.\n\t\t\t  Note: When loading data to CERT memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.",
+      "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 2\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10500000 - 0x1057FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 3\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)": "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 2\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10500000 - 0x1057FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)\n\nBank Mode 3\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x1047FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank (FLC1.B4)",
+      "The following selection allows Flash BANKMGMT memory to be configured by the user.\n\t\t      Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1, 2 for Bank Mode 2, 3 for Bank Mode 3).\n\t\t\t  Note:\n\t\t\t  \t\t* For Bank Mode 1 and 3 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.\n\t\t\t  \t\t* For Bank Mode 3 Only: Fota enable and CPU3 swap check box should be checked to swap CPU 3 bank.\n\t\t\t  \t\t* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.\n\t\t          \t\tAfter programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.": "The following selection allows Flash BANKMGMT memory to be configured by the user.\n\t\t      Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1, 2 for Bank Mode 2, 3 for Bank Mode 3).\n\t\t\t  Note:\n\t\t\t  \t\t* For Bank Mode 1 and 3 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.\n\t\t\t  \t\t* For Bank Mode 3 Only: Fota enable and CPU3 swap check box should be checked to swap CPU 3 bank.\n\t\t\t  \t\t* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.\n\t\t          \t\tAfter programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.",
+      "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 2\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10500000 - 0x105FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 3\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "Set the Flash Bank Mode Settings before load operations for either CPU1 or CPU3.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 2\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10500000 - 0x105FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 3\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-2(CPU3 program): Address Range (0x10400000 - 0x104FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 Flash operations.\n      Plugin automatically configures PLL when CPU1 Flash operations are invoked.\n      When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 using 10MHZ INTOSC as the clock source. \n\t  Plugin will leave PLL config like this and user application should configure the PLL as required by application. \n      Before doing any flash operations using the flash plugin, \n      (a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1.\n      (b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.\n      Note: In this version of the flash plugin, CPU1 flash applications are supported only.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 Flash operations.\n      Plugin automatically configures PLL when CPU1 Flash operations are invoked.\n      When this button is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 using 10MHZ INTOSC as the clock source. \n\t  Plugin will leave PLL config like this and user application should configure the PLL as required by application. \n      Before doing any flash operations using the flash plugin, \n      (a) Please select which bank mode will be used for CPU operation - Bank Mode 0, Bank Mode 1.\n      (b) Please select the flash banks that the user would like the flash plugin to erase in the flash plugin GUI.\n      Note: In this version of the flash plugin, CPU1 flash applications are supported only.",
+      "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)": "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)",
+      "The following selection allows Flash BANKMGMT memory to be configured by the user.\n\t\t      Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1).\n\t\t\t  Note:\n\t\t\t  \t\t* For Bank Mode 1 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.\n\t\t\t  \t\t* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.\n\t\t          \t\tAfter programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.": "The following selection allows Flash BANKMGMT memory to be configured by the user.\n\t\t      Set the bank mode mapping value necessary for BANKMGMT programming (0 for Bank Mode 0, 1 for Bank Mode 1).\n\t\t\t  Note:\n\t\t\t  \t\t* For Bank Mode 1 Only: Fota Enable check box should be checked to enable CPU1 bank swap or Bank mode transition.\n\t\t\t  \t\t* When programming the NonMain BANKMGMT Settings to set the Bank Mode, check that the Flash Bank Mode Select in the User Config Settings matches the set mode before resuming operations.\n\t\t          \t\tAfter programming the BANKMGMT, the device MUST BE RESET THROUGH XRSn to enable the new configuration.",
+      "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.\n\t\t      Enable NonMain sector erase if ONLY necessary, please proceed with caution (device may get locked).\n\t\t\t  Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.": "!!!!!WARNING!!!!! - The following selection allows Flash SECCFG memory to be erased by the user.\n\t\t      Enable NonMain sector erase if ONLY necessary, please proceed with caution (device may get locked).\n\t\t\t  Note: When loading data to SECCFG memory region within your .out file, you can select the option to 'Allow SECCFG Flash erase before loading data to Flash memory'.",
+      "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)": "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x1027FFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x1037FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x1007FFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x1017FFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x1067FFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x1077FFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C1FFFF), Flash Bank  (FLC1.B4)",
+      "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).\nEg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nNote: For this device in Bank Mode 1, FLC1.B2/B3 CMDWEPROT will be used for FLC2.B0/B1.": "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 32 to 255. Each bit allows users to enable/disable protection for a group of eight sectors. Note - The first 4 bit fields are reserved (bits 0 - 3) and protections overlap with CMDWEPROTA sections 22-31 (bit 4).\nEg: Bit 0 allows protection configuration for Sectors 32-255. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nNote: For this device in Bank Mode 1, FLC1.B2/B3 CMDWEPROT will be used for FLC2.B0/B1.",
+      "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)",
+      "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)": "Set the Flash Bank Mode Settings before load operations for CPU1.\nNote: Bank Mode Flash Address Mapping\n\nBank Mode 0\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-1(CPU1 program): Address Range (0x10200000 - 0x102FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10300000 - 0x103FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)\n\nBank Mode 1\n----------------\nFRI-1(CPU1 program): Address Range (0x10000000 - 0x100FFFFF), Flash Banks (FLC1.B0/B1)\nFRI-1(CPU1 program): Address Range (0x10100000 - 0x101FFFFF), Flash Banks (FLC2.B0/B1)\nFRI-3(FOTA program): Address Range (0x10600000 - 0x106FFFFF), Flash Banks (FLC1.B2/B3)\nFRI-3(FOTA program): Address Range (0x10700000 - 0x107FFFFF), Flash Banks (FLC2.B2/B3)\nFRI-4(CPU1 program): Address Range (0x10C00000 - 0x10C3FFFF), Flash Bank  (FLC1.B4)",
+      "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)\n[Note: the available options are dependent on the device you are using/available RAM sections on the device]": "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)\n[Note: the available options are dependent on the device you are using/available RAM sections on the device]",
+      "The MAC Address will be stored in the User0 and User1 registers.\nExample: MAC Address of 00-1A-B6-00-02-74 will be stored as\nUser 0 = 0x00B61A00\tUser 1 = 0x00740200": "The MAC Address will be stored in the User0 and User1 registers.\nExample: MAC Address of 00-1A-B6-00-02-74 will be stored as\nUser 0 = 0x00B61A00\tUser 1 = 0x00740200",
+      "The following operation will erase the internal flash and the non-volatile user registers. \nOften the user registers are used to store the Ethernet MAC address. You should consider \nnoting the current value of the user registers for reprogramming at a later time using the \nUser Register Programming utility.": "The following operation will erase the internal flash and the non-volatile user registers. \nOften the user registers are used to store the Ethernet MAC address. You should consider \nnoting the current value of the user registers for reprogramming at a later time using the \nUser Register Programming utility.",
+      "The MAC Address will be stored in the User0 and User1 registers.\nExample: MAC Address of 00-1A-B6-00-02-74 will be stored as\nUser 0 = 0x00B61A00 User 1 = 0x00740200": "The MAC Address will be stored in the User0 and User1 registers.\nExample: MAC Address of 00-1A-B6-00-02-74 will be stored as\nUser 0 = 0x00B61A00 User 1 = 0x00740200",
+      "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!\n        See MSPM0 documentation for more details": "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!\n        See MSPM0 documentation for more details",
+      "Note: Option will be ignored if device does not support ECC in SRAM region.\n        See MSPM0 documentation for more details": "Note: Option will be ignored if device does not support ECC in SRAM region.\n        See MSPM0 documentation for more details",
+      "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!\n        See MSPM33 documentation for more details": "!!!Warning: Modifying NONMAIN incorrectly, or erasing it without programming can permanently lock the device!!!\n        See MSPM33 documentation for more details",
+      "Note: Option will be ignored if device does not support ECC in SRAM region.\n        See MSPM33 documentation for more details": "Note: Option will be ignored if device does not support ECC in SRAM region.\n        See MSPM33 documentation for more details",
+      "Note: The Serial Interface Settings are associated with each core; for devices with multiple cores on the same serial interface, \nusers will need to modify these settings for each core separately.": "Note: The Serial Interface Settings are associated with each core; for devices with multiple cores on the same serial interface, \nusers will need to modify these settings for each core separately.",
+      "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.": "CMDWEPROTA - controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.",
+      "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)\n[Note: for this device, API can only reside out of L3 RAM (and not L1 or L2) due to space constraints]": "RAM Block Selection for Flash Operations (Must Reside in Same Zone as Flash Being Programmed)\n[Note: for this device, API can only reside out of L3 RAM (and not L1 or L2) due to space constraints]",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1, CPU2 and CM Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 or CM Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 and CM Flash operations. When this\nbutton is used, Flash Plugin will configure the clock for CPU1/CPU2 at 190MHz and CM at\n95MHz using INTOSC2 as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application. Users can also turn on\n\"Automate Clock Configuration\" for the Flash Plugin to automatically switch to CPU1 to \ntry to configure the clock before program load/flash operation.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1, CPU2 and CM Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 or CM Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 and CM Flash operations. When this\nbutton is used, Flash Plugin will configure the clock for CPU1/CPU2 at 190MHz and CM at\n95MHz using INTOSC2 as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application. Users can also turn on\n\"Automate Clock Configuration\" for the Flash Plugin to automatically switch to CPU1 to \ntry to configure the clock before program load/flash operation.",
+      "Note1: Any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.": "Note1: Any unwritten memory locations between sections will be filled with 1 when sections are combined,\nand ECC will be programmed if AutoEccGeneration is enabled.",
+      "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - Controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.": "CMDWEPROTA - Controls program/erase protection for first 32 sectors. Each bit allows users to enable/disable protection for each sector. \nEg: Bit 0 allows protection configuration for Sector 0. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTB - Controls program/erase protection for sectors 33 to 128. Each bit allows users to enable/disable protection for a group of eight sectors. \nEg: Bit 0 allows protection configuration for Sectors 32-39. A value of 0 disables protection and a value of 1 enables protection from program/erase.\n\nCMDWEPROTNM - Controls the program protection for DCSM USER OTP. Bit 0 allows protection configuration for DCSM User OTP. \nA value of 0 disables protection and a value of 1 enables protection from program.",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this\nbutton is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application.": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this\nbutton is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application.",
+      "Note: There is a known issue wherein if Zone1 JLMEnable configuration is part of the executable, DCSM OTP program operations will not succeed. \nThe SysConfig Tool will be fixed to avoid this scenario in the near future.": "Note: There is a known issue wherein if Zone1 JLMEnable configuration is part of the executable, DCSM OTP program operations will not succeed. \nThe SysConfig Tool will be fixed to avoid this scenario in the near future.",
+      "Select which bank will be mapped to either CPU1 or CPU2. \nNote: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.": "Select which bank will be mapped to either CPU1 or CPU2. \nNote: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.",
+      "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this\nbutton is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application. \nBefore doing any flash operations using the flash plugin, \n(a) Please select which flash banks should be mapped to which CPU (CPU1 vs CPU2) - This selection should be done in CPU1 flash plugin GUI. \n(b) Please select the flash banks that the user would like the flash plugin to erase (in the CPU1 flash plugin GUI and the CPU2 flash plugin GUI)": "Only CPU1 on-chip Flash Plugin can configure clock for CPU1 and CPU2 Flash operations.\nPlugin automatically configures PLL when CPU1 Flash operations are invoked.\nHowever, if users want to do only CPU2 Flash operations without doing a prior\nCPU1 operation in the current session, they should click on \"Configure Clock\" button\nin CPU1's on-chip Flash Plugin before invoking CPU2 Flash operations. When this\nbutton is used, Flash Plugin will configure the Sysclock of 200MHz for CPU1 and CPU2 using 10MHZ INTOSC as the clock source. Plugin will leave PLL config like this and user\napplication should configure the PLL as required by application. \nBefore doing any flash operations using the flash plugin, \n(a) Please select which flash banks should be mapped to which CPU (CPU1 vs CPU2) - This selection should be done in CPU1 flash plugin GUI. \n(b) Please select the flash banks that the user would like the flash plugin to erase (in the CPU1 flash plugin GUI and the CPU2 flash plugin GUI)",
+      "Select which bank will be mapped to which CPU (CPU1 or CPU2). \nNote: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.": "Select which bank will be mapped to which CPU (CPU1 or CPU2). \nNote: Set the Flash Bank Map Settings before load operations for either CPU1 or CPU2. Select 0 for CPU1, 1 for CPU2.",
+      "Note: the range option affects erase, program load AND verification. \nIf range option is enabled, only the given range(s) will be affected for these operations.": "Note: the range option affects erase, program load AND verification. \nIf range option is enabled, only the given range(s) will be affected for these operations.",
+      "- Select this option to perform checksum verification of Program and Data flash.\n    - This option only verifies memory sections contained in program written to flash.": "- Select this option to perform checksum verification of Program and Data flash.\n    - This option only verifies memory sections contained in program written to flash.",
+      "- Select this option if your firmware supports a boot program.\n    - If selected, the application program area will start above the boot program area.": "- Select this option if your firmware supports a boot program.\n    - If selected, the application program area will start above the boot program area.",
+      "- If checked, the 2kB+ checksum value will written and shown in the text box.\n\t\n    * If the boot size is less than 3kB, the 2kB+ checksum will not be written!!": "- If checked, the 2kB+ checksum value will written and shown in the text box.\n\t\n    * If the boot size is less than 3kB, the 2kB+ checksum will not be written!!",
+      "Writing to data flash includes the following options:\n\t\t\n    Download: Mass erase data flash prior to writing.\n    Erase:        Mass erase data flash, no writing occurs.\n    Skip:           NO erase and NO writing of data flash occurs.\n    Partial:       Only pages specified below will be erased, then written.": "Writing to data flash includes the following options:\n\t\t\n    Download: Mass erase data flash prior to writing.\n    Erase:        Mass erase data flash, no writing occurs.\n    Skip:           NO erase and NO writing of data flash occurs.\n    Partial:       Only pages specified below will be erased, then written.",
+      "- This option is not available if you select to skip data flash.\n    - If partial is selected, only those pages specified will be checked.": "- This option is not available if you select to skip data flash.\n    - If partial is selected, only those pages specified will be checked.",
+      "SectorSize": "SectorSize",
+      "CcfgSize": "CcfgSize",
+      "CcfgUserRecordSize": "CcfgUserRecordSize",
+      "CcfgBase": "CcfgBase",
+      "CcfgPermissions": "CcfgPermissions",
+      "ScfgSize": "ScfgSize",
+      "ScfgBase": "ScfgBase",
+      "ScfgPermissions": "ScfgPermissions",
+      "OtpSize": "OtpSize",
+      "OtpBase": "OtpBase",
+      "Flash Nonmain BANKMGMT": "Flash Nonmain BANKMGMT",
+      "Non-Main:": "Non-Main:"
     }
   },
   "ccs-preference-descriptions": {
@@ -3670,6 +3913,9 @@
       "(if enabled) — adds tool calls for project, debug, SysConfig and serial operations": "(if enabled) — adds tool calls for project, debug, SysConfig and serial operations",
       "— gives the agent CCStudio™ IDE-specific instructions and skills": "— gives the agent CCStudio™ IDE-specific instructions and skills",
       "to read your SDKs and AI workflow files": "to read your SDKs and AI workflow files"
+    },
+    "templates": {
+      "Enable CCStudio IDE ecosystem MCP servers for {0}": "Enable CCStudio IDE ecosystem MCP servers for {0}"
     }
   },
   "ai-setup-attributes": {
@@ -3808,5 +4054,1195 @@
       "Export selected registers": "Export selected registers",
       "(No registers selected)": "(No registers selected)"
     }
+  },
+  "ccs-fixed-prompts": {
+    "selector": ".dialogTitle, .dialogControl > button, .dialogContent > div:not(:has(*)), .dialogControl .error, .theia-notification-message, .theia-notification-buttons > button, .quick-input-title, .quick-input-message",
+    "messages": {
+      "Reconnecting to TI Cloud Agent...": "Reconnecting to TI Cloud Agent...",
+      "CCS debugger is not responding! Press the \"Reload\" button to restart.": "CCS debugger is not responding! Press the \"Reload\" button to restart.",
+      "TI Cloud Agent Installation": "TI Cloud Agent Installation",
+      "Linked/virtual nodes cannot be moved - use 'File > Adjust Linked/Virtual Resource...' dialog": "Linked/virtual nodes cannot be moved - use 'File > Adjust Linked/Virtual Resource...' dialog",
+      "Destination node is a linked/virtual resource - editing it from within the IDE is not allowed": "Destination node is a linked/virtual resource - editing it from within the IDE is not allowed",
+      "Proxy settings have changed - a window reload is recommended": "Proxy settings have changed - a window reload is recommended",
+      "Delete Projects": "Delete Projects",
+      "Delete Linked/Virtual Resources": "Delete Linked/Virtual Resources",
+      "CCS Crash Report": "CCS Crash Report",
+      "View Details...": "View Details...",
+      "Crash Log Cleanup": "Crash Log Cleanup",
+      "Updating workspace...": "Updating workspace...",
+      "Initializing workspace...": "Initializing workspace...",
+      "Save modified files": "Save modified files",
+      "Please select a project!": "Please select a project!",
+      "Select Export Location": "Select Export Location",
+      "Select Import File": "Select Import File",
+      "Import File": "Import File",
+      "Set Q-Value": "Set Q-Value",
+      "Please enter Q-Value here...": "Please enter Q-Value here...",
+      "Invalid target configurations directory path": "Invalid target configurations directory path",
+      "Target Configuration": "Target Configuration",
+      "This configuration is already in the default directory and will appear automatically.": "This configuration is already in the default directory and will appear automatically.",
+      "Failed to move to line": "Failed to move to line",
+      "Overwrite Existing File": "Overwrite Existing File",
+      "Copy to Default Directory": "Copy to Default Directory",
+      "Keep Original Location": "Keep Original Location",
+      "Choose how to import this target configuration": "Choose how to import this target configuration",
+      "Config Already Imported": "Config Already Imported",
+      "CCS Target Configuration folder path": "CCS Target Configuration folder path",
+      "Enter type...": "Enter type...",
+      "Enter Type:": "Enter Type:",
+      "Target Config Editor": "Target Config Editor",
+      "Test Connections": "Test Connections",
+      "Add Source File": "Add Source File",
+      "Valid configuration file not found": "Valid configuration file not found",
+      "Target configuration file not found for active configuration": "Target configuration file not found for active configuration",
+      "Browse Directories": "Browse Directories",
+      "There are no available COM ports!": "There are no available COM ports!",
+      "A serial connection is already open on this port": "A serial connection is already open on this port",
+      "Error connecting to COM port!": "Error connecting to COM port!",
+      "please specify the path to the file...": "please specify the path to the file...",
+      "Select search directory": "Select search directory",
+      "Select a File": "Select a File",
+      "Scripting Console is not connected": "Scripting Console is not connected",
+      "Include Bitfields": "Include Bitfields",
+      "Register export is finished.": "Register export is finished.",
+      "Register import is finished.": "Register import is finished.",
+      "Select Program File": "Select Program File",
+      "Export data": "Export data",
+      "Import Data": "Import Data",
+      "Value exceeds maximum limit of 100.": "Value exceeds maximum limit of 100.",
+      "Memory export is finished.": "Memory export is finished.",
+      "Memory import is finished": "Memory import is finished",
+      "Memory Range Filters": "Memory Range Filters",
+      "Select Link-Info File": "Select Link-Info File",
+      "Graph expression limit has been reached.": "Graph expression limit has been reached.",
+      "Graph data export is finished.": "Graph data export is finished.",
+      "Capacity": "Capacity",
+      "Select File Path": "Select File Path",
+      "Select GEL File": "Select GEL File",
+      "GEL Input": "GEL Input",
+      "missing debug context.": "missing debug context.",
+      "No active breakpoint found on the target.": "No active breakpoint found on the target.",
+      "This breakpoint has no editable name property.": "This breakpoint has no editable name property.",
+      "Debug probe connection serial number has been reset.": "Debug probe connection serial number has been reset.",
+      "There is already a Code Composer debug session running": "There is already a Code Composer debug session running",
+      "There is no program that matches the current debug target": "There is no program that matches the current debug target",
+      "The project does not have a target configuration file": "The project does not have a target configuration file",
+      "The project does not have target type": "The project does not have target type",
+      "Targets are only supported through the dsLite protocol": "Targets are only supported through the dsLite protocol",
+      "User terminated the debug session": "User terminated the debug session",
+      "No compatible debug core found": "No compatible debug core found",
+      "Project build failed - cannot start debug session": "Project build failed - cannot start debug session",
+      "An error occurred while running executable actions": "An error occurred while running executable actions",
+      "Select Target": "Select Target",
+      "detecting connected probes": "detecting connected probes",
+      "initializing target support": "initializing target support",
+      "initializing debugger properties": "initializing debugger properties",
+      "Initialization script failed - continue with debug session launch?": "Initialization script failed - continue with debug session launch?",
+      "TI Cloud Agent was forcefully shut down due to a timeout. You may want to reload the window.": "TI Cloud Agent was forcefully shut down due to a timeout. You may want to reload the window.",
+      "Project contains errors - continue with debug session launch?": "Project contains errors - continue with debug session launch?",
+      "Sync mode not supported for one or more groups. Affected group(s) converted to fixed group(s).": "Sync mode not supported for one or more groups. Affected group(s) converted to fixed group(s).",
+      "Cmd + click to follow link": "Cmd + click to follow link",
+      "Select Scripting Console Language": "Select Scripting Console Language",
+      "Clear All Settings": "Clear All Settings",
+      "Debug Connected Targets failed.": "Debug Connected Targets failed.",
+      "Refreshing...": "Refreshing...",
+      "Cannot display breakpoint properties.": "Cannot display breakpoint properties.",
+      "Select File": "Select File",
+      "Failed to fetch installed products. Agent skills and read permissions may not be automatically configured.": "Failed to fetch installed products. Agent skills and read permissions may not be automatically configured.",
+      "Failed to fetch installed extensions. Agent skills and read permissions may not be automatically configured.": "Failed to fetch installed extensions. Agent skills and read permissions may not be automatically configured.",
+      "A window reload is required to apply all your changes.": "A window reload is required to apply all your changes.",
+      "AI assistant configured successfully.": "AI assistant configured successfully.",
+      "Select a file": "Select a file",
+      "Select a folder": "Select a folder",
+      "Preview Editor": "Preview Editor",
+      "Try new Resource Explorer Offline (beta)": "Try new Resource Explorer Offline (beta)",
+      "Stop using new Resource Explorer Offline (beta)": "Stop using new Resource Explorer Offline (beta)",
+      "Add SysConfig support?": "Add SysConfig support?",
+      "Project Wizard": "Project Wizard",
+      "Revert overridden build-settings?": "Revert overridden build-settings?",
+      "Revert copied resources back to linked/virtual?": "Revert copied resources back to linked/virtual?",
+      "Importing project...": "Importing project...",
+      "Renaming project...": "Renaming project...",
+      "Copying project...": "Copying project...",
+      "SysConfig Editor": "SysConfig Editor",
+      "Failed to load SysConfig. Session registration will not complete.": "Failed to load SysConfig. Session registration will not complete.",
+      "SysConfig MCP server has been restarted. Click \"Reload window\" to reload the IDE, or re-establish the connection in your AI agent manually to restore functionality.": "SysConfig MCP server has been restarted. Click \"Reload window\" to reload the IDE, or re-establish the connection in your AI agent manually to restore functionality.",
+      "Select MCP-compatible SysConfig version": "Select MCP-compatible SysConfig version",
+      "Collecting folders available for import...": "Collecting folders available for import...",
+      "Importing": "Importing",
+      "Exporting": "Exporting",
+      "Confirm Delete": "Confirm Delete",
+      "Project variables exported": "Project variables exported",
+      "Workspace variables exported": "Workspace variables exported",
+      "Specify destination directory": "Specify destination directory",
+      "Please specify a directory to search...": "Please specify a directory to search...",
+      "Identically named project exists in workspace": "Identically named project exists in workspace",
+      "Specify search directory": "Specify search directory",
+      "Specify archive file": "Specify archive file",
+      "Importing uploaded projects...": "Importing uploaded projects...",
+      "Importing projects...": "Importing projects...",
+      "Exporting projects...": "Exporting projects...",
+      "Adding": "Adding",
+      "Select files to copy": "Select files to copy",
+      "Select files to link": "Select files to link",
+      "Select folders to copy": "Select folders to copy",
+      "Select folders to link": "Select folders to link",
+      "Create a virtual folder": "Create a virtual folder",
+      "Extend path": "Extend path",
+      "Delete selected build-configurations?": "Delete selected build-configurations?",
+      "Specify destination for export": "Specify destination for export",
+      "Specify file to import": "Specify file to import",
+      "Select Log File Path": "Select Log File Path",
+      "Confirm Log Clearing": "Confirm Log Clearing",
+      "Select Log Archive Destination": "Select Log Archive Destination",
+      "Launching trace server...": "Launching trace server...",
+      "Trace server started.": "Trace server started.",
+      "Error starting the server (port busy)": "Error starting the server (port busy)",
+      "Failed to start the trace server: no such file or directory. Please make sure that the path is correct in Trace Viewer settings and retry": "Failed to start the trace server: no such file or directory. Please make sure that the path is correct in Trace Viewer settings and retry",
+      "Trace: server started.": "Trace: server started.",
+      "Trace server terminated successfully.": "Trace server terminated successfully.",
+      "Failed to stop the trace server.": "Failed to stop the trace server.",
+      "Open traces": "Open traces",
+      "Finding traces": "Finding traces",
+      "Complete": "Complete",
+      "Opening traces": "Opening traces",
+      "Rolling back traces": "Rolling back traces",
+      "Merging traces": "Merging traces",
+      "License Agreements": "License Agreements"
+    },
+    "templates": {
+      "Imported watch expressions, but could not set values for: {0}": "Imported watch expressions, but could not set values for: {0}",
+      "Error sending CCS crash logs: {0}": "Error sending CCS crash logs: {0}",
+      "Export Failed:\n{0}": "Export Failed:\n{0}",
+      "Import Failed:\n{0}": "Import Failed:\n{0}",
+      "Failed to create target configuration: {0}": "Failed to create target configuration: {0}",
+      "Failed to import target configuration: {0}": "Failed to import target configuration: {0}",
+      "Failed to delete target configuration: {0}": "Failed to delete target configuration: {0}",
+      "Failed to open serial port {0}": "Failed to open serial port {0}",
+      "Port {0} is not connected": "Port {0} is not connected",
+      "Failed to close serial port {0}": "Failed to close serial port {0}",
+      "Loading {0}": "Loading {0}",
+      "Running {0}...": "Running {0}...",
+      "Rename breakpoint failed. \n\n {0}": "Rename breakpoint failed. \n\n {0}",
+      "Breakpoint add failed. \n\n {0}": "Breakpoint add failed. \n\n {0}",
+      "Breakpoint update failed. \n\n {0}": "Breakpoint update failed. \n\n {0}",
+      "Invalid property \n\n {0}": "Invalid property \n\n {0}",
+      "Installing {0}...": "Installing {0}...",
+      "Enabling {0}...": "Enabling {0}...",
+      "Disabling {0}...": "Disabling {0}...",
+      "Failed to update MCP settings. {0}": "Failed to update MCP settings. {0}",
+      "Failed to update Claude read permissions. {0}": "Failed to update Claude read permissions. {0}",
+      "Failed to configure AI assistant. {0}": "Failed to configure AI assistant. {0}",
+      "Problems building projects: {0}": "Problems building projects: {0}",
+      "Problems uploading files: {0}": "Problems uploading files: {0}",
+      "Projects exported to: {0}": "Projects exported to: {0}",
+      "EnergyTrace Capture complete(max duration = {0}s)": "EnergyTrace Capture complete(max duration = {0}s)",
+      "Trace server disconnected on port: {0}.": "Trace server disconnected on port: {0}.",
+      "Trace: server started using the following arguments:  {0}.": "Trace: server started using the following arguments:  {0}.",
+      "Error starting the server (port busy) using the following arguments: {0}": "Error starting the server (port busy) using the following arguments: {0}",
+      "No valid traces found in the selected directory: {0}": "No valid traces found in the selected directory: {0}",
+      "{0} - Initializing...": "{0} - Initializing...",
+      "{0} - Shutting down...": "{0} - Shutting down...",
+      "{0} has gone offline - trying to re-connect...": "{0} has gone offline - trying to re-connect...",
+      "Your {0} session has expired.": "Your {0} session has expired.",
+      "Your {0} session has been closed because you logged out.": "Your {0} session has been closed because you logged out.",
+      "Your {0} session has been closed due to inactivity.": "Your {0} session has been closed due to inactivity.",
+      "Your {0} session has been closed.": "Your {0} session has been closed.",
+      "Add files/folders into: {0}": "Add files/folders into: {0}",
+      "Manage build-configurations for: {0}": "Manage build-configurations for: {0}",
+      "Migrating project '{0}'...": "Migrating project '{0}'...",
+      "Build of project '{0}' has been interrupted before completion. The project may have been left in an inconsistent state - a 'clean' build may be necessary before this project can be built again.": "Build of project '{0}' has been interrupted before completion. The project may have been left in an inconsistent state - a 'clean' build may be necessary before this project can be built again.",
+      "{0}: Update finished": "{0}: Update finished"
+    }
+  },
+  "ccs-fixed-input-placeholders": {
+    "selector": ".dialogContent input.theia-input, .quick-input-widget input",
+    "messages": {},
+    "attributes": {
+      "placeholder": {
+        "Please enter Q-Value here...": "Please enter Q-Value here...",
+        "Enter type...": "Enter type...",
+        "please specify the path to the file...": "please specify the path to the file...",
+        "Please specify a directory to search...": "Please specify a directory to search..."
+      }
+    }
+  },
+  "extension-description-editorconfig.generateAuto": {
+    "selector": "[data-pref-id=\"editorconfig.generateAuto\"] .pref-description",
+    "messages": {
+      "Automatically generates an .editorconfig file according to your current editor settings.": "Automatically generates an .editorconfig file according to your current editor settings."
+    }
+  },
+  "extension-description-editorconfig.template": {
+    "selector": "[data-pref-id=\"editorconfig.template\"] .pref-description",
+    "messages": {
+      "If generateAuto is false, this template path will be used for each newly-generated .editorconfig file.": "If generateAuto is false, this template path will be used for each newly-generated .editorconfig file."
+    }
+  },
+  "extension-description-editorconfig.showMenuEntry": {
+    "selector": "[data-pref-id=\"editorconfig.showMenuEntry\"] .pref-description",
+    "messages": {
+      "Show the 'Generate .editorconfig' entry in the context menu of the Explorer view.": "Show the 'Generate .editorconfig' entry in the context menu of the Explorer view."
+    }
+  },
+  "extension-description-c2000-idea.project.defaultDevice": {
+    "selector": "[data-pref-id=\"c2000-idea.project.defaultDevice\"] .pref-description",
+    "messages": {
+      "When working on a projectless file, what device should the tool default back to": "When working on a projectless file, what device should the tool default back to"
+    }
+  },
+  "extension-description-c2000-idea.collateral.useInternalBrowser": {
+    "selector": "[data-pref-id=\"c2000-idea.collateral.useInternalBrowser\"] .pref-description",
+    "messages": {
+      "Use internal browser (if available)": "Use internal browser (if available)"
+    }
+  },
+  "extension-description-c2000-idea.mcp.port": {
+    "selector": "[data-pref-id=\"c2000-idea.mcp.port\"] .pref-description",
+    "messages": {
+      "Port for the MCP server to listen on": "Port for the MCP server to listen on"
+    }
+  },
+  "extension-description-c2000-idea.mcp.host": {
+    "selector": "[data-pref-id=\"c2000-idea.mcp.host\"] .pref-description",
+    "messages": {
+      "Host address for the MCP server to bind to": "Host address for the MCP server to bind to"
+    }
+  },
+  "extension-description-c2000-idea.ideaMcp.port": {
+    "selector": "[data-pref-id=\"c2000-idea.ideaMcp.port\"] .pref-description",
+    "messages": {
+      "Port for the IDEA MCP server to listen on": "Port for the IDEA MCP server to listen on"
+    }
+  },
+  "extension-description-c2000-idea.ideaMcp.host": {
+    "selector": "[data-pref-id=\"c2000-idea.ideaMcp.host\"] .pref-description",
+    "messages": {
+      "Host address for the IDEA MCP server to bind to": "Host address for the IDEA MCP server to bind to"
+    }
+  },
+  "extension-description-ccstudio-ai.ccstudioAI.claudeCode": {
+    "selector": "[data-pref-id=\"ccstudio-ai.ccstudioAI.claudeCode\"] .pref-description",
+    "messages": {
+      "Enable CCStudio AI (skills, instructions, MCP servers) for Claude Code.": "Enable CCStudio AI (skills, instructions, MCP servers) for Claude Code."
+    }
+  },
+  "extension-description-ccstudio-ai.ccstudioAI.codex": {
+    "selector": "[data-pref-id=\"ccstudio-ai.ccstudioAI.codex\"] .pref-description",
+    "messages": {
+      "Enable CCStudio AI (skills, instructions, MCP servers) for Codex.": "Enable CCStudio AI (skills, instructions, MCP servers) for Codex."
+    }
+  },
+  "extension-description-ccstudio-ai.ccstudioAI.copilot": {
+    "selector": "[data-pref-id=\"ccstudio-ai.ccstudioAI.copilot\"] .pref-description",
+    "messages": {
+      "Enable CCStudio AI (skills, instructions, MCP servers) for GitHub Copilot.": "Enable CCStudio AI (skills, instructions, MCP servers) for GitHub Copilot."
+    }
+  },
+  "extension-description-github.copilot.advanced.mcp.disabledServers": {
+    "selector": "[data-pref-id=\"github.copilot.advanced.mcp.disabledServers\"] .pref-description",
+    "messages": {
+      "MCP server keys to disable for GitHub Copilot.": "MCP server keys to disable for GitHub Copilot."
+    }
+  },
+  "extension-description-clangd.path": {
+    "selector": "[data-pref-id=\"clangd.path\"] .pref-description",
+    "messages": {
+      "The path to clangd executable, e.g.: /usr/bin/clangd.": "The path to clangd executable, e.g.: /usr/bin/clangd."
+    }
+  },
+  "extension-description-clangd.arguments": {
+    "selector": "[data-pref-id=\"clangd.arguments\"] .pref-description",
+    "messages": {
+      "Arguments for clangd server.": "Arguments for clangd server."
+    }
+  },
+  "extension-description-clangd.trace": {
+    "selector": "[data-pref-id=\"clangd.trace\"] .pref-description",
+    "messages": {
+      "Names a file that clangd should log a performance trace to, in chrome trace-viewer JSON format.": "Names a file that clangd should log a performance trace to, in chrome trace-viewer JSON format."
+    }
+  },
+  "extension-description-clangd.semanticHighlighting": {
+    "selector": "[data-pref-id=\"clangd.semanticHighlighting\"] .pref-description",
+    "messages": {
+      "Enable semantic highlighting in clangd.": "Enable semantic highlighting in clangd."
+    }
+  },
+  "extension-description-clangd.fallbackFlags": {
+    "selector": "[data-pref-id=\"clangd.fallbackFlags\"] .pref-description",
+    "messages": {
+      "Extra clang flags used to parse files when no compilation database is found.": "Extra clang flags used to parse files when no compilation database is found."
+    }
+  },
+  "extension-description-clangd.serverCompletionRanking": {
+    "selector": "[data-pref-id=\"clangd.serverCompletionRanking\"] .pref-description",
+    "messages": {
+      "Always rank completion items on the server as you type. This produces more accurate results at the cost of higher latency than client-side filtering.": "Always rank completion items on the server as you type. This produces more accurate results at the cost of higher latency than client-side filtering."
+    }
+  },
+  "extension-description-clangd.restartAfterCrash": {
+    "selector": "[data-pref-id=\"clangd.restartAfterCrash\"] .pref-description",
+    "messages": {
+      "Auto restart clangd (up to 4 times) if it crashes.": "Auto restart clangd (up to 4 times) if it crashes."
+    }
+  },
+  "extension-description-clangd.checkUpdates": {
+    "selector": "[data-pref-id=\"clangd.checkUpdates\"] .pref-description",
+    "messages": {
+      "Check for language server updates on startup.": "Check for language server updates on startup."
+    }
+  },
+  "extension-description-clangd.onConfigChanged": {
+    "selector": "[data-pref-id=\"clangd.onConfigChanged\"] .pref-description",
+    "messages": {
+      "What to do when clangd configuration files are changed. Ignored for clangd 12+, which can reload such files itself.": "What to do when clangd configuration files are changed. Ignored for clangd 12+, which can reload such files itself."
+    }
+  },
+  "extension-description-clangd.detectExtensionConflicts": {
+    "selector": "[data-pref-id=\"clangd.detectExtensionConflicts\"] .pref-description",
+    "messages": {
+      "Warn about conflicting extensions and suggest disabling them.": "Warn about conflicting extensions and suggest disabling them."
+    }
+  },
+  "extension-description-clangd.inactiveRegions.useBackgroundHighlight": {
+    "selector": "[data-pref-id=\"clangd.inactiveRegions.useBackgroundHighlight\"] .pref-description",
+    "messages": {
+      "Use a background highlight rather than opacity to identify inactive preprocessor regions.": "Use a background highlight rather than opacity to identify inactive preprocessor regions."
+    }
+  },
+  "extension-description-clangd.inactiveRegions.opacity": {
+    "selector": "[data-pref-id=\"clangd.inactiveRegions.opacity\"] .pref-description",
+    "messages": {
+      "Opacity of inactive regions (used only if clangd.inactiveRegions.useBackgroundHighlight=false)": "Opacity of inactive regions (used only if clangd.inactiveRegions.useBackgroundHighlight=false)"
+    }
+  },
+  "extension-description-clangd.enableCodeCompletion": {
+    "selector": "[data-pref-id=\"clangd.enableCodeCompletion\"] .pref-description",
+    "messages": {
+      "Enable code completion provided by the language server": "Enable code completion provided by the language server"
+    }
+  },
+  "extension-description-clangd.enableHover": {
+    "selector": "[data-pref-id=\"clangd.enableHover\"] .pref-description",
+    "messages": {
+      "Enable hovers provided by the language server": "Enable hovers provided by the language server"
+    }
+  },
+  "extension-description-clangd.enable": {
+    "selector": "[data-pref-id=\"clangd.enable\"] .pref-description",
+    "messages": {
+      "Enable clangd language server features": "Enable clangd language server features"
+    }
+  },
+  "extension-description-ccs-project.saveBeforeBuild": {
+    "selector": "[data-pref-id=\"ccs-project.saveBeforeBuild\"] .pref-description",
+    "messages": {
+      "Automatically save all open files before starting a build.": "Automatically save all open files before starting a build."
+    }
+  },
+  "extension-description-ccs-project.detectLinkerCommandFiles": {
+    "selector": "[data-pref-id=\"ccs-project.detectLinkerCommandFiles\"] .pref-description",
+    "messages": {
+      "Automatically use the TI Linker Command File language for .cmd files that contain linker directives.": "Automatically use the TI Linker Command File language for .cmd files that contain linker directives."
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-input-177": {
+    "selector": "gc-widget-knob#verticalPosition",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope-input"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Vertical Pos": "Vertical Pos"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-input-178": {
+    "selector": "gc-widget-knob#verticalScale",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope-input"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Vertical Scale": "Vertical Scale"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-179": {
+    "selector": "gc-widget-knob#horizontalPosition",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Horizontal Pos": "Horizontal Pos"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-180": {
+    "selector": "gc-widget-knob#horizontalScale",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Horizontal Scale": "Horizontal Scale"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-181": {
+    "selector": "gc-widget-select#triggerIndex",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Trigger Select": "Trigger Select"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-182": {
+    "selector": "gc-widget-knob#triggerLevel",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Trigger Level": "Trigger Level"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-183": {
+    "selector": "gc-widget-select#triggerMode",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Trigger mode": "Trigger mode"
+      }
+    }
+  },
+  "component-gc-widget-virtual-oscilloscope-184": {
+    "selector": "gc-widget-toggle-switch#armed",
+    "shadowRoots": [
+      "gc-widget-virtual-oscilloscope"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "armed": "armed"
+      }
+    }
+  },
+  "component-gc-widget-tirex-186": {
+    "selector": "gc-widget-dialog",
+    "shadowRoots": [
+      "gc-widget-tirex"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Success!": "Success!"
+      }
+    }
+  },
+  "component-gc-widget-terminal-187": {
+    "selector": "gc-widget-menuaction#download_all",
+    "shadowRoots": [
+      "gc-widget-terminal"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Download All Content": "Download All Content"
+      }
+    }
+  },
+  "component-gc-widget-statusbar-188": {
+    "selector": "gc-widget-icon#event-log-icon",
+    "shadowRoots": [
+      "gc-widget-statusbar"
+    ],
+    "messages": {},
+    "attributes": {
+      "tooltip": {
+        "Toggle Event Log View": "Toggle Event Log View"
+      }
+    }
+  },
+  "component-gc-widget-register-view-191": {
+    "selector": "gc-widget-select#modelSelect",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Register model": "Register model"
+      }
+    }
+  },
+  "component-gc-widget-register-view-192": {
+    "selector": "gc-widget-select#autoReadSelect",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Auto read": "Auto read"
+      }
+    }
+  },
+  "component-gc-widget-register-view-193": {
+    "selector": "gc-widget-button#readAll",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Read all": "Read all"
+      }
+    }
+  },
+  "component-gc-widget-register-view-194": {
+    "selector": "gc-widget-button#writeAll",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Write all": "Write all"
+      }
+    }
+  },
+  "component-gc-widget-register-view-195": {
+    "selector": "gc-widget-toggle-switch#deferredModeSwitch",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "caption": {
+        "Write mode": "Write mode"
+      }
+    }
+  },
+  "component-gc-widget-register-view-196": {
+    "selector": "gc-widget-toggle-switch#deferredModeSwitch",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Immediate": "Immediate"
+      }
+    }
+  },
+  "component-gc-widget-register-view-197": {
+    "selector": "gc-widget-input-filter#search",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "placeholder": {
+        "Search registers by name": "Search registers by name"
+      }
+    }
+  },
+  "component-gc-widget-register-view-198": {
+    "selector": "gc-widget-checkbox#searchBitFieldsCheckbox",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Search bitfields": "Search bitfields"
+      }
+    }
+  },
+  "component-gc-widget-register-view-199": {
+    "selector": "gc-widget-register-bitfield-viewer#bitFieldViewer",
+    "shadowRoots": [
+      "gc-widget-register-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Field View": "Field View"
+      }
+    }
+  },
+  "component-gc-widget-register-grid-200": {
+    "selector": "gc-widget-grid-tree-column",
+    "shadowRoots": [
+      "gc-widget-register-grid"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Register Name": "Register Name"
+      }
+    }
+  },
+  "component-gc-widget-register-grid-201": {
+    "selector": "gc-widget-register-bits-column#bitsHeader",
+    "shadowRoots": [
+      "gc-widget-register-grid"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Bits": "Bits"
+      }
+    }
+  },
+  "component-gc-widget-readme-203": {
+    "selector": "gc-widget-checkbox#dontShowCheckbox",
+    "shadowRoots": [
+      "gc-widget-readme"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Don't show again": "Don't show again"
+      }
+    }
+  },
+  "component-gc-widget-project-build-205": {
+    "selector": "gc-widget-icon#errorMessageIcon",
+    "shadowRoots": [
+      "gc-widget-project-build"
+    ],
+    "messages": {},
+    "attributes": {
+      "tooltip": {
+        "Missing required properties": "Missing required properties"
+      }
+    }
+  },
+  "component-gc-widget-project-build-206": {
+    "selector": "gc-widget-button",
+    "shadowRoots": [
+      "gc-widget-project-build"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Import": "Import"
+      }
+    }
+  },
+  "component-gc-widget-project-build-207": {
+    "selector": "gc-widget-button",
+    "shadowRoots": [
+      "gc-widget-project-build"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Export Workspace": "Export Workspace"
+      }
+    }
+  },
+  "component-gc-widget-port-selection-dialog-208": {
+    "selector": "gc-widget-button",
+    "shadowRoots": [
+      "gc-widget-port-selection-dialog"
+    ],
+    "messages": {},
+    "attributes": {
+      "label": {
+        "Select Port": "Select Port"
+      }
+    }
+  },
+  "component-gc-widget-port-selection-dialog-209": {
+    "selector": "gc-widget-select.baud-select",
+    "shadowRoots": [
+      "gc-widget-port-selection-dialog"
+    ],
+    "messages": {},
+    "attributes": {
+      "placeholder": {
+        "Input Baud Rate": "Input Baud Rate"
+      }
+    }
+  },
+  "component-gc-widget-port-selection-dialog-210": {
+    "selector": "gc-widget-dialog",
+    "shadowRoots": [
+      "gc-widget-port-selection-dialog"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Serial Port Configuration": "Serial Port Configuration"
+      }
+    }
+  },
+  "component-gc-widget-event-log-view-211": {
+    "selector": "gc-widget-grid-data-column#sequence",
+    "shadowRoots": [
+      "gc-widget-event-log-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "No.": "No."
+      }
+    }
+  },
+  "component-gc-widget-event-log-view-212": {
+    "selector": "gc-widget-grid-data-column#date",
+    "shadowRoots": [
+      "gc-widget-event-log-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Date & Time": "Date & Time"
+      }
+    }
+  },
+  "component-gc-widget-event-log-view-213": {
+    "selector": "gc-widget-grid-data-column#eventMessage",
+    "shadowRoots": [
+      "gc-widget-event-log-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Event Log": "Event Log"
+      }
+    }
+  },
+  "component-gc-widget-event-log-view-214": {
+    "selector": "gc-widget-input-filter#searchInput",
+    "shadowRoots": [
+      "gc-widget-event-log-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "placeholder": {
+        "Search events": "Search events"
+      }
+    }
+  },
+  "component-gc-widget-disassembly-view-215": {
+    "selector": "gc-widget-disassembly-view-annotation-column",
+    "shadowRoots": [
+      "gc-widget-disassembly-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Annotation": "Annotation"
+      }
+    }
+  },
+  "component-gc-widget-disassembly-view-216": {
+    "selector": "gc-widget-select",
+    "shadowRoots": [
+      "gc-widget-disassembly-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "placeholder": {
+        "Enter location here...": "Enter location here..."
+      }
+    }
+  },
+  "component-gc-widget-disassembly-view-217": {
+    "selector": "gc-widget-toolbar-action[part='toolbar-action refresh']",
+    "shadowRoots": [
+      "gc-widget-disassembly-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "tooltip": {
+        "Refresh view": "Refresh view"
+      }
+    }
+  },
+  "component-gc-widget-disassembly-view-218": {
+    "selector": "gc-widget-toolbar-action[part='toolbar-action goto-pc']",
+    "shadowRoots": [
+      "gc-widget-disassembly-view"
+    ],
+    "messages": {},
+    "attributes": {
+      "tooltip": {
+        "Goto current PC location": "Goto current PC location"
+      }
+    }
+  },
+  "component-gc-widget-color-input-220": {
+    "selector": "gc-widget-icon",
+    "shadowRoots": [
+      "gc-widget-color-input"
+    ],
+    "messages": {},
+    "attributes": {
+      "tooltip": {
+        "Reset to default": "Reset to default"
+      }
+    }
+  },
+  "breakpoint-remove-tooltip": {
+    "selector": "button.ccs-delete-button",
+    "messages": {},
+    "attributes": {
+      "title": {
+        "delete": "delete"
+      }
+    }
+  },
+  "connection-test-unavailable": {
+    "selector": ".ccs-test-connection-error-message",
+    "messages": {
+      "Cannot test connection. Skipping...": "Cannot test connection. Skipping..."
+    }
+  },
+  "wizard-save-modified": {
+    "selector": ".dialogContent input[type=\"checkbox\"] + label",
+    "messages": {
+      "Save modified files": "Save modified files"
+    }
+  },
+  "register-message-dialog": {
+    "selector": "#content-message",
+    "messages": {
+      "Must be connected to target to read registers.": "Must be connected to target to read registers."
+    },
+    "shadowRoots": [
+      "gc-widget-message-dialog"
+    ]
+  },
+  "component-gc-widget-register-grid-200-nested": {
+    "selector": "gc-widget-grid-tree-column",
+    "shadowRoots": [
+      "gc-widget-register-view",
+      "gc-widget-register-grid"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Register Name": "Register Name"
+      }
+    }
+  },
+  "component-gc-widget-register-grid-201-nested": {
+    "selector": "gc-widget-register-bits-column#bitsHeader",
+    "shadowRoots": [
+      "gc-widget-register-view",
+      "gc-widget-register-grid"
+    ],
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Bits": "Bits"
+      }
+    }
+  },
+  "project-destination-labels": {
+    "selector": "#ccs-create-new-project-dialog option, #ccs-import-projects-dialog option",
+    "messages": {},
+    "templates": {
+      "Create the project in:  {0}": "Create the project in:  {0}",
+      "Create each project in:  {0}": "Create each project in:  {0}",
+      "Copy imported projects into:  {0}": "Copy imported projects into:  {0}"
+    }
+  },
+  "graph-properties-title": {
+    "selector": ".dialogBlock:has(#ccs-graph-dialog) .dialogTitle",
+    "messages": {
+      "Create a New Graph": "Create a New Graph",
+      "Graph Display Properties": "Graph Display Properties"
+    }
+  },
+  "debug-view-empty-message": {
+    "selector": "#ccs-gel-files-view .treetable-message, #ccs-scripts-view .treetable-message, #ccs-memory-map-view .memory-map-view-margin",
+    "messages": {
+      "To populate this view, make sure a debug session has been started and the target is selected in Threads view.": "To populate this view, make sure a debug session has been started and the target is selected in Threads view."
+    }
+  },
+  "memory-map-instructions": {
+    "selector": "#ccs-memory-map-view .memory-map-view-margin",
+    "messages": {
+      "Note that this page can only be used to view the memory map of the selected target. To modify the memory map, click on": "Note that this page can only be used to view the memory map of the selected target. To modify the memory map, click on",
+      "and specify a GEL file with the desired memory map.": "and specify a GEL file with the desired memory map."
+    }
+  },
+  "memory-allocation-instructions": {
+    "selector": "#ccs-memory-allocation-view .memory-allocation-margin, #ccs-memory-allocation-view .memory-allocation-view-tree",
+    "messages": {
+      "The Memory Allocation view graphically displays your project's memory allocation details. When memory allocation fails, this view would recommend alternative object placements.": "The Memory Allocation view graphically displays your project's memory allocation details. When memory allocation fails, this view would recommend alternative object placements.",
+      "Select an executable project to view its memory allocation...": "Select an executable project to view its memory allocation...",
+      "ℹ️ The project must be successfully built first.": "ℹ️ The project must be successfully built first.",
+      "❌ The format of the selected link-info file is not recognized. Please select a TI XML link-info file.": "❌ The format of the selected link-info file is not recognized. Please select a TI XML link-info file.",
+      "Please select a project...": "Please select a project..."
+    }
+  },
+  "stack-usage-instructions": {
+    "selector": "#ccs-stack-usage-view .treetable-message",
+    "messages": {
+      "ℹ️ The Stack Usage view graphically displays your project's stack usage details.": "ℹ️ The Stack Usage view graphically displays your project's stack usage details.",
+      "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n Stack usage is not currently supported for C29 devices.": "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n Stack usage is not currently supported for C29 devices.",
+      "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n Select an executable project to view its stack usage details.": "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n Select an executable project to view its stack usage details.",
+      "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n The project must be successfully built first.": "ℹ️ The Stack Usage view graphically displays your project's stack usage details.\n\n The project must be successfully built first."
+    }
+  },
+  "stack-usage-project-title": {
+    "selector": "#ccs-stack-usage-view .stack-usage-title-content > div:first-child",
+    "messages": {
+      "Please select a project...": "Please select a project..."
+    },
+    "templates": {
+      "Project '{0}'": "Project '{0}'"
+    }
+  },
+  "program-reload-instructions": {
+    "selector": ".dialogBlock:has(.program-reload-div) .dialogContent",
+    "messages": {
+      "The program you have been debugging has been modified. Do you want to reload the program?": "The program you have been debugging has been modified. Do you want to reload the program?",
+      "Program image:": "Program image:",
+      "Remember my decision": "Remember my decision"
+    }
+  },
+  "xds-register-headings": {
+    "selector": "gc-widget-grid-tree-column, gc-widget-grid-data-column",
+    "messages": {},
+    "attributes": {
+      "heading": {
+        "Register": "Register",
+        "Value": "Value",
+        "Location": "Location",
+        "Description": "Description"
+      }
+    },
+    "shadowRoots": [
+      "gc-widget-xds-register-view"
+    ]
+  },
+  "setting-heading-CCS.debug.serial.port": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.port\"] .preference-leaf-headline-name",
+    "messages": {
+      "Port": "Port"
+    }
+  },
+  "setting-heading-CCS.debug.serial.baud": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.baud\"] .preference-leaf-headline-name",
+    "messages": {
+      "Baud": "Baud"
+    }
+  },
+  "setting-heading-CCS.debug.serial.parity": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.parity\"] .preference-leaf-headline-name",
+    "messages": {
+      "Parity": "Parity"
+    }
+  },
+  "setting-heading-CCS.debug.serial.dataBits": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.dataBits\"] .preference-leaf-headline-name",
+    "messages": {
+      "Data Bits": "Data Bits"
+    }
+  },
+  "setting-heading-CCS.debug.serial.stopBits": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.stopBits\"] .preference-leaf-headline-name",
+    "messages": {
+      "Stop Bits": "Stop Bits"
+    }
+  },
+  "setting-heading-CCS.debug.serial.options.localEcho": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.options.localEcho\"] .preference-leaf-headline-name",
+    "messages": {
+      "Local Echo": "Local Echo"
+    }
+  },
+  "setting-heading-CCS.debug.serial.options.sendCharactersOnEnter": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.options.sendCharactersOnEnter\"] .preference-leaf-headline-name",
+    "messages": {
+      "Send Characters On Enter": "Send Characters On Enter"
+    }
+  },
+  "setting-heading-CCS.debug.serial.remember": {
+    "selector": "[data-pref-id=\"CCS.debug.serial.remember\"] .preference-leaf-headline-name",
+    "messages": {
+      "Remember": "Remember"
+    }
+  },
+  "setting-heading-CCS.debug.targetConfigurations.directory": {
+    "selector": "[data-pref-id=\"CCS.debug.targetConfigurations.directory\"] .preference-leaf-headline-name",
+    "messages": {
+      "Directory": "Directory"
+    }
+  },
+  "setting-heading-CCS.debug.refreshInterval": {
+    "selector": "[data-pref-id=\"CCS.debug.refreshInterval\"] .preference-leaf-headline-name",
+    "messages": {
+      "Refresh Interval": "Refresh Interval"
+    }
+  },
+  "setting-heading-CCS.debug.breakpoint.showCore": {
+    "selector": "[data-pref-id=\"CCS.debug.breakpoint.showCore\"] .preference-leaf-headline-name",
+    "messages": {
+      "Show Core": "Show Core"
+    }
+  },
+  "setting-heading-CCS.debug.watch.showAddress": {
+    "selector": "[data-pref-id=\"CCS.debug.watch.showAddress\"] .preference-leaf-headline-name",
+    "messages": {
+      "Show Address": "Show Address"
+    }
+  },
+  "setting-heading-CCS.debug.variable.showAddress": {
+    "selector": "[data-pref-id=\"CCS.debug.variable.showAddress\"] .preference-leaf-headline-name",
+    "messages": {
+      "Show Address": "Show Address"
+    }
+  },
+  "setting-heading-CCS.debug.watch.showType": {
+    "selector": "[data-pref-id=\"CCS.debug.watch.showType\"] .preference-leaf-headline-name",
+    "messages": {
+      "Show Type": "Show Type"
+    }
+  },
+  "setting-heading-CCS.debug.variable.showType": {
+    "selector": "[data-pref-id=\"CCS.debug.variable.showType\"] .preference-leaf-headline-name",
+    "messages": {
+      "Show Type": "Show Type"
+    }
+  },
+  "setting-heading-CCS.debug.detectProbeOnLaunch": {
+    "selector": "[data-pref-id=\"CCS.debug.detectProbeOnLaunch\"] .preference-leaf-headline-name",
+    "messages": {
+      "Detect Probe On Launch": "Detect Probe On Launch"
+    }
+  },
+  "setting-heading-CCS.debug.watch.autoPinToCore": {
+    "selector": "[data-pref-id=\"CCS.debug.watch.autoPinToCore\"] .preference-leaf-headline-name",
+    "messages": {
+      "Auto Pin To Core": "Auto Pin To Core"
+    }
+  },
+  "setting-heading-CCS.programReload.automaticReload": {
+    "selector": "[data-pref-id=\"CCS.programReload.automaticReload\"] .preference-leaf-headline-name",
+    "messages": {
+      "Automatic Reload": "Automatic Reload"
+    }
+  },
+  "setting-heading-CCS.gettingStarted.showOnStartup": {
+    "selector": "[data-pref-id=\"CCS.gettingStarted.showOnStartup\"] .preference-leaf-headline-name",
+    "messages": {
+      "Show On Startup": "Show On Startup"
+    }
+  },
+  "setting-heading-CCS.AI.SysConfig.exposeDynamicTools": {
+    "selector": "[data-pref-id=\"CCS.AI.SysConfig.exposeDynamicTools\"] .preference-leaf-headline-name",
+    "messages": {
+      "Expose Dynamic Tools": "Expose Dynamic Tools"
+    }
+  },
+  "setting-heading-CCS.update.autoCheckUpdate": {
+    "selector": "[data-pref-id=\"CCS.update.autoCheckUpdate\"] .preference-leaf-headline-name",
+    "messages": {
+      "Auto Check Update": "Auto Check Update"
+    }
+  },
+  "watch-transfer-options": {
+    "selector": ".dialogBlock:has(input.single-input-file-input) label",
+    "messages": {
+      "Include values": "Include values",
+      "Remove existing expressions before import": "Remove existing expressions before import"
+    }
+  },
+  "update-availability-message": {
+    "selector": ".ccs-updater-dialog > .description",
+    "messages": {
+      "Select the available package(s) below and press install to start the update.": "Select the available package(s) below and press install to start the update.",
+      "Software packages are up to date!": "Software packages are up to date!"
+    }
+  },
+  "source-mapping-missing-message": {
+    "selector": ".ccs-source-mapping-prompt-main",
+    "messages": {
+      "Source file was not found.": "Source file was not found."
+    },
+    "templates": {
+      "Source file '{0}' was not found.": "Source file '{0}' was not found."
+    }
+  },
+  "graph-export-path": {
+    "selector": "#export-graph-data-dialog input",
+    "messages": {},
+    "attributes": {
+      "placeholder": {
+        "Enter full path": "Enter full path"
+      }
+    }
+  },
+  "generic-required-field": {
+    "selector": "label.ccs-generic-form-element-name",
+    "messages": {},
+    "attributes": {
+      "title": {
+        "Required": "Required"
+      }
+    }
+  },
+  "gc-about-labels": {
+    "selector": "#content h2, #content .label",
+    "messages": {
+      "Application info": "Application info",
+      "Name:": "Name:",
+      "Version:": "Version:",
+      "Published Date:": "Published Date:",
+      "Installed software": "Installed software",
+      "Name": "Name",
+      "Version": "Version",
+      "Additional Info": "Additional Info"
+    },
+    "shadowRoots": [
+      "gc-widget-about-dialog"
+    ]
+  },
+  "gc-port-empty-message": {
+    "selector": "#busySplash p",
+    "messages": {
+      "Nothing found. Please reconnect and press": "Nothing found. Please reconnect and press",
+      "to try again.": "to try again."
+    },
+    "shadowRoots": [
+      "gc-widget-port-selection-dialog"
+    ]
+  },
+  "gc-port-selection-label": {
+    "selector": "gc-widget-label",
+    "messages": {},
+    "attributes": {
+      "label": {
+        "unknown COM port selected.": "unknown COM port selected.",
+        "Not selected.  Please click here ==>": "Not selected.  Please click here ==>"
+      }
+    },
+    "shadowRoots": [
+      "gc-widget-port-selection-dialog"
+    ]
   }
 }

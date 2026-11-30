@@ -9,9 +9,10 @@ import { translateStaticUi } from '../tools/static-ui.mjs';
 import bootstrap from '../tools/bootstrap.cjs';
 import sessionState from '../tools/session.cjs';
 import { isolatedMcpSettings } from './profile-settings.mjs';
+import { surveyUi } from './ui-survey.mjs';
 import { checkMetadataUi } from './metadata-ui.mjs';
 
-const [exe, vsix, profile] = process.argv.slice(2);
+const [exe, vsix, profile, survey] = process.argv.slice(2);
 assert(exe && vsix && profile, 'Usage: node tests/smoke.mjs <ccstudio.exe> <package.vsix> <new-profile>');
 assert.equal(process.platform, 'win32');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +29,7 @@ const pkg = JSON.parse(await fs.readFile(path.join(root, 'package.json'),'utf8')
 const owner=sessionState.identity(pkg);
 const locations=sessionState.locations(localApp,pkg,path.join(profile,'config'),path.join(profile,'cache'));
 const storage=locations.storage;
-await fs.mkdir(storage, { recursive: true });
+await sessionState.ensureDirectory(storage);
 
 
 const env = { ...process.env, LOCALAPPDATA: localApp, THEIA_CONFIG_DIR: path.join(profile, 'config'),
@@ -167,6 +168,8 @@ try {
     assert.deepEqual(metadataCheck.mismatches, []);
     assert.equal(metadataCheck.valuesPreserved, true);
     assert.equal(metadataCheck.implicitChoicePreserved, true);
+    assert.equal(metadataCheck.componentValuesPreserved, true);
+    assert.equal(metadataCheck.componentAttributesRestored, true);
     assert.equal(metadataCheck.restored, true);
     const attributeCheck = await evaluate(`(() => {
         const doc=new DOMParser().parseFromString('<body><section id="safe"><label>constructor</label><input id="own" value="Target" placeholder="Target" title="Choose target" aria-label="Target"><div class="monaco-editor"><input id="code" placeholder="Target"></div><!-- a React marker --></section><input id="outside" placeholder="Target"></body>','text/html');
@@ -231,6 +234,8 @@ try {
         assert.equal(deviceHeading.heading,catalog.ui['device-start-heading'].attributes.label['Get started']);
         assert.equal(deviceHeading.placeholder,catalog.ui['device-selection-placeholder'].attributes.placeholder['Select a board or device']);
     }
+
+    if (survey === '--survey') await surveyUi(evaluate, (method, params) => pipe.call(method, params, sessionId), path.join(profile, 'survey'));
 
     await fs.writeFile(path.join(profile, 'verification.json'), JSON.stringify({ applied, checks, domCheck, attributeCheck, dynamicCheck, shadowCheck, deviceHeading }, null, 2));
     const screenshot = await pipe.call('Page.captureScreenshot', {}, sessionId);

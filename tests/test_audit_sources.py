@@ -12,6 +12,22 @@ spec.loader.exec_module(audit_sources)
 
 
 class SourceAuditTests(unittest.TestCase):
+    def test_preference_names_follow_the_installed_label_provider(self):
+        self.assertEqual(audit_sources.preference_label('CCS.debug.autoPinToCore'), 'Auto Pin To Core')
+        self.assertEqual(audit_sources.preference_label('CCS.general.SysConfig'), 'SysConfig')
+        self.assertEqual(audit_sources.preference_label('CCS.ai.MCPServers'), 'MCPServers')
+
+    def test_source_area_keeps_register_data_separate_from_ui(self):
+        self.assertEqual(audit_sources.source_area('theia/resources/app/plugins/c2000-idea/extension/register_data/bitfield/device.js'), 'register-data')
+        self.assertEqual(audit_sources.source_area('theia/resources/app/plugins/c2000-idea/extension/out/src/register.js'), 'extension-runtime')
+        self.assertEqual(audit_sources.source_area('theia/resources/app/plugins/vscode.html-language-features/extension/server/htmlServerMain.js'), 'language-server')
+
+    def test_html_candidates_preserve_code_and_script_content(self):
+        source = '<h2>Register &amp; Fields</h2><input placeholder="Choose a target"><script>const title="Internal";</script><pre>Source code</pre><p>Ready</p>'
+        rows = audit_sources.html_candidates(source)
+        self.assertEqual([row['text'] for row in rows], ['Register & Fields', 'Choose a target', 'Ready'])
+        self.assertEqual(rows[1]['attribute'], 'placeholder')
+
     def test_ui_candidates_exclude_comments_tags_and_css(self):
         source = '''// title: "Not UI"
 const id = 'machine.identifier';
@@ -64,7 +80,7 @@ title: 'CPU\uD83D\uDE00';
             (root / 'catalogs/source-review.json').write_text('{"CPU":"technical-identifier"}')
             archive = root / 'theia/resources/app.asar'
             archive.parent.mkdir(parents=True)
-            data = b"label: 'Known';\nlabel: 'Missing';\nlabel: 'Missing';\nlabel: `Build ${name}`;\nlabel: 'CPU';"
+            data = b"label: 'Known';\nlabel: ' Known ';\nlabel: 'Missing';\nlabel: 'Missing';\nlabel: `Build ${name}`;\nlabel: 'CPU';"
             tree = {'files': {'node_modules': {'files': {'@ccs': {'files': {'test': {'files': {
                 'lib': {'files': {'browser': {'files': {'test.js': {'offset': '0', 'size': len(data)}}}}}
             }}}}}}}}
@@ -76,13 +92,22 @@ title: 'CPU\uD83D\uDE00';
             audit_sources.audit(root, output, root)
             result = json.loads(output.read_text())
             self.assertTrue(result['archive']['baselineMatches'])
-            self.assertEqual(result['counts'], {'catalogued': 1, 'review-required': 2,
+            self.assertEqual(result['counts'], {'catalogued': 1, 'catalogued-trimmed': 1, 'review-required': 2,
                                                'dynamic-review-required': 1, 'technical-identifier': 1})
             self.assertEqual(result['uniqueTextCounts']['review-required'], 1)
             lock['appAsarSha256'] = 'wrong'
             (root / 'sources.lock.json').write_text(json.dumps(lock))
             audit_sources.audit(root, output, root)
             self.assertFalse(json.loads(output.read_text())['archive']['baselineMatches'])
+            (catalog / 'ccs-ui.json').write_text('{"templates":{"Build {0}":"Build {0}"}}')
+            (root / 'catalogs/source-review.json').write_text(json.dumps({
+                'Build ${name}': {'template': 'Build {0}'}, 'CPU': 'technical-identifier'
+            }))
+            audit_sources.audit(root, output, root)
+            self.assertEqual(json.loads(output.read_text())['counts']['catalogued-template'], 1)
+            (catalog / 'ccs-ui.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'Reviewed template is missing'):
+                audit_sources.audit(root, output, root)
 
     def test_metadata_reads_display_names_without_option_values(self):
         with tempfile.TemporaryDirectory() as directory:

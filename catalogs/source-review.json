@@ -176,5 +176,281 @@
   "unsigned": "technical-identifier",
   "verilog": "technical-identifier",
   "vfpv3-d16": "technical-identifier",
-  "z": "technical-identifier"
+  "z": "technical-identifier",
+  "OSCCLK (MHz)(SYSOSCBY4)": "technical-identifier",
+  "CPUCLK (MHz)": "technical-identifier",
+  "CMDWEPROTA": "technical-identifier",
+  "CMDWEPROTB": "technical-identifier",
+  "ECC:": "technical-identifier",
+  "Non-Main ECC:": "technical-identifier",
+  "CCFG": "technical-identifier",
+  "FCFG1": "technical-identifier",
+  "ccfg.bootCfg.crc32": "technical-identifier",
+  "ccfg.crc32": "technical-identifier",
+  "ccfg.userRecord.crc32": "technical-identifier",
+  "ccfg.debugCfg.crc32": "technical-identifier",
+  "SCFG": "technical-identifier",
+  "scfg.crc32": "technical-identifier",
+  "scfg2.crc32": "technical-identifier",
+  "LINKPOINTER": "technical-identifier",
+  "OTPSECLOCK": "technical-identifier",
+  "OTPBOOTCTRL": "technical-identifier",
+  "CSMPSWD": "technical-identifier",
+  "EXEONLYSECT/RAM,GRABSECT/RAM": "technical-identifier",
+  "OSCCLK (MHz)(INTOSC2)": "technical-identifier",
+  "OTP:": "technical-identifier",
+  "OTP ECC:": "technical-identifier",
+  "JTAGLOCK": "technical-identifier",
+  "GPREG(BOOTCTRL)": "technical-identifier",
+  "JTAGPSWD": "technical-identifier",
+  "CMACKEY": "technical-identifier",
+  "GRAB/EXEONLY": "technical-identifier",
+  "CSM PSWDs/KEYs": "technical-identifier",
+  "ECSLs": "technical-identifier",
+  "EXEONLY": "technical-identifier",
+  "GRABSECT/GRABRAM": "technical-identifier",
+  "PSWDs/KEYs": "technical-identifier",
+  "OSCCLK (MHz)": "technical-identifier",
+  "SECCFG:": "technical-identifier",
+  "SECCFG ECC:": "technical-identifier",
+  "FLC1.B0/B1": "technical-identifier",
+  "FLC1.B2/B3": "technical-identifier",
+  "FLC2.B0/B1": "technical-identifier",
+  "FLC2.B2/B3": "technical-identifier",
+  "FLC1.B4": "technical-identifier",
+  "FLC0.B0": "technical-identifier",
+  "FLC0.B1": "technical-identifier",
+  "FLC1.B0/B1-BANKMGMT": "technical-identifier",
+  "FLC1.B2/B3-BANKMGMT": "technical-identifier",
+  "FLC2.B0/B1-BANKMGMT": "technical-identifier",
+  "FLC2.B2/B3-BANKMGMT": "technical-identifier",
+  "FLC1.B0/B1-SECCFG": "technical-identifier",
+  "FLC1.B2/B3-SECCFG": "technical-identifier",
+  "FLC2.B0/B1-SECCFG": "technical-identifier",
+  "FLC2.B2/B3-SECCFG": "technical-identifier",
+  "BANK_UPDATE_CNTR \t\t\t\t\t0x": "technical-identifier",
+  "GRABSECT": "technical-identifier",
+  "GRABRAM": "technical-identifier",
+  "EXEONLYSECT": "technical-identifier",
+  "EXEONLYRAM": "technical-identifier",
+  "OSCCLK (MHz):": "technical-identifier",
+  "CLKINDIV:": "technical-identifier",
+  "CRC32": "technical-identifier",
+  "GPREG": "technical-identifier",
+  "OTPBOOTCTRL/GPREG3": "technical-identifier",
+  "GRABSECT/RAM": "technical-identifier",
+  "EXEONLYSECT/RAM": "technical-identifier",
+  "Z1-DIAG": "technical-identifier",
+  "PLLCTL1 (0xFFFFFF70): 0x": "technical-identifier",
+  "PLLCTL2 (0xFFFFFF74): 0x": "technical-identifier",
+  "HCLK (MHz):": "technical-identifier",
+  "RWAIT:": "technical-identifier",
+  "EWAIT:": "technical-identifier",
+  "UCD3138064": "technical-identifier",
+  "UCD3138128": "technical-identifier",
+  "UCD3138A64": "technical-identifier",
+  "UCD3138": "technical-identifier",
+  "startup": "internal-diagnostic",
+  "unresolvedValue": "internal-diagnostic",
+  "log": "internal-diagnostic",
+  "dialog": "internal-diagnostic",
+  "gc-widget-xds-register-view": "internal-diagnostic",
+  "gc-widget-tirex": "internal-diagnostic",
+  "Invalid property: missing both id and caption.  If there is no caption, you must provide an id.": "internal-diagnostic",
+  "downloadCCS": "internal-diagnostic",
+  "Claude Code": "preserved-name",
+  "Codex": "preserved-name",
+  "Intel Hex": "preserved-name",
+  "FFT": "preserved-name",
+  "Dropbox": "preserved-name",
+  "README.md": "preserved-name",
+  "CTRL / command": "preserved-keybinding",
+  "F1": "preserved-keybinding",
+  "CTRL": "preserved-keybinding",
+  "Z": "preserved-keybinding",
+  "SHIFT": "preserved-keybinding",
+  "Y": "preserved-keybinding",
+  "Error sending CCS crash logs: ${e}": {
+    "template": "Error sending CCS crash logs: {0}"
+  },
+  "Export Failed:\n": {
+    "template": "Export Failed:\n{0}"
+  },
+  "Import Failed:\n": {
+    "template": "Import Failed:\n{0}"
+  },
+  "Failed to create target configuration: ${err instanceof Error ? err.message : String(err)}": {
+    "template": "Failed to create target configuration: {0}"
+  },
+  "Failed to import target configuration: ${err instanceof Error ? err.message : String(err)}": {
+    "template": "Failed to import target configuration: {0}"
+  },
+  "Failed to delete target configuration: ${err instanceof Error ? err.message : String(err)}": {
+    "template": "Failed to delete target configuration: {0}"
+  },
+  "Failed to open serial port ${portInfo.comName}": {
+    "template": "Failed to open serial port {0}"
+  },
+  "Port ${comName} is not connected": {
+    "template": "Port {0} is not connected"
+  },
+  "Failed to close serial port ${comName}": {
+    "template": "Failed to close serial port {0}"
+  },
+  "Loading ${fileUri.path}": {
+    "template": "Loading {0}"
+  },
+  "Running ${scriptName}...": {
+    "template": "Running {0}..."
+  },
+  "Rename breakpoint failed. \n\n ${result.message}": {
+    "template": "Rename breakpoint failed. \n\n {0}"
+  },
+  "Breakpoint add failed. \n\n ${e.message}": {
+    "template": "Breakpoint add failed. \n\n {0}"
+  },
+  "Breakpoint update failed. \n\n ${result.message}": {
+    "template": "Breakpoint update failed. \n\n {0}"
+  },
+  "Invalid property \n\n ${e}": {
+    "template": "Invalid property \n\n {0}"
+  },
+  "Installing ${this.displayName}...": {
+    "template": "Installing {0}..."
+  },
+  "Enabling ${this.displayName}...": {
+    "template": "Enabling {0}..."
+  },
+  "Disabling ${this.displayName}...": {
+    "template": "Disabling {0}..."
+  },
+  "Failed to update MCP settings. ${e.message}": {
+    "template": "Failed to update MCP settings. {0}"
+  },
+  "Failed to update Claude read permissions. ${e.message}": {
+    "template": "Failed to update Claude read permissions. {0}"
+  },
+  "Failed to configure AI assistant. ": {
+    "template": "Failed to configure AI assistant. {0}"
+  },
+  "Problems building projects: ": {
+    "template": "Problems building projects: {0}"
+  },
+  "Problems uploading files: ": {
+    "template": "Problems uploading files: {0}"
+  },
+  "Projects exported to: ${value.destinationPath}": {
+    "template": "Projects exported to: {0}"
+  },
+  "EnergyTrace Capture complete(max duration = ${this.maxSecondsET}s)": {
+    "template": "EnergyTrace Capture complete(max duration = {0}s)"
+  },
+  "Trace server disconnected on port: ${oldPort}.": {
+    "template": "Trace server disconnected on port: {0}."
+  },
+  "Trace: server started using the following arguments:  ${this.args}.": {
+    "template": "Trace: server started using the following arguments:  {0}."
+  },
+  "Error starting the server (port busy) using the following arguments: ${this.args}": {
+    "template": "Error starting the server (port busy) using the following arguments: {0}"
+  },
+  "Trace: server started using the following arguments:  ${args}.": {
+    "template": "Trace: server started using the following arguments:  {0}."
+  },
+  "No valid traces found in the selected directory: ": {
+    "template": "No valid traces found in the selected directory: {0}"
+  },
+  "C2000 IDEA": "unavailable-walkthrough",
+  "Walkthough for C2000 IDE Assist extension": "unavailable-walkthrough",
+  "Open C2000-IDEA View": "unavailable-walkthrough",
+  "This step will open the C2000-IDEA's main view.\n[Run Command](command:c2000-idea.openViewContainer)": "unavailable-walkthrough",
+  "Get C2000 Projects Information": "unavailable-walkthrough",
+  "This step will run a command and check your workspace folder for C2000 embedded CCS projects.\n[Run Command](command:c2000-idea.getProjects)": "unavailable-walkthrough",
+  "View and Refresh the Detected C2000 Project": "unavailable-walkthrough",
+  "This step will you how to view the detected C2000 embedded CCS projects in your workspace.\n[Run Command](command:c2000-idea.projectTreeView.refreshEntry)": "unavailable-walkthrough",
+  "View Other Walkthroughs for Various C2000-IDEA Features": "unavailable-walkthrough",
+  "Other feature walkthroughs:\n[Interrupt Code Templates](command:c2000-idea.openInterruptCoderWalkthrough)\n[Register Code Templates](command:c2000-idea.openRegisterCoderWalkthrough)\n[Register Vision Support](command:c2000-idea.openRegisterVisionWalkthrough)": "unavailable-walkthrough",
+  "C2000 IDEA Interrupt Coder": "unavailable-walkthrough",
+  "Walkthough for C2000 IDE Assist interrupt code template": "unavailable-walkthrough",
+  "Enable C2000 Interrupt Coder": "unavailable-walkthrough",
+  "This step will enable C2000 interrupt coder.\n[Run Command](command:c2000-idea.enableInterruptCoder)": "unavailable-walkthrough",
+  "Open a C2000 application C-Code File": "unavailable-walkthrough",
+  "Open a C-Code file inside a detected C2000 project": "unavailable-walkthrough",
+  "Execute Interrupt Auto Code-Completion": "unavailable-walkthrough",
+  "At the bottom of the file, on an empty line, turn on code completion (Ctrl + SPACE), and type in 'interrupt'": "unavailable-walkthrough",
+  "Use TAB to Navigate the Interrupt Template Code": "unavailable-walkthrough",
+  "Use the TAB key on the keyboard to go to the next configurable place in the interrupt code template": "unavailable-walkthrough",
+  "C2000 IDEA Register Coder": "unavailable-walkthrough",
+  "Walkthough for C2000 IDE Assist register code template": "unavailable-walkthrough",
+  "Enable C2000 Register Coder": "unavailable-walkthrough",
+  "This step will enable C2000 register coder.\n[Run Command](command:c2000-idea.enableRegisterCoder)": "unavailable-walkthrough",
+  "Execute Register Auto Code-Completion": "unavailable-walkthrough",
+  "In the file, on an empty line, turn on code completion (Ctrl + SPACE), and type in the name of a peripheral followed by write/read register action ex: 'EPWM write register'": "unavailable-walkthrough",
+  "Use TAB to Navigate the Register Template Code": "unavailable-walkthrough",
+  "Use the TAB key on the keyboard to go to the next configurable place in the register code template": "unavailable-walkthrough",
+  "C2000 IDEA Register Usage Identification": "unavailable-walkthrough",
+  "Walkthough for C2000 IDE Assist register identification and TRM links": "unavailable-walkthrough",
+  "Run Driverlib register vision": "unavailable-walkthrough",
+  "This step will identify all of the registers used in the source file. It will assume driverlib register names are used <module>_O_<register name>.\n": "unavailable-walkthrough",
+  "Hover over the identified regsiter": "unavailable-walkthrough",
+  "The text at the bottom of the hover will show a link to the register definition.": "unavailable-walkthrough",
+  "Click on the link and the register defintion in online TRM is openned (exact section of the TRM)": "unavailable-walkthrough",
+  "Register defintion in online TRM is openned and the exact section of the TRM is shown.": "unavailable-walkthrough",
+  "Register bitifled register vision": "unavailable-walkthrough",
+  "Bitfield style usage of registers are also supported and can be used.": "unavailable-walkthrough",
+  "EditorConfig": "preserved-name",
+  "CCStudio": "preserved-name",
+  "Git API": "preserved-name",
+  "HTML": "preserved-name",
+  "Properties for: ": {
+    "template": "Properties for: {0}"
+  },
+  "Add files/folders into: ": {
+    "template": "Add files/folders into: {0}"
+  },
+  "Manage build-configurations for: ": {
+    "template": "Manage build-configurations for: {0}"
+  },
+  "Migrating project '": {
+    "template": "Migrating project '{0}'..."
+  },
+  "Build of project '": {
+    "template": "Build of project '{0}' has been interrupted before completion. The project may have been left in an inconsistent state - a 'clean' build may be necessary before this project can be built again."
+  },
+  "Enable '": {
+    "template": "Enable '{0}'"
+  },
+  "Create the project in:  ": {
+    "template": "Create the project in:  {0}"
+  },
+  "Create each project in:  ": {
+    "template": "Create each project in:  {0}"
+  },
+  "Copy imported projects into:  ": {
+    "template": "Copy imported projects into:  {0}"
+  },
+  "Enable CCStudio IDE ecosystem MCP servers for ${this.agentService?.displayName}": {
+    "template": "Enable CCStudio IDE ecosystem MCP servers for {0}"
+  },
+  "${general_1.CCSIDE.title} - Initializing...": {
+    "template": "{0} - Initializing..."
+  },
+  "${general_1.CCSIDE.title} - Shutting down...": {
+    "template": "{0} - Shutting down..."
+  },
+  "Your ${general_1.CCSIDE.title} session has expired.": {
+    "template": "Your {0} session has expired."
+  },
+  "Your ${general_1.CCSIDE.title} session has been closed because you logged out.": {
+    "template": "Your {0} session has been closed because you logged out."
+  },
+  "Your ${general_1.CCSIDE.title} session has been closed due to inactivity.": {
+    "template": "Your {0} session has been closed due to inactivity."
+  },
+  "Your ${general_1.CCSIDE.title} session has been closed.": {
+    "template": "Your {0} session has been closed."
+  },
+  "${MESSAGE_TITLE}: Update finished": {
+    "template": "{0}: Update finished"
+  }
 }

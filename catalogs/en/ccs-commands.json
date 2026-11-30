@@ -1865,5 +1865,8 @@
         "Trace"
       ]
     }
+  },
+  "EditorConfig.generate": {
+    "label": "Generate .editorconfig"
   }
 }

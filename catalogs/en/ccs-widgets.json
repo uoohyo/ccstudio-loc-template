@@ -40,5 +40,47 @@
   },
   "trace-explorer-tooltip-widget": {
     "label": "Item Properties"
+  },
+  "ccs-memory-view": {
+    "label": "Memory"
+  },
+  "ccs-register-view": {
+    "label": "Registers"
+  },
+  "ccs-disassembly-view": {
+    "label": "Disassembly"
+  },
+  "ccs-rov-view": {
+    "label": "Runtime (RTOS) Objects"
+  },
+  "ccs-memory-allocation-view": {
+    "label": "Memory Allocation"
+  },
+  "ccs-stack-usage-view": {
+    "label": "Stack Usage"
+  },
+  "ccs-memory-map-view": {
+    "label": "Memory Map"
+  },
+  "ccs-modules-view": {
+    "label": "Modules"
+  },
+  "ccs-gel-files-view": {
+    "label": "GEL Files"
+  },
+  "ccs-scripts-view": {
+    "label": "Script Commands"
+  },
+  "ccs-graph-time-view": {
+    "label": "Graph - Time"
+  },
+  "ccs-graph-fft-mag-view": {
+    "label": "Graph - FFT Magnitude"
+  },
+  "ccs-graph-fft-phase-view": {
+    "label": "Graph - FFT Phase"
+  },
+  "ccs-graph-fft-waterfall-view": {
+    "label": "Graph - FFT Waterfall"
   }
 }
