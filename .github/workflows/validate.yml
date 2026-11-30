@@ -22,11 +22,13 @@ jobs:
           npm test
           npm run package
           sha256sum ccstudio-loc-fr-*.vsix > SHA256SUMS
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp ccstudio-loc-fr-*.vsix SHA256SUMS "$GITHUB_WORKSPACE/dist/"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: generated-language-pack-vsix
           path: |
-            ../ccstudio-loc-fr/*.vsix
-            ../ccstudio-loc-fr/SHA256SUMS
+            dist/*.vsix
+            dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 14
