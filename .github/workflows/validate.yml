@@ -1,0 +1,23 @@
+name: Validate language pack
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: python3 -m unittest discover -s tests
+      - run: python3 tools/catalog.py init --language fr --name French --localized-name Français --publisher example --output ../ccstudio-loc-fr
+      - working-directory: ../ccstudio-loc-fr
+        run: |
+          python3 tools/catalog.py validate
+          npm install
+          npm test
+          npm run package
