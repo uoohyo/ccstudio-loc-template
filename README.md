@@ -54,6 +54,7 @@ Generated projects include the 256×256 PNG icon at `imgs/icon.png`, referenced 
 | File | Purpose |
 | --- | --- |
 | `catalogs/en/vscode.json` | 17,354 unique source keys from 17,392 metadata entries; duplicate entries have identical English values |
+| `catalogs/en/extensions/` | 505 declaration keys for 19 bundled Microsoft extensions; runtime bundles need separate analysis |
 | `catalogs/en/theia.json` | Native Theia source strings, including keys that cannot be represented by a standard VSIX contribution |
 | `catalogs/en/ccs-commands.json` | TI command IDs and English titles observed in the reference installation |
 | `catalogs/en/ccs-menus.json` | Explicit menu labels, addressed by menu path |
@@ -74,7 +75,7 @@ python3 tools/catalog.py extract --asar /path/to/ccs/theia/resources/app.asar --
 
 Do not relabel a new CCS version as supported by only changing the hash. Repeat startup, menu, restoration, and packaging checks against that installation.
 
-Find missing source candidates with `python3 tools/audit_sources.py --ccs /path/to/ccs --output .local/source-audit.json`. The [UI source audit guide](docs/ui-source-audit.md) explains source coverage, hash checks, unresolved candidates, and the separate rendering checks.
+Find missing source candidates with `python3 tools/audit_sources.py --ccs /path/to/ccs --ast --extension-runtime --output .local/source-audit.json`. The [UI source audit guide](docs/ui-source-audit.md) explains source coverage, hash checks, unresolved candidates, and the separate rendering checks.
 
 ## Contribution rules
 
@@ -84,11 +85,11 @@ A menu translation is not a change to its command handler. The companion checks 
 
 ## Locale switching and coexistence
 
-Commands use `<publisher>.<name>.enable`, `.disable`, and `.status`. Keep a unique extension identity and language ID in each locale project. Storage and shortcuts include the full identity and a profile hash; the companion also acquires shared configuration/cache ownership so two packs cannot control the same CCS session simultaneously.
+Commands use `<publisher>.<name>.enable`, `.disable`, and `.status`. Keep a unique extension identity and language ID in each locale project. Runtime state includes the full identity and the existing configuration path hash; the companion also acquires shared configuration/cache ownership so two packs cannot control the same CCS session simultaneously.
 
 Selecting another Display Language disables this pack while preserving the selected language. The explicit disable command changes its own active locale to English; disabling an inactive pack leaves another locale unchanged. Explicit enable always offers Apply and Restart. Native language selection invokes the setup after the IDE's confirmation, whereas selecting the already active locale does not constitute a transition.
 
-Different locales can hand off ownership after a confirmed restart. Multiple providers for the same locale and translation domain block companion setup. The IDE still merges standard localization contributions, so users must disable duplicate providers or use separate profiles. Additional windows in the managed CCS process block a full companion restart. Close extra CCS windows normally before first setup or language changes; unmanaged multi-window combinations have not been validated.
+Different locales can hand off ownership after a confirmed restart. Multiple providers for the same locale and translation domain block companion setup. The IDE still merges standard localization contributions, so users must disable duplicate providers. Additional windows in the managed CCS process block a full companion restart. Close extra CCS windows normally before first setup or language changes; unmanaged multi-window combinations have not been validated.
 
 The companion registers no handlers and creates no startup files in other IDEs or non-Windows hosts. VSIX metadata cannot prevent all other VS Code-compatible hosts from installing or reading standard language contributions. Do not describe this as an installation block.
 
@@ -102,7 +103,7 @@ Translate only catalog targets. Command and toolbar handlers are preserved. A kn
 
 The GitHub Actions workflow generates an English-valued French template, validates its keys and placeholders, runs the tests, and builds a VSIX. Windows CCS installation and restart tests require the exact licensed baseline locally; CI does not emulate CCS or hardware.
 
-The companion requires the generated VSIX to be installed in the selected CCS profile. `Relaunch CCS` is routed through the companion in managed sessions because the native relaunch discards the private pipe handles. Do not force-terminate the companion while CCS is open.
+The companion requires the generated VSIX to be installed in the current CCS configuration. `Relaunch CCS` is routed through the companion in managed sessions because the native relaunch discards the private pipe handles. Do not force-terminate the companion while CCS is open.
 
 ## Documentation and related projects
 
@@ -116,3 +117,7 @@ The companion requires the generated VSIX to be installed in the selected CCS pr
 Original tools and documentation are MIT licensed. Microsoft source strings and translations retain the MIT notices in `licenses/`. Theia strings retain EPL-2.0 terms. TI-derived command/menu labels retain the TI Text File License and its TI-device use restriction. Do not redistribute the CCS application archive, compiler, or TI implementation source with a language pack.
 
 Primary references: [VS Code 1.110.1](https://github.com/microsoft/vscode/tree/1.110.1), [vscode-loc](https://github.com/microsoft/vscode-loc), [Theia internationalization](https://theia-ide.org/docs/i18n/), [Theia extension mechanisms](https://theia-ide.org/docs/extensions/).
+
+## Normal CCS startup
+
+The extension does not create CCS profiles, workspaces, or desktop shortcuts. Users launch CCS normally; after activation, the extension reconnects the Windows companion using the existing configuration, cache, and workspace. An additional process restart can be required to establish the private inspection pipe. Empty windows do not create a companion workspace.

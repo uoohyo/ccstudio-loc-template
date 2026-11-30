@@ -2,13 +2,19 @@
 
 ## Unreleased
 
+- Use the existing CCS configuration, cache, and workspace on normal startup without creating profiles or desktop shortcuts.
+- Preserve ownership when CCS survives its companion, recover interrupted acquisitions, and handle Unicode Windows paths.
+- Audit conditional and joined UI strings, JSX, extension JavaScript and HTML, generated setting labels, and value-bound inputs without launching CCS.
+- Add bundled Microsoft extension declaration catalogs, numbered debugger view titles, scoped empty-state messages, and XDS register headings.
+- Report unresolved webview, extension-host, and data-backed text separately from verified translations.
+
 - Wait for actual CCS process exit before releasing session ownership and handing off to another locale.
 - Include isolated MCP profile settings and browser checks for compiler/debugger labels and stored values.
 
 - Include the source/metadata audit and tests in generated language packs; distinguish catalog matches from verified UI coverage.
 - Add compiler/debugger metadata labels, scoped target editor captions, and fixed progress messages to the source catalogs.
 - Expand fixed menu, dialog, display-attribute, and widget-title source catalogs, including selected GUI Composer shadow roots.
-- Generate extension-specific commands, storage, shortcuts, and shared session guards for locale coexistence.
+- Generate extension-specific commands, storage, and shared session guards for locale coexistence.
 - Synchronize Display Language changes with companion activation and preserve native shutdown cancellation.
 - Translate copied toolbar tooltips and activity-bar captions without changing command handlers or user content.
 - Validate display-attribute allowlists, source formats, locale identity, and reversible overlays.
